@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=30mm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{archiveink}{HTML}{172C43}
+\definecolor{archivegold}{HTML}{89632A}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\newcommand{\notetitle}{Title of the research note}
+\newcommand{\noteauthor}{Author name}
+\newcommand{\notedate}{\today}
+\hypersetup{pdftitle={\notetitle},pdfauthor={\noteauthor}}
+
+\begin{document}
+
+{\small\scshape\color{archivegold} Research Marginalia\par}
+\vspace{0.65em}
+{\LARGE\bfseries\color{archiveink} \notetitle\par}
+{\noteauthor\enspace\textperiodcentered\enspace\notedate\par}
+\vspace{0.3em}
+{\color{archivegold}\rule{\linewidth}{0.45pt}}
+
+\section*{Question}
+State the research question and explain what made it worth testing.
+
+\section*{Method}
+Describe the setup, the main comparison, and how the outcome was measured.
+
+\section*{Result}
+State the finding and present the strongest evidence for it.
+
+\section*{Scope}
+Describe where the result applies, which uncertainties matter, and which questions remain open.
+
+\section*{Reproducibility}
+Provide references and link to the versioned code, inputs, and figures where available.
+
+\end{document}
