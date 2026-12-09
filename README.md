@@ -2,7 +2,7 @@
 
 *Short papers from the exploratory stages of research*
 
-I collect results that emerge while exploring a larger question. These include pilot studies, benchmarks, methodological observations, and negative results that are worth recording in a short paper. Each note records the question, what I tried, the evidence, and where the result applies.
+I collect results that emerge while exploring a larger question. These include pilot studies, benchmark analyses, theoretical results, methodological observations, and negative results that are worth recording in a short paper. Each note records the question, what I tried, the evidence, and where the result applies.
 
 ## Browse the archive
 

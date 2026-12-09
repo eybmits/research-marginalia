@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{213A48}\definecolor{link}{HTML}{215C82}\definecolor{muted}{HTML}{52636E}
+\usepackage[colorlinks=true,urlcolor=link,pdftitle={Classical memory at small bias for quadratic directional derivatives}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{muted}Research Marginalia}
+\fancyhead[R]{\footnotesize\color{muted}4 December 2026}
+\fancyfoot[C]{\footnotesize\color{muted}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F_2}\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\shorttitle}[1]{{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\ddp}{\href{https://arxiv.org/html/2610.05585v1\#S6}{Anselm, Ding, Gilboa and Grewal}}
+\newcommand{\gav}{\href{https://arxiv.org/html/2611.07318v1\#S3}{Gavinsky, Proposition 3.1}}
+\newcommand{\christ}{\href{https://arxiv.org/abs/1307.8442}{Christ's finite-group inequality}}
+\newcommand{\entry}{\href{https://github.com/eybmits/research-marginalia/tree/main/papers/quantum-information-and-algorithms/quadratic-memory}{Repository entry and verification files}}
+\begin{document}
+{\LARGE\bfseries\color{ink}Classical memory at small bias for\\[2pt]
+quadratic directional derivatives\par}
+\smallskip
+{\small\itshape A proof note from the December 2026 draft
+\emph{Quadratic, noise-robust and efficiently verifiable quantum memory advantage}}\par
+\heading{How much memory buys a better guess?}
+Alice receives a uniformly random binary multilinear polynomial $q$ of degree at most two with zero constant term on $\F^n$. Independently, Bob receives a uniform $a$ from $D=\{a\in\F^n:a_1=1\}$. Alice sends one message. Bob chooses a point $x$ and predicts $q(x)+q(x+a)$. Even the point may depend on the message and direction. Random guessing succeeds half the time.
+
+An exact $n$-qubit protocol sends $2^{-n/2}\sum_z(-1)^{q(z)}|z\rangle$. Bob measures in the basis $(|x\rangle\pm|x+a\rangle)/\sqrt{2}$, taking one representative per pair. Only the sign giving the correct derivative has nonzero amplitude. For quadratic $q$, preparation and measurement are Clifford operations. A referee knowing $q$ can check an answer in $O(n^2)$ bit operations. This protocol and the quadratic separation at constant success are due to \ddp{}.
+
+\shorttitle{The bound}Suppose a randomized classical one-way protocol with at most $2^m$ possible messages succeeds with average probability at least $1/2+\delta$, where $0<\delta\le1/2$. For every $n\ge2$ and integer $k\ge1$,
+\[
+ \boxed{\quad m\ \ge\ k(n-1)+2k\log_2(2\delta)-\log_2 T_k,\qquad
+ T_k=\sum_{d=1}^{2k}\ \prod_{j=1}^{d-1}\frac{2^{4k-2j}-1}{2^j-1}.\quad}
+\]
+Here an empty product is one. Since $\log_2 T_k\le 8k^2/3+\log_2(2k)$, any fixed $0<c<1/2$ gives $m=\Omega_c(n^2)$ when $\delta\ge 2^{-cn}$ and $n$ is sufficiently large. Indeed, the coefficient $A=n-1+2\log_2(2\delta)$ is then positive and linear in $n$. Choose $k$ nearest to $3A/16$. The exact boxed formula also applies outside this regime.
+
+\shorttitle{A finite example}For $n=98$ and success at least $5/8$, take $k=18$. Integer arithmetic gives $2^{830}<T_{18}<2^{831}$, so $m\ge 1674-\log_2 T_{18}>843$. Any classical one-way protocol attaining that success probability therefore needs \textbf{at least 844 bits}. This implication uses an exact success threshold. Applying it to hardware would require establishing that threshold experimentally.
+
+\heading{From a protocol to a counting question}
+For a fixed choice $x(a)$, write $v_a$ for the coefficient vector of the functional $q\mapsto q(x(a))+q(x(a)+a)$. Let $N_{2k}(x)$ count ordered tuples of $2k$ directions for which $\sum_i v_{a_i}=0$, repetitions allowed. We will prove $N_{2k}(x)\le T_k|D|^k$ for every choice function $x$.
+
+\newpage
+\heading{Counting tuples by their incidence code}
+\shorttitle{The moment reduction}Fix the random coins at a value attaining at least the average success. For each message $j$, let $x_j(a),b_j(a)$ be Bob's answers and $Z_j(q)$ be the mean over $a$ of $(-1)^{b_j(a)+q(x_j(a))+q(x_j(a)+a)}$. Selection of the message gives $2\delta\le\E_q\max_j |Z_j(q)|$. Raising to $2k$, Jensen's inequality and the sum over messages give $(2\delta)^{2k}\le\sum_j\E_q |Z_j(q)|^{2k}$. Character orthogonality leaves only tuples whose derivative functionals sum to zero. Dropping their signs bounds each moment by $N_{2k}(x_j)/|D|^{2k}$. The claimed tuple count now implies the boxed bound.
+
+\shorttitle{What a type records}For a tuple, stack its $4k$ endpoint rows $(1,x(a_i))$, $(1,x(a_i)+a_i)$ in a matrix $R$. The entry of $R^{\mathsf T}R$ indexed by coordinates $s<t$ of $\F^n$ is the sum of the derivative coefficients of $z_s z_t$. Its first row and diagonal collect the linear terms, and its top left entry vanishes. Thus a tuple counts exactly when $R^{\mathsf T}R=0$. Its type $K=\operatorname{col}(R)$ is a self-orthogonal binary code in $\F^{4k}$ containing $\mathbf1$.
+
+For a type of dimension $d$, choose a fixed basis matrix $C$ and write $R=CM$ with $M$ of row rank $d$. Two incidences give the same vertex precisely when their rows of $C$ agree. This defines a multigraph with edge positions $i$. Write $c_{i+},c_{i-}$ for the two rows and $u_i=c_{i+}+c_{i-}$. Since $u_i M=(0,a_i)$, all direction ranks and relations are fixed by $K$. Write $r(X)=\dim\langle u_i:i\in X\rangle$.
+
+There are exactly $T_k$ candidate codes. To grow an ordered basis starting at $\mathbf1$, an $i$-dimensional span admits $2^{4k-i}-2^i$ extensions in its orthogonal complement. Each extension is even and hence self-orthogonal. Divide the product by $\prod_{i=1}^{d-1}(2^d-2^i)$, the number of such bases for a fixed code. Rearrangement gives the displayed product. Each $d$ is at most $2k$. Bounding the factors gives log-count at most $(d-1)(4k+1-3d/2)\le 8k^2/3$ for each $d$.
+
+\shorttitle{Fixing isolated edges}Among all subsets of the one-edge components choose $E$ maximizing $|E|-2r(E)$. Comparison with $\varnothing$ gives $r(E)\le |E|/2$. For every set $S$ of remaining one-edge components, comparison with $E\cup S$ gives $|S|\le2(r(E\cup S)-r(E))\le2r(S)$. Choose the actual directions of a basis of $E$. There are at most $|D|^{r(E)}$ choices. They determine every direction in $E$, and Bob's fixed function determines both endpoints.
+
+For fixed endpoints the allowed matrices $M$ lie in an affine translate of $V_0^{n+1}$, column by column, where $V_0\subseteq\F^d$ is the common kernel of the rows of $C$ at $E$. For each remaining $i$ use $\Lambda_i y=(c_{i+}y,c_{i-}y)$. Its values across the columns, translated by the fixed matrix offset, must give one of the $|D|$ possible ordered endpoint pairs of Bob's strategy. To bound the number of matrices, it suffices to show
+\[
+                 2\dim V\le\sum_{i\notin E}\dim\Lambda_i V
+                 \qquad\text{for every subspace }V\subseteq V_0.                 \tag{1}
+\]
+\newpage
+\heading{Why the dimension bound holds}
+Set $U=CV$. It is self-orthogonal, has dimension $\dim V$, and vanishes on the incidences of $E$. Call an edge \emph{tied} if the projection of $U$ on its two incidences is the diagonal line $\{00,11\}$. Let $T$ be these edges. Counting supported coordinates on each edge gives $\sum_i\dim\Lambda_i V=|\supp U|-|T|$.
+
+Puncture $U$ by deleting both coordinates of every tied edge. The two equal coordinates contribute zero together to every inner product, so the punctured code stays self-orthogonal. Its kernel is $Y$, the words of $U$ supported on the tied incidences. Its dimension after puncturing is at most half its support size. Consequently
+\[
+   \sum_i\dim\Lambda_i V\ \ge\ 2\dim U-2\dim Y+|T|.
+\]
+A word of $Y$ is constant on each vertex and propagates across every tied edge it touches. Its support is a union of whole connected components all of whose edges are tied. Let $S$ be the one-edge components of this kind and let $h$ count the others of this kind. Since $Y\subseteq K^\perp$, its component coefficients obey a linear relation whose column for each component $Q$ is $\sum_{i\in Q}u_i$. On the components in $S$ these columns have rank $r(S)$. Thus
+\[
+   \dim Y\le h+|S|-r(S)\le h+|S|/2\le |T|/2.
+\]
+This proves (1).
+
+\shorttitle{Completing the count}By \christ{}, (1) gives H\"older--Brascamp--Lieb constant one for the maps $\Lambda_i$ with exponents $1/2$. The inequality tensorizes over the $n+1$ columns by iterating the one-column inequality on slices. Apply it to the translated indicator functions of the allowed endpoint pairs. Each has $\ell^2$ norm $|D|^{1/2}$. The count for this type, after summing over the fixed directions, is at most
+\[
+        |D|^{r(E)}\,|D|^{(2k-|E|)/2}\ \le\ |D|^k.
+\]
+Summing over the types finishes the proof.
+
+\heading{What improves on the earlier estimates}
+\ddp{} prove a bounded-error lower bound for all degrees and identify finite-size certificates as a goal. There is also relevant prior work at small bias. Write $q(z)=z^{\mathsf T}Mz$ with $M$ uniform, and let $p=2k$. On $D$ set $g(a,w)=(-1)^{b(a)+x(a)\cdot w}$, and set it to zero outside $D$. The distribution of $q$ is uniform. Gavinsky's sign-function estimate applies to this $g$ by convexity, averaging two sign extensions. Since $D$ has density $1/2$ and the derivative is $q(a)+x(a)\cdot(M+M^{\mathsf T})a$, the proposition gives $\E|Z|^p\le 2^{p+2p^2-pn/10}$ in the notation above. This already yields a quadratic lower bound for $\delta\ge2^{-cn}$ at fixed $0<c<1/10$. The per-type count strengthens the normalized moment bound to $T_{p/2}\,2^{-p(n-1)/2}$. It certifies the larger range $c<1/2$ and gives explicit finite-size bounds. See \gav{} and the \entry{}.
+\end{document}

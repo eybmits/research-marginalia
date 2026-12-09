@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,booktabs}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{213A48}\definecolor{link}{HTML}{215C82}\definecolor{muted}{HTML}{52636E}
+\usepackage[colorlinks=true,urlcolor=link,pdftitle={How many classical bits does a 12-qubit cross-entropy score require?}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{muted}Research Marginalia}
+\fancyhead[R]{\footnotesize\color{muted}4 December 2026}
+\fancyfoot[C]{\footnotesize\color{muted}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\E}{\mathbb E}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\lead}[1]{{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\kretsch}{\href{https://arxiv.org/html/2509.07255v2\#A7}{Kretschmer et al., Appendix G}}
+\newcommand{\entry}{\href{https://github.com/eybmits/research-marginalia/tree/main/papers/quantum-information-and-algorithms/clifford-cross-entropy}{verification files}}
+\begin{document}
+{\LARGE\bfseries\color{ink}How many classical bits does a 12-qubit\\[2pt]
+cross-entropy score require?\par}
+\smallskip
+{\small A proof note on the additive certificate in the contributed draft
+\emph{Extensive Quantum Information Supremacy on Noisy Quantum Computers}.}\par
+\heading{The same benchmark, a stronger lower bound}
+In the distributed heavy-output task, Alice receives a Haar-random target state $\psi$ of dimension $d=2^{12}$. Bob independently receives a uniform 12-qubit Clifford unitary $U$. After one classical message from Alice, Bob chooses an output string $z$. Its score is $d|\langle z|U|\psi\rangle|^2-1$. A uniformly guessed string has mean score zero. The measured device may prepare an imperfect approximation to its assigned target; the score is computed against the target itself.
+
+\lead{Result}If the population mean score is at least $0.362$, every classical protocol with a fixed-width message needs \textbf{at least 107 bits}. At a mean of $0.427$, it needs \textbf{at least 133 bits}. Both bounds allow shared randomness and arbitrary local computation. They improve the classical lower bounds for the same two target scores.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Lower bound on message length & Mean $0.362$ & Mean $0.427$\\
+\midrule
+Published analysis of the experiment & 62 bits & 78 bits\\
+Contributed spectral certificate & 86 bits & 109 bits\\
+Spectral certificate with the shift below & \textbf{107 bits} & \textbf{133 bits}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The original experiment reported $0.427(13)$ over 10,000 trials and used $0.362$ as the threshold five reported standard errors below the sample mean. The table evaluates mathematical implications at these two thresholds. The confidence assigned to a population mean comes from the experimental analysis. See \kretsch{}.
+
+\heading{Why the certificate adds across independent blocks}
+Fix public coins $R=r$ and a message $M=m$. Bob's randomized rule $q(z\mid U,m,r)$ has a positive, unit-trace strategy matrix
+\[
+  \Gamma=\E_U\sum_z q(z\mid U,m,r)\,U^\dagger|z\rangle\langle z|U.
+\]
+Write $f_\Gamma(\psi)=d\langle\psi|\Gamma|\psi\rangle-1$ and let $\nu$ be Haar probability. For any upper bound $\Lambda(t)$ on $\log\E_\nu e^{t f_\Gamma}$ uniform over strategies, tilt $\nu$ by $e^{tf_\Gamma}$ and apply nonnegativity of relative entropy. The posterior $P$ of $\psi$ given $(m,r)$ satisfies $D(P\Vert\nu)\ge t\E_P f_\Gamma-\Lambda(t)$. Averaging gives $I(M;\psi\mid R)\ge t\varepsilon-\Lambda(t)$ in nats. A message with at most $2^c$ values carries at most $c\ln 2$ nats.
+
+\newpage
+\heading{From the spectrum to a score certificate}
+For independent target states and independently drawn queries, the other queries can be averaged into Bob's randomized rule for block $j$, even when a single joint encoder and decoder serve the whole batch. The chain rule and independence give
+\[
+ I(M;\psi_1,\ldots,\psi_k\mid R)
+ =\sum_j I(M,\psi_{<j};\psi_j\mid R)\ \ge\ \sum_j I(M;\psi_j\mid R).
+\]
+Assume the public coins are independent of all inputs and all blocks are scored. A one-block certificate $\Phi(\varepsilon)$ obtained by taking a supremum of affine functions of the mean score is convex. The joint certificate is therefore at least $\sum_j\Phi(\varepsilon_j)\ge k\Phi(\bar\varepsilon)$ nats.
+
+\lead{Shifting the matrix}Let $\lambda_i$ be the eigenvalues of $\Gamma$. In its eigenbasis the squared Haar amplitudes are $w_i=E_i/S$, for independent unit exponentials $E_i$ with $S=\sum_i E_i$. The vector $w$ is independent of $S$ and $\E S=d$. Fix a real shift $s$, write $a_i=\lambda_i-s$, and let $Y=\sum_i a_i w_i$. Then $f_\Gamma=dY-(1-ds)$. For $t\ge0$ with $t\max_i a_i<1$, convexity of $r\mapsto e^{trY}$ conditional on $w$ gives
+\[
+ \log\E_\nu e^{tf_\Gamma}
+ \le -t(1-ds)+\log\E e^{t\sum_i a_i E_i}
+ =\sum_i g(ta_i),\qquad g(u)=-\ln(1-u)-u.
+\]
+The draft uses $s=0$. A scalar shift leaves the normalized score invariant and changes the bound produced by averaging over the independent radius $S$.
+
+Let $h_1\ge\cdots\ge h_d$ satisfy $\sum_{i\le j}\lambda_i\le\sum_{i\le j}h_i$ for every $j$ and $\sum_i h_i=\sum_i\lambda_i=1$, with the $\lambda_i$ sorted in decreasing order. For $t(h_1-s)<1$, the function $x\mapsto g(t(x-s))$ is convex throughout the spectral interval. The equal-total majorization inequality therefore bounds the last sum by $\sum_i g(t(h_i-s))$, even if some $h_i-s$ are negative. One proof sums the supporting-line inequalities at $\lambda_i$ by parts: successive derivative differences and prefix-sum differences are nonnegative, and the final total-sum difference vanishes.
+
+Maximizing $t\varepsilon-\sum_i g(t(h_i-s))$ over all admissible fixed $(s,t)$ gives a convex, nondecreasing certificate $\Phi$. To evaluate any particular threshold, take $s=(1+\varepsilon)/d$. The linear terms cancel, giving the simple witness
+\[
+ \boxed{\quad c\ \ge\ \frac{1}{\ln 2}\sum_{i=1}^{d}\ln\bigl(1+t(s-h_i)\bigr),
+ \qquad s=\frac{1+\varepsilon}{d},\quad t\ge0,\quad t(h_1-s)<1.\quad}
+\]
+It remains to construct $h$ for Clifford measurements. Only the sorted prefix sums need upper bounds. The individual eigenvalues need not be bounded by their corresponding $h_i$.
+
+\newpage
+\heading{Building the spectral bound}
+For a rank-$j$ orthogonal projector $P$, set $X_z=\langle z|UPU^\dagger|z\rangle$ and $\mu=j/d$. The sum of the top $j$ eigenvalues is $\max_P\tr(P\Gamma)$. It is at most $\max_P\E_U\max_z X_z$. Each $U^\dagger|z\rangle$ is marginally a uniform stabilizer state. Taking a fourth power and using Jensen gives $\E_U\max_z X_z\le\mu+(d\,\E(X_z-\mu)^4)^{1/4}$.
+
+The first three stabilizer moments agree with the Haar moments, so
+$m_\ell=\E X_z^\ell=\prod_{i=0}^{\ell-1}(j+i)/(d+i)$ for $\ell=1,2,3$.
+For the fourth moment write $\Pi$ for the symmetric projector and $Q=d^{-2}\sum_W W^{\otimes4}$ for the projector formed from all $d^2$ Hermitian Paulis with one representative per phase class. The stabilizer fourth-moment operator is
+\[
+ \E_v(|v\rangle\langle v|)^{\otimes4}
+   =\frac{24\Pi+6d\,Q\Pi}{d(d+1)(d+2)(d+4)}.
+\]
+This follows from the \href{https://arxiv.org/abs/1609.08172}{Clifford fourth-moment decomposition}, using unit trace and $\E_v\langle v^{\otimes4}|Q|v^{\otimes4}\rangle=1/d$. Since $\Pi$ commutes with $P^{\otimes4}$, positivity gives
+\[
+ \tr(Q\Pi P^{\otimes4})\le d^{-2}\sum_W \tr(WP)^4
+ \le d^{-2}j^2\sum_W \tr(WP)^2=j^3/d .
+\]
+Thus $\overline m_4=[j(j+1)(j+2)(j+3)+6j^3]/[d(d+1)(d+2)(d+4)]$
+bounds the raw fourth moment and $C_j=\overline m_4-4\mu m_3+6\mu^2m_2-3\mu^4$ bounds the central one. The operator bound of \kretsch{} (Lemma 11, fifth moment) permits the rational cap $B=39453/10^7$, since
+$B^5\ge\prod_{i=0}^{3}(2^i+1)/(d+2^i)$. In total, the $j$th spectral prefix is at most
+\[
+        K_j=\min\{1,\ j B,\ j/d+(d\,C_j)^{1/4}\}.
+\]
+Round these caps upward, retaining the cap of one, and start at $(0,0)$. Take the upper concave hull of the points $(j,K_j)$ so rounded. Its successive slopes $h_i$ in unit steps decrease. Their cumulative sums dominate all feasible prefix sums, and their total is one because both endpoints are fixed. These properties hold before any numerical evaluation of logarithms.
+
+\lead{Reproducing the finite bounds}The accompanying checker uses integer and rational arithmetic. It builds all 4096 prefix caps and bounds the logarithms outwards. For the thresholds $0.362$ and $0.427$, respectively, the unshifted tilts $246$ and $248$ yield more than $85.5$ and $108.6$ bits. The shifted tilts $272$ and $274$ yield more than $106.7$ and $132.3$ bits. Rounding each lower bound up gives the fixed-width lengths on page one. For a batch, add the real information bounds before rounding the total message length.
+
+The variational argument and the finite-message averaging step are formalized in Lean. The Clifford moments, spectral estimate and block inequality are given above. The proof and checker build on the contributed draft's spectral and information-theoretic arguments. The scalar shift and its numerical evaluation were added in preparing this note. See the \entry{}.
+\end{document}

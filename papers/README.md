@@ -1,14 +1,10 @@
 # Paper catalog
 
-The archive is open. Papers will appear here as they are published.
+## Quantum information and algorithms
 
-| Topic | What it covers |
-| --- | --- |
-| Quantum information and algorithms | Quantum protocols, algorithm experiments, and performance studies |
-| Quantum dynamics and learning | Reservoir computing, open systems, and quantum machine learning |
-| AI for scientific research | Studies of AI-assisted discovery, verification, and reproducibility |
-| Methods and benchmarks | Experimental design, statistical methods, software, and cross-topic benchmarks |
-
-Each entry records its title, date, one-sentence finding, study type, and links to the PDF and supporting materials. Study types include pilot study, benchmark, methods note, and negative result.
+| Paper | Date | Type | Finding | PDF |
+| --- | --- | --- | --- | --- |
+| [Classical memory at small bias for quadratic directional derivatives](quantum-information-and-algorithms/quadratic-memory/) | 4 Dec 2026 | Theory note | For the 98-qubit directional-derivative task, a classical one-way protocol needs at least 844 bits to reach 62.5% average success. | [PDF](quantum-information-and-algorithms/quadratic-memory/proof.pdf) |
+| [How many classical bits does a 12-qubit cross-entropy score require?](quantum-information-and-algorithms/clifford-cross-entropy/) | 4 Dec 2026 | Benchmark analysis | A classical one-way protocol needs at least 107 bits for a mean score of 0.362 and 133 bits for a mean score of 0.427. | [PDF](quantum-information-and-algorithms/clifford-cross-entropy/proof.pdf) |
 
 [Open the note template](../templates/research-note/)
