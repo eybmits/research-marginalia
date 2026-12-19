@@ -1,4 +1,4 @@
-# <img src="assets/research-marginalia.png" alt="Research Marginalia" width="100%">
+# <img src="assets/exploratory-research.png" alt="Exploratory Research" width="100%">
 
 *Short papers from the exploratory stages of research*
 
@@ -12,4 +12,4 @@ The [paper catalog](papers/) groups notes by topic and records the kind of evide
 
 Start with the [research note template](templates/research-note/). It includes a LaTeX source file, a PDF build command, and a short format for the archive entry.
 
-I collect mathematical proofs, counterexamples, and Lean formalizations in the companion repository [**Proofs in Passing**](https://github.com/eybmits/proofs-in-passing#readme).
+I collect mathematical proofs, counterexamples, and Lean formalizations in the companion repository [**Theorems and Proofs**](https://github.com/eybmits/proofs-in-passing#readme).
