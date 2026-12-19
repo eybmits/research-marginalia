@@ -1,0 +1,6 @@
+state diff: conditional states after length L and later; length L-1: the same after words of length L-1;
+law diff: law of the outputs after step L; last column: classical 2L-bit model, max |P_quantum - P_classical|
+ L qubits state diff length L-1  law diff  causal   6^L   bits | classical model
+ 1      2    1.2e-16       0.33   2.2e-16       6     6   2.58 | 8.9e-16 over all 1296 words of length 4, both starts
+ 2      3    1.2e-16       0.32   2.2e-16      36    36   5.17 | 6.7e-16 over all 7776 words of length 5, both starts
+ 3      4    1.2e-16       0.30   4.4e-16     216   216   7.75 | 4.4e-16 over all 7776 words of length 5, both starts

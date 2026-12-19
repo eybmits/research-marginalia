@@ -1,0 +1,13 @@
+c=2 n=5 P=4 clifford: all rank<=1 at T=P: False, at T=P+1: True  [0s]
+c=2 n=5 P=4 magic: all rank<=1 at T=P: False, at T=P+1: True  [0s]
+c=3 n=6 P=8 clifford: all rank<=1 at T=P: False, at T=P+1: True  [10s]
+c=3 n=6 P=8 magic: all rank<=1 at T=P: False, at T=P+1: True  [10s]
+brute force P=4 magic, horizon 2P: (pure states, causal) = (120, 120)  formula: 120
+brute force P=4 clifford, horizon 2P: (72, 56)  formula: 56
+  P  n gates      M exact window 3(P+1) M_eps=0.05 M_eps=0.1 M_eps=0.2
+  4  5 clifford      5.81            15      5.81      5.81      5.81
+  4  5 magic         6.91            15      6.91      6.58      6.17
+  8  6 clifford      7.25            27      7.25      7.25      7.25
+  8  6 magic        10.99            27     10.32      9.71      8.75
+ 16  7 clifford      8.43            51      8.43      8.43      8.43
+ 16  7 magic        19.00            51     14.08     12.48     10.89

@@ -1,0 +1,25 @@
+re-checked 32 saved reservoirs: every recorded T*, N and radius reproduced
+ u  k  best N  log2(N)/u  longest T*  largest rho
+ 3  2      15       1.30           7            7
+ 3  3      37       1.74          12            9
+ 4  2      46       1.38          16           11
+ 4  3     101       1.66          20           11
+ 5  2      63       1.20          17           --
+ 5  3     279       1.62          19           --
+
+saved reservoirs with the most states, the longest forgetting time and the largest radius in each row
+u=3 k=2: most states N=15 (T*=6); longest forgetting time T*=7 (N=15); largest radius rho=7 (T*=7, N=12)
+u=3 k=3: most states N=37 (T*=12); longest forgetting time T*=12 (N=37); largest radius rho=9 (T*=9, N=22)
+u=4 k=2: most states N=46 (T*=16); longest forgetting time T*=16 (N=46); largest radius rho=11 (T*=11, N=22)
+u=4 k=3: most states N=101 (T*=13); longest forgetting time T*=20 (N=64); largest radius rho=11 (T*=14, N=36)
+u=5 k=2: most states N=63 (T*=13); longest forgetting time T*=17 (N=48)
+u=5 k=3: most states N=279 (T*=8); longest forgetting time T*=19 (N=181)
+
+reservoir with the longest T* in each row: r = u - dim I after 0, 1, ... letters of a longest
+non-synchronizing word, and the longest run of consecutive steps that any word spends at r = 1
+u=3 k=2 T*=7: profile 3221111; longest run at r=1: 4 steps
+u=3 k=3 T*=12: profile 321111111111; longest run at r=1: 10 steps
+u=4 k=2 T*=16: profile 4322211111111111; longest run at r=1: 11 steps
+u=4 k=3 T*=20: profile 43321111111111111111; longest run at r=1: 16 steps
+u=5 k=2 T*=17: profile 54321111111111111; longest run at r=1: 13 steps
+u=5 k=3 T*=19: profile 5432111111111111111; longest run at r=1: 15 steps

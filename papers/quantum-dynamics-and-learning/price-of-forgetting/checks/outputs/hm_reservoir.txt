@@ -1,0 +1,9 @@
+N=4: memory qubits u=7 (dim 128), measured m=4, period P=8
+  promise inputs, 40 random instances: max |readout law - (1/2 on (1,b), 1/2 on (0,0))|_1 = 4.44e-16
+  T* = 2N+l = 10: ranks of K_(w,r) over 30 random words/records = [1]; length T*-1, late wrap (constructed record): rank 2
+N=8: memory qubits u=9 (dim 512), measured m=4, period P=16
+  promise inputs, 40 random instances: max |readout law - (1/2 on (1,b), 1/2 on (0,0))|_1 = 5.55e-16
+  T* = 2N+l = 19: ranks of K_(w,r) over 30 random words/records = [1]; length T*-1, late wrap (constructed record): rank 2
+N=16: memory qubits u=11 (dim 2048), measured m=4, period P=32
+  promise inputs, 40 random instances: max |readout law - (1/2 on (1,b), 1/2 on (0,0))|_1 = 7.22e-16
+  T* = 2N+l = 36: ranks of K_(w,r) over 8 random words/records = [1]; length T*-1, late wrap (constructed record): rank 2

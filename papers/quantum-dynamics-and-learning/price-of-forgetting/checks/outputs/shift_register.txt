@@ -1,0 +1,5 @@
+ L qubits forget time sign-free pure states causal states  2*6^L   bits  window bound n+T*log2(3) | classical 2L+1-bit model: max |P_q - P_c|
+ 1      2           2                     3            12     12   3.58                      5.17 | 1.1e-15 over all 243 words of length 5, both starts
+ 2      3           3                     9            72     72   6.17                      7.75 | 8.9e-16 over all 2187 words of length 7, both starts
+ 3      4           4                    27           432    432   8.75                     10.34 | 6.7e-16 over all 2187 words of length 7, both starts
+ 4      5           5                    81          2592   2592  11.34                     12.92 | not run
