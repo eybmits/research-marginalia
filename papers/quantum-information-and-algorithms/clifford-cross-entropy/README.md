@@ -32,4 +32,22 @@ Lean verifies the relative-entropy inequality for posterior densities on a proba
 
 The spectral and additive certificates come from the contributed December 2026 draft *Extensive Quantum Information Supremacy on Noisy Quantum Computers*, which credits its authors and Claude for their development. The scalar shift, revised proof and verification files were developed in an AI-assisted review of that draft.
 
+## Cite this paper
+
+Markus Baumann. *How many classical bits does a 12-qubit cross-entropy score require?* Research Marginalia, version 1.0, 4 December 2026. [Release clifford-cross-entropy-v1.0](https://github.com/eybmits/research-marginalia/releases/tag/clifford-cross-entropy-v1.0)
+
+```bibtex
+@misc{baumann2026cliffordcrossentropy,
+  author       = {Baumann, Markus},
+  title        = {{How many classical bits does a 12-qubit cross-entropy score require?}},
+  year         = {2026},
+  month        = dec,
+  howpublished = {Research Marginalia, GitHub},
+  url          = {https://github.com/eybmits/research-marginalia/releases/tag/clifford-cross-entropy-v1.0},
+  note         = {Version 1.0, 4 December 2026. Not peer reviewed}
+}
+```
+
+The release keeps this version and its PDF fixed. The entry is also in [CITATION.bib](CITATION.bib).
+
 [← Paper catalog](../../)

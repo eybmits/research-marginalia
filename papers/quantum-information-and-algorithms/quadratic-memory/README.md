@@ -34,4 +34,22 @@ The Python checker computes $T_{18}$ exactly, verifies $2^{830}<T_{18}<2^{831}$,
 
 This note presents the energy lemma and its finite communication consequence from the contributed December 2026 draft *Quadratic, noise-robust and efficiently verifiable quantum memory advantage*. The draft acknowledges AI assistance with the analysis and computer checks. The present write-up and verification files were also prepared with AI assistance.
 
+## Cite this paper
+
+Markus Baumann. *Classical memory at small bias for quadratic directional derivatives*. Research Marginalia, version 1.0, 4 December 2026. [Release quadratic-memory-v1.0](https://github.com/eybmits/research-marginalia/releases/tag/quadratic-memory-v1.0)
+
+```bibtex
+@misc{baumann2026quadraticmemory,
+  author       = {Baumann, Markus},
+  title        = {{Classical memory at small bias for quadratic directional derivatives}},
+  year         = {2026},
+  month        = dec,
+  howpublished = {Research Marginalia, GitHub},
+  url          = {https://github.com/eybmits/research-marginalia/releases/tag/quadratic-memory-v1.0},
+  note         = {Version 1.0, 4 December 2026. Not peer reviewed}
+}
+```
+
+The release keeps this version and its PDF fixed. The entry is also in [CITATION.bib](CITATION.bib).
+
 [← Paper catalog](../../)

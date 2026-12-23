@@ -1,0 +1,66 @@
+cff-version: 1.2.0
+message: "To cite a single paper, use its own entry: see the references below or the section Cite this paper on the paper's page. To cite the collection, use this entry."
+title: "Research Marginalia"
+type: dataset
+authors:
+  - family-names: Baumann
+    given-names: Markus
+    affiliation: "Ludwig-Maximilians-Universität München"
+date-released: 2026-12-23
+url: "https://github.com/eybmits/research-marginalia"
+repository-code: "https://github.com/eybmits/research-marginalia"
+abstract: "Short research papers, pilot studies, benchmarks, and negative results with evidence and reproducibility materials."
+preferred-citation:
+  type: generic
+  title: "Research Marginalia"
+  authors:
+    - family-names: Baumann
+      given-names: Markus
+      affiliation: "Ludwig-Maximilians-Universität München"
+  year: 2026
+  url: "https://github.com/eybmits/research-marginalia"
+references:
+  - type: generic
+    title: "How much classical memory is a noisy quantum memory worth?"
+    authors:
+      - family-names: Baumann
+        given-names: Markus
+    collection-title: "Research Marginalia"
+    version: "1.0"
+    date-published: 2026-12-23
+    year: 2026
+    url: "https://github.com/eybmits/research-marginalia/releases/tag/noisy-quantum-memory-v1.0"
+    notes: "Not peer reviewed"
+  - type: generic
+    title: "The price of forgetting: quantum memory advantage in reservoirs with fading memory"
+    authors:
+      - family-names: Baumann
+        given-names: Markus
+    collection-title: "Research Marginalia"
+    version: "1.0"
+    date-published: 2026-12-19
+    year: 2026
+    url: "https://github.com/eybmits/research-marginalia/releases/tag/price-of-forgetting-v1.0"
+    notes: "Not peer reviewed"
+  - type: generic
+    title: "Classical memory at small bias for quadratic directional derivatives"
+    authors:
+      - family-names: Baumann
+        given-names: Markus
+    collection-title: "Research Marginalia"
+    version: "1.0"
+    date-published: 2026-12-04
+    year: 2026
+    url: "https://github.com/eybmits/research-marginalia/releases/tag/quadratic-memory-v1.0"
+    notes: "Not peer reviewed"
+  - type: generic
+    title: "How many classical bits does a 12-qubit cross-entropy score require?"
+    authors:
+      - family-names: Baumann
+        given-names: Markus
+    collection-title: "Research Marginalia"
+    version: "1.0"
+    date-published: 2026-12-04
+    year: 2026
+    url: "https://github.com/eybmits/research-marginalia/releases/tag/clifford-cross-entropy-v1.0"
+    notes: "Not peer reviewed"
