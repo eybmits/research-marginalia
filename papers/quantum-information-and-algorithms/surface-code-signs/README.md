@@ -1,4 +1,6 @@
-# Exponential suppression of logical errors by changing surface-code stabilizer signs
+# Making errors in a quantum memory cancel each other out
+
+**Paper title:** Exponential suppression of logical errors by changing surface-code stabilizer signs
 
 23 December 2026 · Theory paper
 

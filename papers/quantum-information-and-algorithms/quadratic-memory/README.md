@@ -1,4 +1,6 @@
-# Classical memory at small bias for quadratic directional derivatives
+# The classical memory cost of barely beating a guess
+
+**Paper title:** Classical memory at small bias for quadratic directional derivatives
 
 4 December 2026 · Theory note
 

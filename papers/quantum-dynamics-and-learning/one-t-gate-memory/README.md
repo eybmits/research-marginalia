@@ -1,4 +1,6 @@
-# One T gate per step makes a quantum memory exponentially costly to replace
+# A small extra gate can make quantum memory hard to replace
+
+**Paper title:** One T gate per step makes a quantum memory exponentially costly to replace
 
 23 December 2026 · Theory paper
 

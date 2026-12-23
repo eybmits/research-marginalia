@@ -1,4 +1,6 @@
-# The price of forgetting: quantum memory advantage in reservoirs with fading memory
+# Why forgetting limits the advantage of quantum memory
+
+**Paper title:** The price of forgetting: quantum memory advantage in reservoirs with fading memory
 
 19 December 2026 · Theory paper
 

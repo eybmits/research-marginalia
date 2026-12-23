@@ -1,4 +1,6 @@
-# How many classical bits does a 12-qubit cross-entropy score require?
+# How many bits does it take to match a quantum experiment?
+
+**Paper title:** How many classical bits does a 12-qubit cross-entropy score require?
 
 4 December 2026 · Benchmark analysis
 

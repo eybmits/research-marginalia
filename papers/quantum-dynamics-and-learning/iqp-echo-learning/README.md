@@ -1,4 +1,6 @@
-# Learning a noisy quantum circuit by reversing pulse signs
+# Undo a quantum computation to reveal its noise
+
+**Paper title:** Learning a noisy quantum circuit by reversing pulse signs
 
 23 December 2026 · Theory paper
 

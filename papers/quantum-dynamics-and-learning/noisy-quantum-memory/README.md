@@ -1,4 +1,6 @@
-# How much classical memory is a noisy quantum memory worth?
+# What is a noisy quantum memory worth in ordinary bits?
+
+**Paper title:** How much classical memory is a noisy quantum memory worth?
 
 23 December 2026 · Theory paper
 
