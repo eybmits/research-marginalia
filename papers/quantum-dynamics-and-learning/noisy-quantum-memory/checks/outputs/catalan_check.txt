@@ -1,0 +1,20 @@
+Catalan Gram matrix, mismatches out of 196 : 0
+Haar survival law, matches: [True, True, True, True, True]
+  j   charge M(j)   j^1.5*M   Haar E M(j)  ratio to previous
+   1  1.2500e-01   0.1250    2.000e-01   per-step 0.3600
+   2  3.9062e-02   0.1105    7.200e-02   per-step 0.4311
+   5  9.2735e-03   0.1037    7.316e-03   per-step 0.5184
+  10  3.2146e-03   0.1017    3.412e-04   per-step 0.5670
+  20  1.1257e-03   0.1007    1.583e-06   per-step 0.5989
+  50  2.8316e-04   0.1001    6.729e-13   per-step 0.6221
+ 100  9.9923e-05   0.0999    5.016e-23   per-step 0.6307
+ 200  3.5295e-05   0.0998    7.492e-43   per-step 0.6353
+limits: j^1.5 M -> 0.09973557010035816 ; Haar per-step -> 0.64
+eigenvalues ['2.05e-01', '5.29e-02', '1.88e-02', '7.33e-03', '2.78e-03', '9.96e-04', '3.40e-04', '1.12e-04', '3.59e-05', '1.12e-05', '3.44e-06', '1.03e-06', '3.04e-07', '8.83e-08']
+S=1e+02: longest single delay with S*M>1:        4   total capacity 3.23   (ln S)^2/pi^2 = 2.15
+S=1e+03: longest single delay with S*M>1:       21   total capacity 5.45   (ln S)^2/pi^2 = 4.83
+S=1e+04: longest single delay with S*M>1:       99   total capacity 7.57   (ln S)^2/pi^2 = 8.60
+S=1e+05: longest single delay with S*M>1:      463   total capacity 9.58   (ln S)^2/pi^2 = 13.43
+S=1e+06: longest single delay with S*M>1:     2150   total capacity 11.51   (ln S)^2/pi^2 = 19.34
+S=1e+08: longest single delay with S*M>1:    46334   total capacity 15.22   (ln S)^2/pi^2 = 34.38
+S=1e+10: longest single delay with S*M>1:   998236   total capacity 18.79   (ln S)^2/pi^2 = 53.72

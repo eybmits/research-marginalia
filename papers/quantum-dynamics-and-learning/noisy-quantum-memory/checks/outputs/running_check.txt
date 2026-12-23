@@ -1,0 +1,4 @@
+n=1 eps=0.0 B=10 R=3 K=1000 q=6: one-cut rms 0.0056 (worst single 0.0069) bound 0.0404 | running rms 0.0073 bound 0.1211 | signal rms 0.5790
+n=2 eps=0.0 B=10 R=3 K=1500 q=6: one-cut rms 0.0083 (worst single 0.0092) bound 0.0457 | running rms 0.0102 bound 0.1372 | signal rms 0.4461
+n=1 eps=0.15 B=10 R=3 K=800 q=6: one-cut rms 0.0031 (worst single 0.0066) bound 0.0445 | running rms 0.0052 bound 0.1524 | signal rms 0.1554
+n=2 eps=0.15 B=10 R=3 K=1200 q=6: one-cut rms 0.0072 (worst single 0.0086) bound 0.0505 | running rms 0.0127 bound 0.1706 | signal rms 0.1106

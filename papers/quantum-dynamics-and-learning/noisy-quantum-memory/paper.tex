@@ -1,0 +1,627 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newcommand{\taum}{\tau_{\rm m}}\renewcommand{\labelenumi}{(\alph{enumi})}
+\hypersetup{pdftitle={How much classical memory is a noisy quantum memory worth?},pdfauthor={Markus Baumann}}
+\makeatletter\setlength\@fptop{0pt}\makeatother
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb{E}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\eps}{\varepsilon}\newcommand{\1}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\kb}[1]{|#1\rangle\langle #1|}\newcommand{\ov}[2]{|\langle #1|#2\rangle|^2}
+\newcommand{\sgn}{\operatorname{sgn}}\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{How much classical memory is a noisy quantum memory worth?}
+\author{Markus Baumann\\[2pt]\normalsize Quantum Applications and Research Laboratory (QAR-Lab),\\ \normalsize Ludwig-Maximilians-Universit\"at M\"unchen, Oettingenstra{\ss}e 67, 80538 M\"unchen, Germany}
+\date{23 December 2026\\[2pt]\normalsize Exploratory study, not peer reviewed. Main text, followed by Supplementary Material}
+\begin{document}\maketitle
+\begin{abstract}
+\noindent
+Quantum reservoir computers are often credited with a large memory because $n$ qubits have $2^n$ levels. We ask what this memory is worth in classical bits, and where the worth can be seen. \textbf{(i)} If an $n$-qubit memory is driven by random gates and loses a fraction $\eps$ of its signal per step, the smallest number $K$ of classical memory states that keeps up satisfies
+\[ \tfrac{2}{e}\,\eps^{-(2^n-1)}\;\le\;K\;\le\;\bigl\lceil 2\,\eps^{-(2^n-1)}\bigr\rceil . \]
+So the memory is worth $(2^n-1)\log_2(1/\eps)$ bits, up to about one bit. A classical machine pays this price again at every step. \textbf{(ii)} The same argument limits classical learners: a trained two-qubit reservoir using 8.9 bits of memory in total reaches a score that no classical learner with fewer than 26.9 bits can reach. \textbf{(iii)} On benchmarks with independent random inputs the picture is the opposite. At fixed error, a continuously running quantum reservoir with readout weights of moderate size can save exponentially much memory only if its memory time is itself exponential in $n$. The advantage in (i) and (ii) is in memory, not in speed, and the tasks are artificial. All proofs are in the Supplementary Material.
+\end{abstract}
+
+\section{Introduction}
+A reservoir computer feeds a data stream into a fixed dynamical system and trains only a readout. In the quantum version the system consists of qubits. Its power is often attributed to the exponentially large state space, while a broad advantage over well-matched classical reservoirs has not been established \cite{Survey}. This paper treats one resource only, the memory carried from one step to the next, and asks two questions.
+
+\textbf{What is a noisy quantum memory worth?} A single perfect qubit can stand in for arbitrarily many classical bits in suitable sequential tasks \cite{GH}. A real qubit loses signal, and a classical memory loses signal too, because it has to round. For a \emph{single} use the balance point is known: Svegborn, Bernal and Tavakoli \cite{SBT} showed that sending a $d$-level state with a signal loss $\eps$ takes between $\eps^{-(d-1)}$ and $2\,\eps^{-(d-1)}$ classical messages. We treat a memory that is used over and over. A classical machine might avoid paying at every step, for instance by using what it knows about its own rounding errors. We show that it cannot (Section~\ref{sec:law}), and we turn this into a statement about trained reservoirs (Section~\ref{sec:train}).
+
+\textbf{Can standard benchmarks show it?} Many benchmarks for reservoirs, such as delayed recall, parity and NARMA-10, use independent random inputs. We show that at fixed error and with a memory time that is not exponentially long, they cannot reveal an exponential memory advantage, whatever the gates and measurements are (Section~\ref{sec:bench}).
+
+\section{The price of a noisy quantum memory}\label{sec:law}
+\textbf{Setting.}\label{sec:setting} Let $N=2^n$ (only $N\ge2$ is used). The \textbf{device} starts in a known pure state $\psi_0$. In step $t=1,\dots,T$ an independent Haar-random gate $G_t\in U(N)$ is announced and applied, and the state loses a fraction $\eps\in(0,1)$ of its signal:
+\begin{equation}\label{eq:device}\rho\mapsto(1-\eps)\,G_t\rho G_t^\dagger+\eps\,\1/N .\end{equation}
+After step $T$ it is measured in a fixed basis $v_1,\dots,v_N$, which gives an answer $y$.
+
+A \textbf{$K$-state machine} hears the same gates, each once and in order. Between two steps it keeps one of $K$ values. Everything else is free: computation within a step, a clock, randomness shared by all steps, and a different rule at every step. After hearing $G_T$ it gives an answer $y\in\{1,\dots,N\}$.
+
+Let $\psi_T=G_T\cdots G_1\psi_0$ be the ideal state. The \textbf{score} of an answer is $N\ov{v_y}{\psi_T}-1$. Blind guessing has mean score $0$. Since $\E|\langle v|\psi\rangle|^4=2/(N(N+1))$ for Haar-random $\psi$, the device has mean score
+\begin{equation}\label{eq:devscore}(1-\eps)^T\,\frac{N-1}{N+1}.\end{equation}
+
+\textbf{Results.} Put
+\[ a_N=\Bigl[2\bigl(\tfrac{N}{N+1}\bigr)^N\Bigr]^{1/(N-1)},\qquad \eta(K)=a_N\,K^{-1/(N-1)},\qquad b_N=\Gamma\Bigl(2+\tfrac1{N-1}\Bigr). \]
+Then $a_2=8/9$, $a_4\approx0.936$, $a_8\approx0.965$, and $a_N<1$, $a_N\to1$.
+
+\begin{theorem}[too few states lose]\label{thm:lower}
+Every $K$-state machine has mean score at most $(N-1)(1-\eta(K))^{T-1}$. Hence, if $\eps<\eta(K)$, the device has a larger mean score than every $K$-state machine as soon as
+\[ T\ \ge\ 1+\frac{\ln(N+1)+\ln\frac1{1-\eps}}{\eta(K)-\eps}. \]
+\end{theorem}
+\begin{theorem}[enough states copy perfectly]\label{thm:upper}
+If $\eps\ge b_N K^{-1/(N-1)}$, there is one $K$-state machine whose answer has exactly the device's distribution, for every sequence of gates (random or not) and every $T$.
+\end{theorem}
+\begin{corollary}[the law]\label{cor:law}
+Let $K_{\min}(\eps)$ be the smallest $K$ for which, at every $T$, some $K$-state machine has at least the device's mean score. Then
+\[ \tfrac2e\,\eps^{-(N-1)}\ \le\ K_{\min}(\eps)\ \le\ \bigl\lceil2\,\eps^{-(N-1)}\bigr\rceil. \]
+\end{corollary}
+\begin{proof}
+If $K$ keeps up at every $T$, Theorem~\ref{thm:lower} forces $\eta(K)\le\eps$, that is $K\ge a_N^{N-1}\eps^{-(N-1)}$, and $a_N^{N-1}=2(N/(N+1))^N\ge2/e$. By Theorem~\ref{thm:upper}, $K\ge b_N^{N-1}\eps^{-(N-1)}$ is enough. With $s=1/(N-1)$ we have $\ln b_N^{N-1}=\ln\Gamma(2+s)/s$. Since $\ln\Gamma$ is convex and $\ln\Gamma(2)=0$, this quotient increases with $s$, so it is at most its value $\ln\Gamma(3)=\ln2$ at $s=1$.
+\end{proof}
+
+\begin{table}[t]\centering
+\begin{tabular}{rrrr}\toprule
+Qubits & $\eps=10^{-2}$ & $\eps=10^{-3}$ & $\eps=10^{-4}$\\\midrule
+1 & 6.6 & 10.0 & 13.3\\ 2 & 19.9 & 29.9 & 39.9\\ 3 & 46.5 & 69.8 & 93.0\\ 5 & 206 & 309 & 412\\ 10 & 6{,}797 & 10{,}195 & 13{,}593\\ 20 & $6.97\times10^{6}$ & $1.045\times10^{7}$ & $1.393\times10^{7}$\\\bottomrule
+\end{tabular}
+\caption{Worth of the memory in classical bits, $(2^n-1)\log_2(1/\eps)$. The true value lies between 0.45 bits below and 1 bit above each entry, before rounding $K$ up to an integer; for small enough $\eps$ it is never below the entry (Theorem~\ref{thm:sharp}). Here $\eps$ is the loss of the \emph{whole register} in one step, and one step is a fully random $n$-qubit gate.}\label{tab:worth}
+\end{table}
+
+The lower bound rests on the following inequality, which may be of independent interest. For Hermitian $x,y$ write $\ip xy=\tr xy$ and $\|x\|^2=\ip xx$.
+\begin{theorem}[pure states have the heaviest tail]\label{thm:tail}
+Let $x,y$ be traceless Hermitian $N\times N$ matrices of norm $1$, $w$ Haar random in $U(N)$ and $T_{xy}=\tr(xwyw^\dagger)$. Let $P=\sqrt{N/(N-1)}\,(\kb\psi-\1/N)$ for a unit vector $\psi$. Then for all real $t$
+\[ \E\,(T_{xy}-t)_+^2\ \le\ \E\,(T_{PP}-t)_+^2 . \]
+For $-\frac1{N-1}\le t\le1$ the right side equals $C_N(1-t)^{N+1}$ with $C_N=\frac{2}{N(N+1)}\bigl(\frac{N-1}N\bigr)^{N-1}$.
+\end{theorem}
+
+\textbf{Idea of the lower bound.} Let $X_t(k)$ be the part of the ideal signal $\kb{\psi_t}-\1/N$ that sits in memory state $k$, and $S_t=\sum_k\|X_t(k)\|$. The next gate is independent of the memory, and the machine can only choose among $K$ directions. By Theorem~\ref{thm:tail} the best alignment it can hope for is that of $K$ pure states, which costs a factor $1-\eta(K)$. The parts $X_t(k)$ are mixed and may differ from step to step, but the inequality covers all of them, so the factors multiply: $S_{t+1}\le(1-\eta(K))S_t$.
+
+With the first power in place of the square, the inequality of Theorem~\ref{thm:tail} cannot hold for all $t$ unless the two laws agree, because $T_{xy}$ and $T_{PP}$ have the same mean and variance. It does hold near $t=1$ (Proposition~\ref{prop:first}), and this removes the loss of constants.
+\begin{theorem}[the law for small loss]\label{thm:sharp}
+For every $N\ge2$ there is $\eps_N>0$ such that for all $0<\eps<\eps_N$
+\[ \eps^{-(N-1)}\ \le\ K_{\min}(\eps)\ \le\ \bigl\lceil b_N^{N-1}\,\eps^{-(N-1)}\bigr\rceil ,\qquad 1.52<b_N^{N-1}\le2 . \]
+For one qubit $\eps_2=1$.
+\end{theorem}
+The left side is the loss of an ideal code whose $K$ cells are perfect balls. Our proof gives no value for $\eps_N$ when $N\ge3$; exact computations suggest that about $0.6$ is allowed (Section~\ref{sec:num}).
+\begin{remark}[better codes]\label{rem:codes}
+Theorem~\ref{thm:upper} works with any code of $K$ unit vectors. For large $K$ the best codes lose $(c_N/K)^{1/(N-1)}$ per step, where $c_N=(G_{D}/G_{D}^{\mathrm{ball}})^{N-1}$ compares the optimal quantizer constant in $D=2N-2$ real dimensions with that of a ball \cite{Klo}. So $\limsup_{\eps\to0}\eps^{N-1}K_{\min}(\eps)\le c_N$. The hexagonal lattice gives $c_2\le5\pi/(9\sqrt3)\approx1.0077$, and the lattice $E_6^*$ \cite{CS} gives $c_4\le1.09$. For two qubits and small $\eps$ the worth in bits is therefore known to within about $0.13$ bits.
+\end{remark}
+
+\textbf{Two fixed gates.} A reservoir usually repeats a few fixed gates. For one qubit and one explicit pair we can still prove a law of the same form. Let $c$ be the turn of the Bloch sphere by $120^\circ$ about $(1,1,1)$, let $H$ be the half turn about $(\cos22.5^\circ,\sin22.5^\circ,0)$, and let each step apply $cH$ or $c^{-1}H$ with probability $\frac12$. At the end a uniformly random direction $v$ is announced, and an answer $y=\pm1$ scores $y\,v\cdot n_T$, where $n_T$ is the ideal Bloch vector. The device scores $\frac13(1-\eps)^T$.
+\begin{theorem}[one qubit, two fixed gates]\label{thm:fixed}
+For every $K\ge2$ and every $K$-state machine the mean score is at most $\frac12(9K+2)^{1/(4.5K)}\,e^{-0.0277\,(T-10)/K}$. So a machine with $K\ge2$ states that keeps up at every $T$ needs $K\ge0.0277/\ln\frac1{1-\eps}$, while $K\ge2/\eps$ is enough by Theorem~\ref{thm:upper}.
+\end{theorem}
+For small $\eps$ the qubit is thus worth $\log_2(1/\eps)$ bits, less at most $5.2$ and plus at most $1$. The proof uses the known spectrum of this gate pair \cite{PS} (Section~\ref{sec:fixed}).
+
+\section{A trained reservoir that no small classical learner matches}\label{sec:train}
+Replaying an input many times requires storing it, which cancels a memory advantage. So we let \emph{every gate sequence be seen only once, in training and in use}, and we count the learner's own memory.
+
+\textbf{Task.} Hidden signs $\sigma\in\{\pm1\}^n$ define the target
+\[ \tau=\frac1{\sqrt n}\sum_{i=1}^n\sigma_i\,\langle\psi_T|Z_i|\psi_T\rangle . \]
+For each training sequence the learner is told only the bit $\sgn\tau$. Later it must output a number $p$ for fresh sequences. Its score is the correlation $\E[p\tau]/\sqrt{\E p^2\,\E\tau^2}$, averaged over training as well.
+
+\begin{theorem}[every classical learner]\label{thm:cap}
+Let a classical learner have $K\ge6$ memory states in total, for tracking the state, for counters and for whatever it has learned. After any amount of training its score is at most $(1-\eta(K))^{T-1}$. This holds for every target $\tau=\tr(O\kb{\psi_T})$ with $O$ traceless, even if the learner is told $O$.
+\end{theorem}
+
+\textbf{The quantum learner.} For $i=1,\dots,n$ it uses $m$ fresh sequences ($m$ odd). For each it runs the device once, reads the $i$-th measured sign $z_i=\pm1$ and adds $z_i\,\sgn\tau$ to a counter, which stops for good at $\pm C$. Then it keeps only $\hat\sigma_i$, the sign of the counter. In use it runs the device once and predicts $p=n^{-1/2}\sum_i\hat\sigma_iz_i$. Between runs it stores at most $L=2^{n-1}(2C+1)$ classical states.
+
+\begin{theorem}[the quantum learner]\label{thm:learner}
+Let $s=(1-\eps)^T$ and $\beta=\frac1n\E\bigl|\sum_i\langle\psi|Z_i|\psi\rangle\bigr|$ for Haar-random $\psi$. Let $q$ be the probability that a random walk with up-probability $\frac12(1+s\beta)$, stopped at $\pm C$, is positive after $m$ steps. Then the score is exactly $(2q-1)\,s/\sqrt{N+1}$.
+\end{theorem}
+
+\begin{table}[t]\centering\small\setlength\tabcolsep{4.5pt}
+\begin{tabular}{rrrrrrrrr}\toprule
+Qubits & $\eps$ & $\beta$ & $C$ & Training & Quantum & Score & Classical & Classical score\\
+& & & & sequences & bits, total & & bits needed & at twice the bits\\\midrule
+1 & $10^{-2}$ & 0.500 & 14 & 115 & 5.9 & 0.201 & 5.8 & no useful bound\\
+1 & $10^{-3}$ & 0.500 & 14 & 115 & 5.9 & 0.202 & 9.1 & no useful bound\\
+2 & $10^{-2}$ & 0.250 & 29 & 950 & 8.9 & 0.156 & 17.0 & $\le0.22$\\
+\textbf{2} & $\mathbf{10^{-3}}$ & 0.250 & 29 & 946 & \textbf{8.9} & \textbf{0.157} & \textbf{26.9} & $\le2\times10^{-7}$\\
+3 & $10^{-2}$ & 0.153 & 47 & 3{,}783 & 11.6 & 0.116 & 38.4 & $\le4\times10^{-5}$\\
+3 & $10^{-3}$ & 0.153 & 47 & 3{,}765 & 11.6 & 0.117 & 61.7 & $<10^{-44}$\\
+4 & $10^{-3}$ & 0.096 & 74 & 12{,}548 & 14.2 & 0.085 & 129.5 & $<10^{-132}$\\\bottomrule
+\end{tabular}
+\caption{Runs of $T=1/\eps$ steps. ``Quantum bits, total'' is $n+\log_2L$, qubits plus learner. ``Score'' is the exact value of Theorem~\ref{thm:learner}. ``Classical bits needed'' is $(N-1)\log_2\bigl(a_N/(1-S^{1/(T-1)})\bigr)$ for that score $S$: by Theorem~\ref{thm:cap} every classical learner with fewer bits in total scores less, whatever it has learned. One qubit at $\eps=10^{-2}$ shows no advantage.}\label{tab:train}
+\end{table}
+
+\textbf{How to read Table~\ref{tab:train}.} One run can never score more than $s/\sqrt{N+1}$, so single predictions are weak; the statement concerns averages over many inputs. Someone must compute $\sgn\tau$ for the training sequences, and that teacher is not counted.
+
+\section{Benchmarks with independent inputs cannot show an exponential saving}\label{sec:bench}
+Now let the inputs $x_1,x_2,\dots$ be independent of each other, with $b$ bits per input ($b=\infty$ is allowed). The device may use any gates, noise, mid-circuit measurements and feedback. \emph{Everything} it carries from one step to the next is counted: $n$ is the number of qubits of one copy, including classical records. Its output has mean $\tr(O_t\rho_t)$ with $\|O_t\|\le w$, where $w$ is the size of the trained weights. The target is any function of the inputs, possibly with independent noise, and the score is the time-averaged root-mean-square error (RMSE). The device forgets with \textbf{memory time} $\taum$: for every traceless $D$ that is independent of the next $l$ inputs, the trace norm of $D$ after $l$ more steps is at most $c\,e^{-l/\taum}\|D\|_1$ in root mean square.
+
+\textbf{The easy bound.} Storing the last $\lceil\taum\ln(2cw/\delta)\rceil$ inputs reproduces the output up to an error $\delta$. This is linear in $\taum$ and says nothing for inputs of unlimited precision. The next result improves both points.
+
+\begin{theorem}[a classical machine for every reservoir]\label{thm:running}
+Let $B,R,K,h\ge1$ be integers, $L=RB$ and $\eta^2=(2\ln2)\,n/K+4^{-h}$. Some classical machine with
+\[ M=Kh+(B-1)\,b+\lceil\log_2B\rceil\ \text{ bits} \]
+(and a clock, shared randomness and unlimited computation within a step) has, for a known start state, an RMSE of at most
+\[ \text{(the device's RMSE)}\;+\;w\Bigl(R\,\eta+\frac{2c\,e^{-L/\taum}}{1-e^{-B/\taum}}\Bigr). \]
+\end{theorem}
+\begin{corollary}[no exponential saving at normal memory times]\label{cor:noexp}
+Fix the extra error $\delta$ and let $w$ and $c$ grow at most polynomially with $n$.
+\begin{enumerate}\setlength\itemsep{0pt}
+\item With $b<\infty$, a number of bits of order $b^{2/3}(hn)^{1/3}(wL/\delta)^{2/3}$ is enough, where $L$ is of order $\taum$ and $h$ of order $1$, up to logarithms. The growth is $\taum^{2/3}$ instead of $\taum$.
+\item With $B=1$ the input precision drops out, and order $hn\,(wL/\delta)^2$ bits are enough.
+\item Suppose every classical machine within $\delta$ of the device needs at least $2^{an}$ bits. Then $\taum\ge2^{1.5\,an}/\mathrm{poly}(n)$ if $b$ is polynomial in $n$, and $\taum\ge2^{an/2}/\mathrm{poly}(n)$ in general.
+\end{enumerate}
+\end{corollary}
+A large state space alone therefore gives no exponential saving on such benchmarks. For inputs of finite precision this conclusion already follows from the easy bound, with a different exponent. New are the case of unlimited precision and the slower growth with $\taum$. Table~\ref{tab:sizes} shows that for 8-bit inputs the new machine is the smaller one only above a memory time of about $10^4$ steps.
+
+\begin{table}[t]\centering
+\begin{tabular}{rrr}\toprule
+Memory time $\taum$ & Storing recent inputs & Machine of Theorem~\ref{thm:running}\\\midrule
+$10^2$ & \textbf{2{,}400} & 13{,}400\\ $10^4$ & \textbf{240{,}000} & 250{,}000\\ $10^6$ & 24 million & \textbf{6.4 million}\\ $10^8$ & 2.4 billion & \textbf{168 million}\\\bottomrule
+\end{tabular}
+\caption{Classical bits that are guaranteed to be enough for a device of 10 qubits with $w=1$, 8-bit inputs and an extra error of $0.1$. The smaller number in each row is bold.}\label{tab:sizes}
+\end{table}
+
+For recall and parity the comparison is almost exact. The \emph{capacity} $C$ of a target is its squared correlation with the output.
+\begin{theorem}[recall and parity]\label{thm:recall}
+Let the inputs be fair random bits and let the device carry $S$ copies of $n$ qubits, measured in any way.
+If at every step it outputs the input from $d$ steps back with time-averaged capacity $C$, then $nS\ge dC/(2\ln2)$, while $\lceil dC\rceil$ classical bits reach the same capacity. The same holds for the parity of two inputs, the older of which is $d$ steps back.
+\end{theorem}
+So one qubit in one copy is worth at most $2\ln2\approx1.39$ classical bits on these tasks. Ten qubits read out with 1{,}000 copies are worth less than 2 kB. For typical chaotic reservoirs even less is needed: with independent random gates and a standard erase-and-write encoding of uniform inputs, the last ten inputs fix the output to within $1\%$ of its variance for \emph{every} number of qubits (Proposition~\ref{prop:chaos}; compare \cite{Wang2,Baum}).
+
+\textbf{Where an exponential saving can still hide.} Theorem~\ref{thm:running} leaves room for memory times exponential in $n$, for outputs so small that exponentially large weights are needed, and for input streams whose past and future share exponentially many bits. The law of Section~\ref{sec:law} is of the second kind: its inputs are whole random gates and its signal is exponentially small in $n$. We conjecture that for independent inputs $\mathrm{poly}(nw^2/\delta^2)\cdot\log\taum$ bits are always enough. A counterexample would be an exponential quantum memory advantage on a simple random-input task.
+
+\section{What a conserved charge changes}
+Real devices often conserve a quantity such as the total $Z$. Section~\ref{sec:charge} studies a chain of $n$ qubits with random charge-conserving gates. None of these results is a quantum advantage.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Slow forgetting.} The memory of an input $j$ steps back fades no faster than about $0.1\,j^{-3/2}$. This is proved for $j\le n/2-1$; a diffusion estimate suggests that it lasts for about $n^2$ steps. Without the conservation law the memory falls by a constant factor per step.
+\item \textbf{A ceiling.} For fresh random gates, the memory strength summed over all past inputs is at most $13/2$ on average, for every $n$. At a fixed number of shots, more qubits do not keep adding usable memory.
+\item \textbf{A rule for multi-qubit patterns.} If the circuit is fully dephased, or has no interactions, a pattern of $m$ qubits holds only products of exactly $m$ inputs. Coherence and interactions together break this rule, and in our six-qubit tests this accounts for most of the gain over dephased circuits.
+\end{itemize}
+On the NARMA-10 benchmark the average six-qubit circuit explained $0.67$ of the variance with $10^6$ shots. The best of 40 simple classical machines with six bits explained $0.71$.
+
+\section{Relation to earlier work}
+\textbf{One use of the memory.} For a single transmission, the bounds $\eps^{-(N-1)}$ and $2\,\eps^{-(N-1)}$ and the copying protocol behind Theorem~\ref{thm:upper} are due to Svegborn, Bernal and Tavakoli \cite{SBT}; see also \cite{Naik}. There the reconstructed states can be taken pure. Over many steps the stored conditional states are mixed and the machine may use a different rule at every step; Theorem~\ref{thm:tail} and Proposition~\ref{prop:first} are what is needed to exclude a gain from this. Unconditional memory separations for a state that is prepared once were demonstrated on trapped ions \cite{Kre}, and optimal communication bounds are in \cite{Ans}. A noisy quantum memory above a proven bound for equally large classical memories, again stored once, is reported in \cite{Wang}.
+
+\textbf{Many uses.} That one classical bit handed along a chain loses a constant factor per step is known from quantum communication complexity \cite{Gal,Tro}. For classical sources, Feng and Meng \cite{FM} showed that a $K$-state generator with a free clock pays a rounding loss at every step. The quantity $Q_t$ in the proof of Theorem~\ref{thm:cap} was used for a single message by Barnes, Han and \"Ozg\"ur \cite{BHO}. Ng, Li, Gu and Thompson \cite{Ng} prove an unbounded memory gap for single-shot sequence classification without noise. Prakash \cite{Pra} treats a promise problem on graphs, with some discussion of noise.
+
+\textbf{Learning.} Exponential memory advantages for learning from streams are known for ideal, error-corrected machines \cite{Zhao}. Counting both classical and quantum memory of a learner goes back at least to \cite{LRZ}, with a negative result for parities. A trained qubit above a proven two-state bound was shown in \cite{Yang}.
+
+\textbf{Benchmarks.} The proof of Theorem~\ref{thm:running} adapts the learning of quantum states from few measurements \cite{Aar,OLS}. For one fixed measurement at one time, $n$ qubits are no better than $n$ bits \cite{FW}. Limits set by finite shots are studied in \cite{Hu}, and limits on learnable targets in \cite{Li}. That scrambling reservoirs forget exponentially, and that their kernels do not depend on size, is known \cite{Xio,Wang2}. For reservoirs read out shot by shot, a companion study \cite{BauP} bounds the memory by the length of the forgetting window and gives a designed reservoir with an exponential memory advantage. It forgets only after exponentially many steps, and its inputs are not independent.
+
+\textbf{Extremal tails.} That rank-one spectra have the heaviest tails is known for Gaussian quadratic forms \cite{SB,Hal}. The exact density of $T_{xy}$ is classical; see \cite{Zha} for a recent account. Size estimates for the related matrix integral, with unspecified constants, are in \cite{GS}.
+
+\textbf{What appears to be new} is the two-sided law for repeated use at every $n$, the tail inequality with its sharp extremal case, explicit bounds for noisy devices of a few qubits that count the learner's memory, and Theorem~\ref{thm:running}. We found no earlier statement of these, but a literature search cannot exclude one. Our search on benchmarks was shorter than the one on the memory law.
+
+\section{Limits and open questions}
+\begin{itemize}\setlength\itemsep{1pt}
+\item The tasks in Sections~\ref{sec:law} and~\ref{sec:train} are artificial. Nothing here speeds up forecasting on ordinary data, and the advantage is in memory only. A few bytes of ordinary memory solve every row of Table~\ref{tab:train} with up to two qubits.
+\item The count concerns \emph{distinguishable states}. An analog classical system is not covered unless its resolution is specified.
+\item A step in Section~\ref{sec:law} is a Haar-random gate on all $n$ qubits. On hardware its loss grows with $n$, so the large entries of Table~\ref{tab:worth} do not describe present machines without error correction. For fixed gates we have only Theorem~\ref{thm:fixed}.
+\item Theorem~\ref{thm:running} says nothing about computing time. Its machine works with $2^n$-dimensional matrices inside a step. A quantum reservoir could still be faster.
+\item Benchmarks with dependent inputs, such as chaotic time series, are not covered unless a short statistic separates past from future (Section~\ref{sec:running}).
+\item For $n\ge2$ we do not know $\eps_N$ in Theorem~\ref{thm:sharp}, nor whether the constant $c_N$ of Remark~\ref{rem:codes} is the exact limit of $\eps^{N-1}K_{\min}(\eps)$.
+\end{itemize}
+
+\section*{Status, code and use of AI}
+This is the final version of an exploratory study. It will not be developed further and has not been submitted anywhere. The study was carried out with Claude (Anthropic), an AI system, in sessions directed by Markus Baumann. Claude developed the results, proofs, code and text, and also checked the proofs. No human expert has verified them. Table~\ref{tab:status} in the Supplementary Material lists what each result relies on. The scripts and outputs behind the numbers, and a record of what else was tried, are in the \href{https://github.com/eybmits/research-marginalia/tree/main/papers/quantum-dynamics-and-learning/noisy-quantum-memory}{repository entry}. Corrections are welcome there.
+
+\begin{thebibliography}{99}\setlength\itemsep{0pt}\setlength\parskip{0pt}\linespread{0.92}\footnotesize
+\bibitem{GH} E. F. Galv\~ao, L. Hardy, Substituting a qubit for an arbitrarily large number of classical bits, \emph{Phys. Rev. Lett.} 90, 087902 (2003), \arx{quant-ph/0110166}.
+\bibitem{SBT} E. Svegborn, A. Bernal, A. Tavakoli, The classical complexity of quantum state transmission, \arx{2611.26126} (2026).
+\bibitem{Naik} S. G. Naik, M. Zartab, N. Gisin, M. Banik, No-go theorem for generic simulation of qubit channels with finite classical resources, \arx{2501.15807} (2025).
+\bibitem{FFL} E. Feigin, G. Fourier, P. Littelmann, PBW filtration and bases for irreducible modules in type $A_n$, \emph{Transform. Groups} 16, 71--89 (2011), \arx{1002.0674}.
+\bibitem{Bar} Y. Baryshnikov, GUEs and queues, \emph{Probab. Theory Relat. Fields} 119, 256--274 (2001).
+\bibitem{Pre} A. Pr\'ekopa, On logarithmic concave measures and functions, \emph{Acta Sci. Math. (Szeged)} 34, 335--343 (1973).
+\bibitem{Klo} B. Kloeckner, Approximation by finitely supported measures, \emph{ESAIM: COCV} 18, 343--359 (2012).
+\bibitem{CS} J. H. Conway, N. J. A. Sloane, Voronoi regions of lattices, second moments of polytopes, and quantization, \emph{IEEE Trans. Inf. Theory} 28, 211--226 (1982).
+\bibitem{SB} G. J. Sz\'ekely, N. K. Bakirov, Extremal probabilities for Gaussian quadratic forms, \emph{Probab. Theory Relat. Fields} 126, 184--202 (2003).
+\bibitem{Hal} E. Hallman, Extremal bounds for Gaussian trace estimation, \arx{2411.15454} (2024).
+\bibitem{Zha} L. Zhang, Exact probability laws of random inner products: Dirichlet splines, overlaps, uncertainty, and Bargmann invariants, \arx{2610.25196} (2026).
+\bibitem{Kre} W. Kretschmer et al., Demonstrating an unconditional separation between quantum and classical information resources, \arx{2509.07255} (2025).
+\bibitem{Ans} R. Anselm, M. Ding, D. Gilboa, S. Grewal, Optimal and verifiable quantum advantages in communication complexity, \arx{2610.05585} (2026).
+\bibitem{Wang} M. Wang, X. Xue, M. Chung, T. Guggemos, P. V. Coveney, Quantum memory beyond classical bounds for long-context language models, \arx{2612.16703} (2026).
+\bibitem{Gal} E. F. Galv\~ao, A feasible quantum communication complexity protocol, \emph{Phys. Rev. A} 65, 012318 (2002), \arx{quant-ph/0106121}.
+\bibitem{Tro} P. Trojek et al., Experimental quantum communication complexity, \emph{Phys. Rev. A} 72, 050305(R) (2005), \arx{quant-ph/0502066}.
+\bibitem{FM} P. Feng, C. Meng, Recursive memory for prediction and generation, \arx{2611.13760} (2026).
+\bibitem{BHO} L. P. Barnes, Y. Han, A. \"Ozg\"ur, Lower bounds for learning distributions under communication constraints via Fisher information, \arx{1902.02890} (2019).
+\bibitem{Ng} K. K. Ng, H. J. Li, M. Gu, J. Thompson, Single-shot online sequence classification with unbounded quantum memory advantage, \arx{2608.23669} (2026).
+\bibitem{Pra} S. Prakash, Quantum memory advantage from contextuality, \arx{2607.00507} (2026).
+\bibitem{Zhao} H. Zhao et al., Exponential quantum advantage in processing massive classical data, \arx{2604.07639} (2026).
+\bibitem{LRZ} Q. Liu, R. Raz, W. Zhan, Memory-sample lower bounds for learning with classical-quantum hybrid memory, \arx{2303.00209} (2023).
+\bibitem{Yang} C. Yang et al., Provable superior accuracy in machine learned quantum models, \arx{2105.14434} (2021).
+\bibitem{GS} P. Graczyk, P. Sawyer, Sharp estimates of radial Dunkl and heat kernels in the complex case $A_n$, \arx{2012.12022} (2020).
+\bibitem{Survey} S. Tariq, M. Talha, A. Ali, M. Diyan, S. Chatzinotas, Quantum reservoir computing: recent advances and future directions, \arx{2607.18552} (2026).
+\bibitem{Aar} S. Aaronson, The learnability of quantum states, \arx{quant-ph/0608142} (2006).
+\bibitem{OLS} S. Aaronson, X. Chen, E. Hazan, S. Kale, A. Nayak, Online learning of quantum states, \arx{1802.09025} (2018).
+\bibitem{FW} P. E. Frenkel, M. Weiner, Classical information storage in an $n$-level quantum system, \emph{Commun. Math. Phys.} 340, 563--574 (2015), \arx{1304.5723}.
+\bibitem{Hu} F. Hu et al., Tackling sampling noise in physical systems for machine learning applications: fundamental limits and eigentasks, \emph{Phys. Rev. X} 13, 041020 (2023), \arx{2307.16083}.
+\bibitem{Li} H. J. Li et al., Learning capacity of noisy quantum temporal processors, \arx{2612.07737} (2026).
+\bibitem{Xio} W. Xiong et al., Role of scrambling and noise in temporal information processing with quantum systems, \arx{2505.10080} (2025).
+\bibitem{Wang2} C. Wang, Emergent recursive kernels in quantum reservoir computing, \arx{2610.34430} (2026).
+\bibitem{Baum} M. Baumann, G. Stenzel, J. Stein, C. Linnhoff-Popien, When can quantum extreme learning machines replace quantum reservoirs?, \arx{2609.31027} (2026).
+\bibitem{BauP} M. Baumann, The price of forgetting: quantum memory advantage in reservoirs with fading memory, \emph{Research Marginalia} (2026), \href{https://github.com/eybmits/research-marginalia/releases/tag/price-of-forgetting-v1.0}{release price-of-forgetting-v1.0}.
+\bibitem{PS} O. Parzanchevski, P. Sarnak, Super-golden-gates for $PU(2)$, \emph{Adv. Math.} 327, 869--901 (2018), \arx{1704.02106}.
+\bibitem{Ban} J. Bannister, K. Klobas, C. Rylands, B. Bertini, Initial state memory in finite random brickwork circuits, \arx{2603.23469} (2026).
+\bibitem{San} A. Sannia, G. L. Giorgi, R. Zambrini, Exponential concentration and symmetries in quantum reservoir computing, \arx{2505.10062} (2025).
+\bibitem{Pet} N. Petropoulos, E. Blokhina, To predict or to persist: how decoherence shapes learning in a spin-qubit quantum reservoir, \arx{2611.26215} (2026).
+\end{thebibliography}
+
+\clearpage
+\setcounter{section}{0}\setcounter{theorem}{0}\setcounter{table}{0}\setcounter{equation}{0}
+\renewcommand{\thesection}{S\arabic{section}}\renewcommand{\thetheorem}{S\arabic{theorem}}\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\theHsection}{S\arabic{section}}\renewcommand{\theHtheorem}{S\arabic{theorem}}\renewcommand{\theHtable}{S\arabic{table}}\renewcommand{\theHequation}{S\arabic{equation}}
+\phantomsection\addcontentsline{toc}{part}{Supplementary Material}
+\begin{center}{\LARGE Supplementary Material}\\[6pt]{\large How much classical memory is a noisy quantum memory worth?}\end{center}
+\medskip
+\noindent Sections~\ref{sec:sup1}--\ref{sec:num} prove and test the results on the price of a noisy memory and on trained reservoirs. Sections~\ref{sec:running}--\ref{sec:chaos} treat benchmarks with independent inputs, Section~\ref{sec:fixed} two fixed gates and Section~\ref{sec:charge} reservoirs with a conserved charge. Section~\ref{sec:status} lists what each result relies on. Numbers without an S refer to the main text.
+
+\section{Proof of Theorem \ref{thm:upper}: a machine that copies the device}\label{sec:sup1}
+\textbf{A good code.} Let $s=1/(N-1)$. For unit vectors $\phi_1,\dots,\phi_K$ and Haar-random $u$ put
+\[ W=\frac{N\,\E\max_j\ov{\phi_j}{u\phi}-1}{N-1}. \]
+Draw the $\phi_j$ independently at random. Each $x_j=1-\ov{\phi_j}{u\phi}$ satisfies $\Pr(x_j>t)=1-t^{N-1}$, so
+\[ \E\min_jx_j=\int_0^1(1-t^{N-1})^K\,dt=\frac{\Gamma(1+s)\,\Gamma(K+1)}{\Gamma(K+1+s)}\le\Gamma(1+s)\,K^{-s}. \]
+The last step uses convexity of $\ln\Gamma$: $\ln\Gamma(K+1+s)-\ln\Gamma(K+1)\ge s\,[\ln\Gamma(K+1)-\ln\Gamma(K)]=s\ln K$. As $1-W=\frac N{N-1}\E\min_jx_j$ on average and $\frac{N}{N-1}\Gamma(1+s)=(1+s)\Gamma(1+s)=\Gamma(2+s)$, some code has $1-W\le b_NK^{-s}\le\eps$. Fix it.
+
+\textbf{The machine.} The shared randomness contains independent unitaries $h_0,h_1,\dots$; memory value $j$ at time $t$ stands for the state $h_t\phi_j$. Here $h_1,h_2,\dots$ are Haar random, and $h_0$ is chosen with $h_0\phi_1=\psi_0$; the machine starts with $j=1$. When $G=G_{t+1}$ is announced and the memory is $j$, let $\psi=Gh_t\phi_j$ and move to the index $i$ that maximises $\ov{h_{t+1}\phi_i}{\psi}$.
+
+Average over $h=h_{t+1}$. The mean of $\kb{h\phi_i}$ depends covariantly on $\psi$: replacing $\psi$ by $g\psi$ and $h$ by $gh$ changes nothing else. So it commutes with every unitary that fixes $\psi$ and has the form $a\kb\psi+(1-a)\1/N$. Its overlap with $\psi$ is $a+(1-a)/N=\E\max_i\ov{h\phi_i}\psi$, hence $a=W$. The stored state is therefore mapped, on average, by $\rho\mapsto W\,G\rho G^\dagger+(1-W)\1/N$. If $W>1-\eps$, replace the new index by a uniformly random one with probability $1-(1-\eps)/W$; averaged over $h$ a random index stands for $\1/N$. Now the average map is exactly \eqref{eq:device}. By linearity the stored state after $T$ steps equals the device's state on average, and measuring it (the machine knows the vector, so it can draw $y$) gives the device's distribution. \qed
+
+\section{Proof of Theorem \ref{thm:tail}}
+By continuity we may assume that $x$ and $y$ have distinct eigenvalues $x_1>\dots>x_N$ and $y_1>\dots>y_N$. Let $t_{\max}=\sum_ix_iy_i\le1$, $t_*=-1/(N-1)$ and $\Psi(t)=\E(T_{xy}-t)_+^2$. Recall $\E T_{xy}=0$ and $\E T_{xy}^2=1/(N^2-1)$.
+
+\begin{lemma}[a polytope behind $T_{xy}$]\label{lem:poly}
+Let $F$ be the set of all $(s_{ij})_{1\le i<j\le N}$ with $s_{ij}\ge0$ such that along every path of pairs from $(i,i+1)$ to $(j-1,j)$ with steps $(p,q)\to(p,q+1)$ or $(p,q)\to(p+1,q)$ the sum of the $s_{pq}$ is at most $y_i-y_j$. If $s$ is uniform on $F$, then $T_{xy}$ has the law of $t_{\max}-\sum_{i<j}(x_i-x_j)\,s_{ij}$.
+\end{lemma}
+\begin{proof}
+Shifting $y$ by a multiple of $\1$ changes neither side beyond a common constant, so let $y$ first be an integral dominant weight. By the theorem of Feigin, Fourier and Littelmann \cite{FFL} the lattice points of $F$ label a basis of the irreducible $GL_N$-module of highest weight $y$, and $s$ has weight $y-\sum s_{ij}(e_i-e_j)$. Gelfand--Tsetlin patterns label another weight basis. So for every weight both polytopes contain the same number of lattice points. Apply this to $ky$, divide by $k$ and let $k\to\infty$: the uniform measures on $F$ and on the Gelfand--Tsetlin polytope have the same image in weight space. For the Gelfand--Tsetlin polytope this image is the law of the diagonal of $wyw^\dagger$ \cite{Bar}. Since $T_{xy}=\sum_ix_i(wyw^\dagger)_{ii}$ when $x$ is diagonal, the claim holds for integral $y$, by scaling for rational $y$, and by continuity for all $y$.
+\end{proof}
+
+\begin{lemma}\label{lem:logc}
+On $(-\infty,t_{\max})$, $\Psi$ is a log-concave function of $\rho=\ln(t_{\max}-t)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:poly} and with $s_{ij}=e^{r_{ij}}$, up to a constant factor,
+\[ \Psi=\int dr\;e^{\sum r_{ij}}\;\mathbf 1[e^r\in F]\;e^{2\rho}\Bigl(1-\sum_{i<j}(x_i-x_j)e^{r_{ij}-\rho}\Bigr)_+^2 . \]
+The conditions defining $F$ read ``a sum of exponentials is at most a constant'', so $\{r:e^r\in F\}$ is convex. The bracket is the positive part of a concave function of $(r,\rho)$, because $x_i-x_j>0$. Hence the integrand is jointly log-concave in $(r,\rho)$, and so is its marginal by Pr\'ekopa's theorem \cite{Pre}.
+\end{proof}
+
+\begin{lemma}\label{lem:start}
+$2(1-t_*)\,\E(T_{xy}-t_*)_+\ \ge\ (N+1)\,\Psi(t_*)$.
+\end{lemma}
+\begin{proof}
+The left side is at least $2(1-t_*)(-t_*)=2N/(N-1)^2$. The right side is at most $(N+1)\,\E(T_{xy}-t_*)^2=(N+1)\bigl[\frac1{N^2-1}+\frac1{(N-1)^2}\bigr]=\frac{2N}{(N-1)^2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:tail}]
+\emph{The pure pair.} $T_{PP}=1-\frac N{N-1}S$ with $S=1-\ov\psi{w\psi}$, which has density $(N-1)S^{N-2}$ on $[0,1]$. For $t_*\le t\le1$ a Beta integral gives $\E(T_{PP}-t)_+^2=(1-t)^2\bigl(\tfrac{(N-1)(1-t)}N\bigr)^{N-1}\tfrac2{N(N+1)}=C_N(1-t)^{N+1}$.
+
+\emph{Case $t\le t_*$.} Here $T_{PP}\ge t$ always, so $\E(T_{PP}-t)_+^2=\E(T_{PP}-t)^2=\E(T_{xy}-t)^2\ge\Psi(t)$, because first and second moments agree.
+
+\emph{Case $t_*\le t<t_{\max}$.} (Note $t_{\max}>0>t_*$.) Consider
+\[ e(t)=-\frac{(1-t)\Psi'(t)}{\Psi(t)}=\frac{1-t}{t_{\max}-t}\cdot\frac{d\ln\Psi}{d\rho}. \]
+The second factor is positive, and by Lemma~\ref{lem:logc} it does not decrease when $t$ grows, since $\rho$ falls. The first factor is positive and does not decrease, because $t_{\max}\le1$. So $e$ is nondecreasing. As $\Psi'(t)=-2\,\E(T_{xy}-t)_+$, Lemma~\ref{lem:start} says $e(t_*)\ge N+1$. Therefore
+\[ \frac{d}{dt}\ln\frac{\Psi(t)}{(1-t)^{N+1}}=\frac{N+1-e(t)}{1-t}\le0 , \]
+and $\Psi(t)/\bigl(C_N(1-t)^{N+1}\bigr)$, which is at most $1$ at $t_*$ by the previous case, stays at most $1$.
+
+\emph{Case $t\ge t_{\max}$.} Then $\Psi(t)=0$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:lower}}
+\begin{lemma}[one step]\label{lem:step}
+Let $x,Y_1,\dots,Y_K$ be traceless Hermitian of norm $1$, $w$ Haar random and $M=\max_j\tr(Y_jwxw^\dagger)$. Then $\E M\le1-\eta(K)$. If $K\ge6$, also $\bigl(\E M_+^2\bigr)^{1/2}\le1-\eta(K)$.
+\end{lemma}
+\begin{proof}
+For $K=1$, $\E M=0<1-a_N$. Let $K\ge2$ and $t=1-u$ with $0\le u\le\frac N{N-1}$. Since $(M-t)_+^2\le\sum_j(\tr(Y_jwxw^\dagger)-t)_+^2$, Theorem~\ref{thm:tail} gives $\E(M-t)_+^2\le KC_Nu^{N+1}$. Hence
+\begin{equation}\label{eq:opt}\E M\le t+\bigl(\E(M-t)_+^2\bigr)^{1/2}\le1-u+(KC_N)^{1/2}u^{(N+1)/2}.\end{equation}
+The right side is smallest at $u^{N-1}=\frac4{KC_N(N+1)^2}=\frac{2N}{(N+1)K}\bigl(\frac N{N-1}\bigr)^{N-1}$, which is allowed because $\frac{2N}{N+1}<2\le K$. Its value there is $1-\frac{N-1}{N+1}u=1-a_NK^{-1/(N-1)}$.
+If $t\ge0$, then $M_+\le t+(M-t)_+$, and Minkowski's inequality bounds $(\E M_+^2)^{1/2}$ by the right side of \eqref{eq:opt} too. The optimal $u$ is at most $1$ if $K\ge\frac{2N}{N+1}(\frac N{N-1})^{N-1}$, and this number is below $2e<6$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:lower}]
+Fix the shared randomness. Let $m_t$ be the memory after gate $t$, so $m_{t+1}=f_t(m_t,G_{t+1})$, and
+\[ X_t(k)=\E\bigl[(\kb{\psi_t}-\1/N)\,\mathbf 1\{m_t=k\}\bigr],\qquad S_t=\sum_k\|X_t(k)\|,\qquad S_0=c:=\sqrt{(N-1)/N}. \]
+The gate $w=G_{t+1}$ is independent of $m_t$ and $\psi_t$. With $x_k=X_t(k)/\|X_t(k)\|$ and $Y_j=X_{t+1}(j)/\|X_{t+1}(j)\|$ (terms with zero norm may be dropped, or given an arbitrary direction),
+\[ S_{t+1}=\sum_j\ip{Y_j}{X_{t+1}(j)}=\sum_k\|X_t(k)\|\;\E_w\,\tr\bigl(Y_{f_t(k,w)}\,wx_kw^\dagger\bigr)\le\bigl(1-\eta(K)\bigr)S_t \]
+by Lemma~\ref{lem:step}. The answer $y$ after gate $T$ depends on $m_{T-1}$ and $G_T$ and scores $N\ip{\kb{v_y}-\1/N}{\kb{\psi_T}-\1/N}$, and $\|\kb{v_y}-\1/N\|=c$. So the mean score is at most $Nc\,S_{T-1}\le Nc^2(1-\eta)^{T-1}=(N-1)(1-\eta)^{T-1}$. Averaging over the shared randomness keeps the bound.
+
+By \eqref{eq:devscore} the device is ahead if $\bigl(\frac{1-\eps}{1-\eta}\bigr)^{T-1}(1-\eps)>N+1$. Since $\frac{1-\eta}{1-\eps}=1-\frac{\eta-\eps}{1-\eps}<e^{-(\eta-\eps)}$, the stated $T$ is enough.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:sharp}}
+\begin{proposition}\label{prop:first}
+For every $N\ge2$ there is $t_N<1$ such that for all traceless Hermitian $x,y$ of norm $1$ and all $t_N\le t\le1$
+\[ \E(T_{xy}-t)_+\ \le\ \E(T_{PP}-t)_+=\frac{S_t^N}{N-1},\qquad S_t=\frac{N-1}N(1-t). \]
+For $N=2$ one can take $t_2=-1$.
+\end{proposition}
+\begin{proof}
+The formula for the pure pair follows from the density of $S$ given above. For $N=2$ every $x$ of norm $1$ is unitarily equivalent to $P$ and there is nothing to show. Let $N\ge3$ and suppose the claim is false. Then there are $t_n\to1$ and pairs $(x_n,y_n)$ with $\E(T_{x_ny_n}-t_n)_+>S_{t_n}^N/(N-1)$. Write $v_n=1-t_n$. We may take $x_n,y_n$ diagonal with nonincreasing entries. The left side is positive and $T_{x_ny_n}\le\ip{x_n}{y_n}$, so $\ip{x_n}{y_n}>t_n\to1$. Along a subsequence, $x_n$ and $y_n$ converge to the same limit $x$. Constants $C$ below do not depend on $n$.
+
+\emph{Case 1: $x$ is not $P$ or $-P$ up to a permutation.} Let $n_1,\dots,n_r$ be the multiplicities of $x$ and $E_a$ the projector on the first $n_1+\dots+n_a$ coordinates. On the event $T>t_n$ we have $\|x_n-wy_nw^\dagger\|^2=2-2T<2v_n$. For large $n$ the clusters of eigenvalues of $x_n$ and $y_n$ stay separated by a fixed gap, so by the Davis--Kahan theorem $\|E_a-wE_aw^\dagger\|\le C\sqrt{v_n}$ for all $a$. This puts the flag $(wE_aw^\dagger)_a$ into a ball of radius $C\sqrt{v_n}$ in a flag manifold of real dimension $d=N^2-\sum_an_a^2$, so $\Pr(T>t_n)\le Cv_n^{d/2}$ and $\E(T-t_n)_+\le Cv_n^{1+d/2}$. If $r\ge3$, then $d\ge4N-6$. If $r=2$, both multiplicities are at least $2$, so $N\ge4$ and $d\ge4N-8$. In both cases $1+d/2>N$, which contradicts the lower bound $S_{t_n}^N/(N-1)$ of order $v_n^N$.
+
+\emph{Case 2: $x=\pm P$.} Replacing $(x_n,y_n)$ by $(-x_n,-y_n)$ does not change $T$, so let $x=P$ with $\psi=e_1$. Drop the index $n$ and write
+\[ x=\cos\theta\,P+\sin\theta\,h,\qquad y=\cos\theta'\,P+\sin\theta'\,h',\qquad \delta=\theta+\theta'\to0, \]
+with $\theta,\theta'\ge0$ and $h,h'$ diagonal, traceless, of norm $1$ and orthogonal to $P$, which means $h_{11}=h'_{11}=0$. Put $\kappa=N/(N-1)$. Up to a phase, $w=(1\oplus u)\,w_S\,(1\oplus u')$, where $u,u'\in U(N-1)$ are Haar random, $S=1-|w_{11}|^2$ has density $(N-1)S^{N-2}$, all three are independent, and $w_S$ is the real rotation of the plane of $e_1,e_2$ with cosine $\sqrt{1-S}$. With $\chi=\sum_{i\ge2}h_{ii}|w_{i1}|^2/S$ and $\chi'=\sum_{j\ge2}h'_{jj}|w_{1j}|^2/S$, which depend only on $u$ and $u'$,
+\[ T=\cos\theta\cos\theta'(1-\kappa S)+\sqrt\kappa\,S\,(\cos\theta\sin\theta'\chi'+\sin\theta\cos\theta'\chi)+\sin\theta\sin\theta'\,Z,\quad Z=\tr(hwh'w^\dagger). \]
+Let $H=u^\dagger hu$ and $H'=u'h'u'^\dagger$ on the last $N-1$ coordinates, and let $C_S=\operatorname{diag}(\sqrt{1-S},1,\dots,1)$ be the corresponding block of $w_S$. Then $Z=\tr(HC_SH'C_S)$, and $Z_0=\tr(HH')$ satisfies $|Z-Z_0|\le2(1-\sqrt{1-S})\le2S$. Set $\beta=1-\cos\theta\cos\theta'$ and $\gamma=\sin\theta\sin\theta'$. We get, with $v=1-t$,
+\[ T-t\le v-\beta+\gamma Z_0-LS,\qquad L=\kappa\cos\theta\cos\theta'-\sqrt\kappa\,(\cos\theta\sin\theta'\chi'+\sin\theta\cos\theta'\chi)-2\gamma . \]
+For large $n$, $L>0$, and $L,Z_0$ do not depend on $S$. Integrating over $S$ first, with $A=v-\beta+\gamma Z_0$,
+\[ \E(T-t)_+\le\E\int_0^\infty(A-LS)_+(N-1)S^{N-2}dS=\E\,\frac{A_+^N}{N\,L^{N-1}} . \]
+The pure value is $S_t^N/(N-1)=v^N/(N\kappa^{N-1})$. So the ratio $R$ of the two sides satisfies
+\[ R\le\E\Bigl[\bigl((1-aq)_+\bigr)^N\Bigl(\frac\kappa L\Bigr)^{N-1}\Bigr],\qquad a=\frac\beta v,\quad q=1-\frac\gamma\beta Z_0 . \]
+Here $\beta>0$, since otherwise $x=y=P$ and $R=1$. As $\beta-\gamma=1-\cos(\theta-\theta')\ge0$ and $|Z_0|\le1$, we have $0\le q\le2$. As $h$ is traceless, $\E Z_0=0$ and $\E q=1$. Also $\E\chi=\E\chi'=0$, so $(\kappa/L)^{N-1}\le1+\ell+C\delta^2$ with $\E\ell=0$ and $|\ell|\le C\delta$. Let $m=\min(aq,1)$. Then $((1-aq)_+)^N\le1-m$, and $m\ge q\min(a,\frac12)$ gives $\E m\ge\min(a,\frac12)$. Therefore
+\[ R\le\E\bigl[(1-m)(1+\ell+C\delta^2)\bigr]\le1-(1-C\delta)\,\E m+C\delta^2\le1-\tfrac12\min\bigl(a,\tfrac12\bigr)+C\delta^2 \]
+for large $n$. Finally $\delta^2\le12\beta=12av$ for small angles. If $a\le\frac12$, then $R\le1-\frac a2+12Cav<1$ once $v$ is small. If $a>\frac12$, then $R\le\frac34+C\delta^2<1$ once $\delta$ is small. Both contradict $R>1$.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{thm:sharp}]
+Let $K_N$ be an integer with $\kappa K_N^{-1/(N-1)}\le1-t_N$, where $\kappa=\frac N{N-1}$; for $N=2$ take $K_2=1$. For $K\ge K_N$ choose $t$ with $S_t=K^{-1/(N-1)}$, so that $t\ge t_N$. With $M$ as in Lemma~\ref{lem:step} and $1-t=\kappa S_t$,
+\[ \E M\le t+\sum_j\E\bigl(\tr(Y_jwxw^\dagger)-t\bigr)_+\le1-\kappa S_t+\frac{K\,S_t^{N}}{N-1}=1-S_t=1-K^{-1/(N-1)} . \]
+The recursion in the proof of Theorem~\ref{thm:lower} now holds with $\eta(K)$ replaced by $K^{-1/(N-1)}$ for $K\ge K_N$. A machine with $K<K_N$ states is a special case of one with $K_N$ states. Let $\eps_N=(K_N+1)^{-1/(N-1)}$ for $N\ge3$. If $\eps<\eps_N$ and $K<\eps^{-(N-1)}$, then $\max(K,K_N)^{-1/(N-1)}>\eps$, so the device wins for large $T$ as before. For $N=2$ this argument works for every $\eps<1$. The upper bound is Theorem~\ref{thm:upper}. In the proof of Corollary~\ref{cor:law}, $\ln b_N^{N-1}=\ln\Gamma(2+s)/s$ was seen to lie between its limit $\Gamma'(2)/\Gamma(2)=1-\gamma_{\mathrm E}$ at $s=0$, where $\gamma_{\mathrm E}$ is Euler's constant, and $\ln2$; and $e^{1-\gamma_{\mathrm E}}>1.52$.
+\end{proof}
+
+\section{Other noise}
+\begin{remark}\label{rem:noise}
+Let the loss in \eqref{eq:device} be replaced by any fixed channel $\Lambda$ after each gate. Averaging over the Haar gates and using Schur's lemma, the device's mean score is $\kappa f^{\,T-1}$ with $f=\frac{\tr\Lambda-1}{N^2-1}$, where $\tr\Lambda$ is the trace of $\Lambda$ as a linear map, and $\kappa$ does not depend on $T$. So for $f>0$ and $\kappa>0$ the lower bound in Corollary~\ref{cor:law} holds with $\eps=1-f$, the decay that randomized benchmarking measures. Exact copying (Theorem~\ref{thm:upper}) is proved only for \eqref{eq:device}.
+\end{remark}
+
+\section{Proofs for the trained reservoir}
+\begin{proof}[Proof of Theorem \ref{thm:cap}]
+Fix $O$ and the shared randomness, and consider one fresh sequence. Let $P_t(k)=\Pr(m_t=k)$, let $X_t(k)$ be as before and $Q_t=\sum_k\|X_t(k)\|^2/P_t(k)$. Whatever the memory contains at the start, it is independent of the new gates, so $Q_0=c^2$.
+
+\emph{One step.} Put $r_j=\|X_{t+1}(j)\|/\bigl(P_{t+1}(j)\sqrt{Q_{t+1}}\bigr)$, so that $\sum_jP_{t+1}(j)r_j^2=1$. With $M_k=\max_j\tr(Y_jwx_kw^\dagger)$,
+\begin{align*}
+\sqrt{Q_{t+1}}&=\sum_jr_j\ip{Y_j}{X_{t+1}(j)}\le\sum_k\|X_t(k)\|\;\E_w\bigl[r_{f_t(k,w)}(M_k)_+\bigr]\\
+&\le\sum_k\frac{\|X_t(k)\|}{\sqrt{P_t(k)}}\,\Bigl(P_t(k)\,\E_wr_{f_t(k,w)}^2\Bigr)^{1/2}\bigl(1-\eta(K)\bigr)\le\sqrt{Q_t}\,\bigl(1-\eta(K)\bigr),
+\end{align*}
+by Cauchy--Schwarz over $w$, Lemma~\ref{lem:step}, Cauchy--Schwarz over $k$, and $\sum_kP_t(k)\E_wr_{f_t(k,w)}^2=\sum_jP_{t+1}(j)r_j^2=1$.
+
+\emph{Last gate.} The prediction is $p=g(m_{T-1},G_T)$. For traceless $x$ of norm $1$, $\E_w\ip O{wxw^\dagger}^2=\|O\|^2/(N^2-1)$, so Cauchy--Schwarz over $w$ and then over $k$ gives
+\[ \E[p\tau]\ \le\ \frac{\|O\|}{\sqrt{N^2-1}}\,\sqrt{\E p^2}\,\sqrt{Q_{T-1}} . \]
+Also $\E\tau^2=\|O\|^2/(N(N+1))$. Hence
+\[ \E[p\tau]\le\sqrt{\tfrac N{N-1}}\;c\,(1-\eta(K))^{T-1}\sqrt{\E p^2\,\E\tau^2}=(1-\eta(K))^{T-1}\sqrt{\E p^2\,\E\tau^2}. \]
+Averaging over $O$, the training and the shared randomness keeps the bound, again by Cauchy--Schwarz.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:learner}]
+Given $\psi_T$, the outcome satisfies $\E z_i=s\langle Z_i\rangle$. So
+\[ \E[z_i\sgn\tau]\,\sigma_i=s\,\E[\sigma_i\langle Z_i\rangle\sgn\tau]. \]
+Bit flips and permutations of the qubits leave the Haar measure invariant, so this number is the same for all $i$ and all $\sigma$, and its average over $i$ is $s\,\E|\tau|/\sqrt n=s\beta$. Different sequences are independent, so the counter times $\sigma_i$ is the stated walk, and $\E[\hat\sigma_i\sigma_i]=2q-1$.
+In use, $\hat\sigma$ is independent of the new sequence. As $\E\langle Z_i\rangle\langle Z_j\rangle=\delta_{ij}/(N+1)$, we get
+\[ \E[p\tau]=\frac s{n(N+1)}\sum_i\E[\hat\sigma_i\sigma_i]=\frac{(2q-1)s}{N+1}. \]
+The outcome is uniform on average, so $\E p^2=1$, and $\E\tau^2=1/(N+1)$.
+\end{proof}
+
+
+\section{Numerical checks}\label{sec:num}
+None of these is needed for the proofs.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Theorem~\ref{thm:tail}} in exact rational arithmetic, using the Harish-Chandra--Itzykson--Zuber formula: about 6{,}800 pairs $(x,y)$ for $N=2,\dots,5$ on a grid of $t$, one third of them close to the pure pair, and 51 searches that climb towards a violation. The left side never exceeded the right side.
+\item \textbf{Lemma~\ref{lem:poly}}: for 15 integral spectra with $N\le5$, the lattice points of $F$ and the Gelfand--Tsetlin patterns were counted weight by weight. All counts agree.
+\item \textbf{The monotone function $e(t)$} in the proof of Theorem~\ref{thm:tail}: no failure for 3{,}090 pairs with $N=3,4,5$ in exact arithmetic.
+\item \textbf{Proposition~\ref{prop:first}}: for the same pairs, $\E(T_{xy}-t)_+$ exceeds the pure value only below a single crossing point $t_c(x,y)$. The largest $t_c$ found, including 237 searches that push it up, was $0.00$, $0.04$ and $0.04$ for $N=3,4,5$. If these are close to the true maxima, Theorem~\ref{thm:sharp} holds up to $\eps_N\approx0.67$, $0.72$ and $0.77$. For about 640{,}000 pairs close to the pure pair the ratio stayed below $1$.
+\item \textbf{Lemma~\ref{lem:step}}: a search over $x$ and $Y_1,\dots,Y_K$ for machines that lose as little as possible per step (Table~\ref{tab:attack}). None beat the bound.
+\item \textbf{Theorem~\ref{thm:learner}}: gate-by-gate simulation of training and use at $\eps=10^{-2}$, $T=100$. Scores: $0.199\pm0.014$ (1 qubit, exact 0.201), $0.161\pm0.010$ and $0.168\pm0.010$ (2 qubits, two runs, exact 0.156), $0.130\pm0.013$ (3 qubits, exact 0.116). A second test draws each run directly from its law and uses 8{,}000, 4{,}000 and 1{,}500 independent learners for 1, 2 and 3 qubits. It gives $0.2025\pm0.0012$, $0.1551\pm0.0009$ and $0.1155\pm0.0008$ against the exact values $0.2009$, $0.1559$ and $0.1161$.
+\end{itemize}
+\begin{table}[h]\centering
+\begin{tabular}{rrrr}\toprule
+$N$ & $K$ & smallest loss per step found & proven minimum $\eta(K)$\\\midrule
+2 & 16 & 0.0642 & 0.0556\\ 3 & 32 & 0.1855 & 0.1624\\ 4 & 8 & 0.5240 & 0.4678\\ 4 & 32 & 0.3311 & 0.2947\\ 8 & 32 & 0.6347 & 0.5882\\\bottomrule
+\end{tabular}
+\caption{Attempts to beat Lemma~\ref{lem:step}.}\label{tab:attack}
+\end{table}
+
+\section{Proof of Theorem \ref{thm:running} and Corollary \ref{cor:noexp}: a classical machine for every reservoir}\label{sec:running}
+Dividing the readout by $w$ we may assume $\|O_t\|\le1$; errors are multiplied by $w$ at the end. One step of the device is a channel $\mathcal E_t$ that depends on $x_t$. The machine knows the device, the clock and the laws of the inputs.
+
+\begin{lemma}[re-encoding]\label{lem:reenc}
+Let $\omega$ be an $n$-qubit state known to the machine at time $t$. A message of $Kh$ bits and shared randomness allow it to form a state $\hat\omega$ such that $D=\hat\omega-\omega$ satisfies
+\[ \frac1L\sum_{l=0}^{L-1}e_l^2\le\eta^2=\frac{(2\ln2)\,n}K+4^{-h},\qquad e_l^2=\E\bigl|\tr\bigl(O_{t+l}\,\mathcal E_{t+l}\cdots\mathcal E_{t+1}(D)\bigr)\bigr|^2 , \]
+where the $l$ inputs after time $t$ are drawn afresh from their laws.
+\end{lemma}
+\begin{proof}
+The shared randomness supplies $K$ independent \emph{futures} $W_1,\dots,W_K$. Each consists of a horizon $l$, uniform on $\{0,\dots,L-1\}$, and inputs for the next $l$ steps. Let $A(W)$ be the readout at time $t+l$ pulled back to time $t$, so $\|A(W)\|\le1$. The message contains the numbers $\tr(A(W_i)\omega)$ rounded to $h$ bits, $\tilde m_i=\tr(A(W_i)\omega)+\xi_i$ with $|\xi_i|\le2^{-h}$.
+
+Decoding uses matrix exponential weights. Let $\omega_1=\1/2^n$ and let $\omega_{i+1}$ be proportional to $\exp\bigl(-\frac12\sum_{j\le i}G_j\bigr)$ with $G_j=2v_jA(W_j)$ and $v_j=\tr(A(W_j)\omega_j)-\tilde m_j$. The von Neumann entropy is $1$-strongly convex in trace norm, so the standard regret bound for step size $\frac12$ reads
+\[ \sum_{i=1}^K\tr\bigl(G_i(\omega_i-\omega)\bigr)\le2n\ln2+\tfrac14\sum_i\|G_i\|^2\le2n\ln2+\sum_iv_i^2 . \]
+Put $u_i=\tr(A(W_i)(\omega_i-\omega))$, so that $v_i=u_i-\xi_i$. The left side is $\sum(2u_i^2-2u_i\xi_i)$ and $v_i^2=u_i^2-2u_i\xi_i+\xi_i^2$. The mixed terms cancel, and
+\[ \sum_{i=1}^Ku_i^2\le2n\ln2+K\,4^{-h}. \]
+The state $\omega_i$ depends only on $W_1,\dots,W_{i-1}$ and $\omega$. So $\E u_i^2$ is the mean squared error of $\omega_i$ on a fresh future. Let $\hat\omega$ be the average of $\omega_1,\dots,\omega_K$. By convexity its mean squared error on a fresh future is at most $\frac1K\sum\E u_i^2\le\eta^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:running}]
+\emph{The machine.} At the times $jB$, $j=1,2,\dots$, it evolves its own state with the inputs it has kept, re-encodes the result by Lemma~\ref{lem:reenc} with fresh shared randomness, and forgets the inputs. In between it keeps the inputs since the last re-encoding, at most $B-1$ of them, and their number. This takes $M$ bits. At time $t$ its state is $\omega_t$ and its output is $\tr(O_t\omega_t)$.
+
+\emph{Errors.} Let $D_j$ be the error made at time $jB$. The channels are linear and the start state is known, so $\omega_t-\rho_t$ is the sum over $jB\le t$ of $D_j$ evolved to time $t$ with the true inputs. $D_j$ depends only on inputs up to time $jB$ and on shared randomness. The later inputs are independent of it, so Lemma~\ref{lem:reenc} applies to each term. Call $t-jB$ the age of a term.
+
+\emph{Young errors, age below $L=RB$.} At every time at most $R$ of them are present, so the mean square of their sum is at most $R$ times the sum of their mean squares. Averaging over $T$ steps gives at most
+\[ \frac RT\sum_{j\le T/B}\ \sum_{l<L}e_{j,l}^2\ \le\ \frac RT\cdot\frac TB\cdot L\,\eta^2=R^2\eta^2 . \]
+
+\emph{Old errors, age at least $L$.} Here $|\tr(O_tX)|\le\|X\|_1$ and $\|D_j\|_1\le2$. By the definition of the memory time their sum is at most $\sum_{m\ge R}2c\,e^{-mB/\taum}=2c\,e^{-L/\taum}/(1-e^{-B/\taum})$ in root mean square.
+
+\emph{Score.} Given the inputs, the device's output has mean $f_t=\tr(O_t\rho_t)$, and the target is independent of the device's own randomness. So the RMSE of the device is at least that of $f_t$. The triangle inequality in $L^2$ over time and randomness adds the two errors.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:noexp}]
+Give each of the two error terms the share $\delta/2$. Since $1/(1-e^{-B/\taum})\le1+\taum$, the second one allows $L$ of order $\taum\ln(cw(1+\taum)/\delta)$. The first one needs $\eta\le\delta/(2wR)$, that is $h$ of order $\log(wR/\delta)$ and $K$ of order $n\,(wL/(\delta B))^2$. Then $M$ is of order $hn\,(wL/(\delta B))^2+Bb$. The choice $B=1$ gives (b). The best $B$ satisfies $B^3\approx hn\,(wL/\delta)^2/b$ and gives (a); if this exceeds $L$, take $R=1$, and storing recent inputs is no worse. For (c), assume that $\taum$ is smaller than the claimed bound. Then $\log\taum$ is of order $n$ and all logarithms are polynomial in $n$, so (a) or (b) gives fewer than $2^{an}$ bits, a contradiction.
+\end{proof}
+
+\textbf{Dependent inputs.} Suppose a statistic $s_t$ of at most $c_0$ bits makes past and future inputs independent given $s_t$, for example the last few symbols of a Markov source. Store $s_t$ as well and draw the futures from their law given $s_t$. The proof is unchanged with $M+c_0$ bits.
+
+\textbf{Checks.} We built the machine with $R=3$, $B=10$, 6-bit labels and four input symbols (Table~\ref{tab:running}).
+\begin{table}[h]\centering
+\begin{tabular}{lrrr}\toprule
+Device & extra error & allowed & size of the signal\\\midrule
+1 qubit, no forgetting, 30 steps & 0.007 & 0.121 & 0.579\\
+2 qubits, no forgetting, 30 steps & 0.010 & 0.137 & 0.446\\
+1 qubit, 15\% forgetting per step & 0.005 & 0.152 & 0.155\\
+2 qubits, 15\% forgetting per step & 0.013 & 0.171 & 0.111\\\bottomrule
+\end{tabular}
+\caption{The machine of Theorem~\ref{thm:running} in simulation. The last row is not informative, because the allowed error exceeds the signal.}\label{tab:running}
+\end{table}
+
+\textbf{The open case.} With a fresh description at every step, an error of $\delta/\taum$ per step costs of order $n\taum^2/\delta^2$ bits. In the one long-memory case that we understand completely, fresh random gates, the true cost grows only like $\log\taum$. This is the reason for the conjecture in Section~\ref{sec:bench}.
+
+\section{Proof of Theorem \ref{thm:recall}: recall and parity}
+\begin{proposition}[sum rule]\label{prop:sum}
+Let $V_1,V_2,\dots$ be mutually independent targets that are stored in the same $nS$ qubits, each possibly read out with its own measurement. If all $V_j$ are fair bits, or all are uniform on an interval, then their capacities satisfy $\sum_jC_j\le2\ln2\cdot nS$.
+\end{proposition}
+\begin{proof}
+Let $Z_j$ be the measured record for target $j$. Independence, the data-processing inequality and Holevo's bound give $\sum_jI(V_j;Z_j)\le nS$ bits. The best output for $V_j$ is its conditional mean $m_z$ given $Z_j=z$. For $V_j$ scaled to mean $0$ and variance $1$ this gives $C_j\le\E m_z^2$.
+
+\emph{Fair bits.} The information is $\E\,\psi(m_z^2)$ with $\psi(C)=1-H\bigl(\frac{1+\sqrt C}2\bigr)$, where $H$ is the binary entropy. $\psi$ is a power series in $C$ with positive coefficients and slope $1/(2\ln2)$ at $0$. So it is convex, and $I(V_j;Z_j)\ge\psi(C_j)\ge C_j/(2\ln2)$.
+
+\emph{Uniform inputs.} Since $\sinh(a)/a\le e^{a^2/6}$, the logarithm of $\E e^{sV_j}$ is at most $s^2/2$. The Donsker--Varadhan formula bounds the relative entropy of $V_j$ given $z$ from below by $\sup_s(sm_z-s^2/2)=m_z^2/2$ nats. Averaging gives $I(V_j;Z_j)\ge C_j/(2\ln2)$ bits.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{thm:recall}]
+\emph{Device.} Cut the run after step $t$. The next $d$ outputs ask for the $d$ bits $x_{t-d+1},\dots,x_t$, which are independent. The later inputs are independent of them and can be generated by the decoder. As in the proof of Proposition~\ref{prop:sum}, $\sum_{i=1}^d\psi(C_{t+i})\le nS$, where $C_{t+i}$ is the capacity at time $t+i$. The time-averaged capacity is at most the average of these numbers (Cauchy--Schwarz), and $\psi$ is convex and increasing. Averaging over $t$ gives $d\,C/(2\ln2)\le d\,\psi(C)\le nS$.
+For parities $x_{s-d'}\oplus x_{s-d}$ with $d'<d$, each of the next $d$ targets contains a different oldest bit from before the cut. Given the later inputs they are $d$ independent fair bits, and the argument is the same.
+
+\emph{Classical machine.} Keep the bit of time $t$ if and only if $\lfloor(t+1)C\rfloor>\lfloor tC\rfloor$, and output $0$ (for bits $\pm1$) when the bit asked for was not kept. Any $d$ consecutive times contain at most $\lceil dC\rceil$ kept bits. The kept fraction is $C$, and so is the squared correlation. For parities keep the same fraction of the pending targets and update each one when its second input arrives.
+\end{proof}
+
+\section{Typical chaotic reservoirs need only a short window}\label{sec:chaos}
+\begin{proposition}\label{prop:chaos}
+In each step qubit $1$ is replaced by a pure input state $\varphi(x_t)$, and then a gate is applied to all $n$ qubits. The gates are independent and drawn from a unitary $2$-design, and the output is $\tr(O\rho_t)$ with $O$ traceless. A machine that knows the last $l$ inputs and starts from $\1/2^n$ has, long after the start,
+\[ \frac{\text{mean squared error}}{\text{variance of the output}}\ \le\ \frac{2^{1-l}}V\qquad\text{for every }n,\]
+where $V=1-|\bar r|^2$ and $\bar r$ is the mean Bloch vector of the inputs. Averages are over inputs and gates.
+\end{proposition}
+\begin{proof}
+Let $D$ be traceless and scrambled by the previous gate. Erasing and rewriting qubit $1$ gives $\varphi\otimes\tr_1D$. Only Pauli strings that are trivial on qubit $1$ survive, a fraction $\frac{4^{n-1}-1}{4^n-1}$ of the weight, and tracing out one qubit doubles their squared Hilbert--Schmidt norm. So on average $\|D\|^2$ is multiplied by $2\,\frac{4^{n-1}-1}{4^n-1}\le\frac12$ in each step. The same computation for $\rho_t=\1/2^n+D$ shows that the mean purity $p_t$ obeys $p_{t+1}\le2\cdot2^{-n}+\frac12(p_t-2^{-n})$, so in the long run $p\le3\cdot2^{-n}$. The machine's initial error therefore has mean squared norm at most $2\cdot2^{-n}$, and after $l$ steps at most $2^{-l}\cdot2\cdot2^{-n}$.
+
+For the variance consider the newest input alone. Given everything else, the state before the last gate is $\varphi(x_t)\otimes\sigma$, and its mean squared distance from its average is $\frac V2\tr\sigma^2\ge\frac V2\,2^{-(n-1)}=V2^{-n}$. The last gate turns the squared norm of a traceless operator into a mean squared output with one common factor $\|O\|^2/(4^n-1)$. Dividing gives $2^{1-l}/V$.
+\end{proof}
+For inputs that are uniform on $[0,1]$ and written into the amplitudes, $V=0.383$, and $l=10$ gives less than $1\%$. In simulations with $2$ to $6$ qubits and windows of $2$ to $10$ inputs, all 25 ratios were below the bound, by factors of $1.9$ to $25$. The machine still has to simulate the gates, which may take exponential time.
+
+\section{Proof of Theorem \ref{thm:fixed}: two fixed gates}\label{sec:fixed}
+Write $g_1=cH$, $g_2=c^{-1}H$, and for functions $f$ on the unit sphere $(\mathcal Mf)(n)=\frac12\bigl(f(g_1n)+f(g_2n)\bigr)$. Let $E$ be the mean over the sphere.
+
+\textbf{The norm of $\mathcal M^m$.} Parzanchevski and Sarnak \cite{PS} treat this pair, up to a relabelling of the axes. Their Section~5.1 gives the spectrum of $\mathcal M$ on functions of mean zero, and from it
+\begin{equation}\label{eq:rho}\|\mathcal M^m\|^2\le\rho_m=2^{-m}\Bigl(\frac{m+\sqrt{m^2+8}}{\sqrt8}\Bigr)^2,\qquad\rho_{11}=0.03051 .\end{equation}
+The result rests on Deligne's bound for modular forms. We checked it numerically up to degree $60$.
+
+\textbf{Support functions.} As before let $X_t(k)$ be the mean of $n_t$ on the event that the memory is $k$, now a vector in $\mathbb R^3$. After the last gate a random direction $v$ is announced, and $\E_v|v\cdot X|=\frac12|X|$, so the mean score is at most $\frac12S_T$ with $S_T=\sum_k|X_T(k)|$. Let $Z_T(k)=X_T(k)/|X_T(k)|$ and, going backwards, $Z_t(k)=\frac12\sum_ig_i^{-1}Z_{t+1}(f_t(k,i))$, where $f_t$ is the update rule. Then $S_T=\sum_kX_t(k)\cdot Z_t(k)$ for every $t$. Put $h_t(n)=\max_k(Z_t(k)\cdot n)_+$. From the definition, $h_t\le\mathcal Mh_{t+1}$, hence $h_t\le\mathcal M^mh_{t+m}$.
+
+\begin{proposition}\label{prop:cert}
+Let $s=5$, $m=11$, $p=4.5K\ge5$ and $\theta=0.2527$. Then $E\,h_t^p\le\theta\,E\,h_{t+m}^p$.
+\end{proposition}
+\begin{proof}
+\emph{(1)} Let $g$ be proportional to $h_{t+m}^{p/s}$ with $E g=1$, and $G=\mathcal M^mg$. As $p\ge s$, Jensen's inequality gives $(\mathcal M^mh_{t+m})^p\le(\mathcal M^mh_{t+m}^{p/s})^s$. So it is enough to show $E\,G^s\le\theta\,E\,g^s$.
+
+\emph{(2)} Write $G=1+G_0$ with $G_0=(\mathcal M^m-E)(g-1)$ and $E\,G_0=0$. The operator $\mathcal M^m-E$ has norm at most $\sqrt{\rho}$ on $L^2$, $\rho=\rho_{11}$, and at most $2$ on $L^\infty$. By the Riesz--Thorin theorem $E|G_0|^j\le2^{j-2}\rho\,E|g-1|^j$ for $j\ge2$. Expanding $(1+G_0)^s$ gives $E\,G^s\le1+E\,R(g)$ with
+\[ R(x)=\tbinom s2\rho\,(x^2-1)+\sum_{j=3}^s\tbinom sj2^{j-2}\rho\,|x-1|^j . \]
+
+\emph{(3)} Each $Z_{t+m}(k)\cdot n$ is uniform on $[-|Z|,|Z|]$. If $h_{t+m}=y>0$, then one of the $K$ products equals $y$ and its $|Z|$ is at least $y$. So $h_{t+m}$ has density at most $K/(2y)$ at $y$, its logarithm has density at most $K/2$, and $g$ has density at most $\frac{s}{2\beta x}$ at $x>0$, where $\beta=p/K=4.5$.
+
+\emph{(4)} Take $\mu=4.532$, $\nu=0.482$ and $\Phi(x)=R(x)-R(0)-\theta x^s+\mu x$. Then $\Phi(0)=0\le\nu$. Since $E\,g=1$,
+\begin{align*}
+1+E\,R(g)-\theta\,E\,g^s&=1+R(0)-\mu+E\,\Phi(g)\\
+&\le1+R(0)-\mu+\nu+\frac s{2\beta}\int_0^\infty\bigl(\Phi(x)-\nu\bigr)_+\frac{dx}x=-0.00052<0 .
+\end{align*}
+The integrand is a polynomial divided by $x$ between the two zeros $0.3563$ and $2.1565$ of $\Phi-\nu$ and vanishes elsewhere, so the integral is elementary. We evaluated it in double precision with two separate programs.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{thm:fixed}]
+Since $h_t\le\mathcal Mh_{t+1}$, single steps never raise $\|h\|_p$. As $h_T\le1$, it follows that
+\[ \|h_0\|_p\le\theta^{\lfloor T/11\rfloor/p}\,\|h_T\|_p\le\theta^{\lfloor T/11\rfloor/p}. \]
+The machine starts in one memory state $k_0$ with $|X_0(k_0)|=1$, so $S_T\le|Z_0(k_0)|$. As $Z_0(k_0)\cdot n$ is uniform on an interval, $\|h_0\|_p\ge|Z_0(k_0)|\,(2p+2)^{-1/p}$. Together
+\[ S_T\le(2p+2)^{1/p}\,\theta^{\lfloor T/11\rfloor/p}\le(9K+2)^{1/(4.5K)}\exp\Bigl(-\frac{\ln(1/\theta)}{11\cdot4.5}\cdot\frac{T-10}K\Bigr), \]
+and $\ln(1/\theta)/49.5>0.0277$. The condition $4.5K\ge5$ means $K\ge2$. The device scores $\frac13(1-\eps)^T$, because $\E(v\cdot n_T)^2=\frac13$. If the machine keeps up at every $T$, comparing the decay rates gives $\ln\frac1{1-\eps}\ge0.0277/K$.
+\end{proof}
+The best machines we found for this pair lose between $0.18/K$ and $0.27/K$ per step ($K=12$ to $64$), so the constant can probably be raised by a factor of about $7$.
+
+\section{Reservoirs with a conserved charge}\label{sec:charge}
+\textbf{Setting.} A chain of $n$ qubits starts in the state $\1/2^n$. In each step qubit $1$ is replaced by $\frac12(\1+uZ)$, where the inputs $u$ are independent with mean $0$ and variance $\sigma^2$. Then gates act on the pairs $(1,2),(3,4),\dots$ and after them on $(2,3),(4,5),\dots$. The gates are independent and Haar random among two-qubit gates that conserve $Z_a+Z_b$. If $X=2^{-n}\sum_Pc_PP$ is the part of the state that is linear in the input $j$ steps back, averaged over the other inputs, its \textbf{memory strength} is $M_j=\sum_Pc_P^2$, summed over all Pauli strings. $\E$ is the average over gates.
+
+\subsection{Slow forgetting}
+\begin{theorem}[power law]\label{thm:catalan}
+For $j\ge1$ and $n\ge2j+2$, with $\mathrm{Cat}(k)$ the Catalan numbers,
+\[ \E M_j\ \ge\ \frac{\mathrm{Cat}(2j-1)}{2\cdot4^{2j-1}}\ \sim\ 0.0997\,j^{-3/2}. \]
+\end{theorem}
+\begin{proof}
+Keep only the strings $Z_a$. By Jensen's inequality $\E c^2\ge(\E c)^2$, so it is enough to follow the means. Averaging a gate maps $Z_a$ to $\frac12(Z_a+Z_b)$. The mean signal therefore performs a random walk, and the reset removes what sits on qubit $1$. After the first layer it is spread evenly over the first pair. From then on the index of the pair performs a simple random walk with steps $\pm1$ that is killed at $-1$, and it makes $2j-1$ steps until the $j$-th later reset. The sum of the squared probabilities of its end points counts pairs of such paths with a common end, that is, closed non-negative paths of length $4j-2$. There are $\mathrm{Cat}(2j-1)$ of them, each with weight $4^{-(2j-1)}$. A weight on a pair sits on two sites in equal halves, which gives the factor $\frac12$. The gates after that reset do not change the total strength.
+\end{proof}
+We confirmed the averaged walk in exact fractions for $j\le12$. For gates without a conservation law the averaged strength is the survival probability of a biased walk (steps $+1$ with probability $\frac15$ and $-1$ with $\frac45$, for maximally mixed later inputs), which falls by a factor that tends to $0.64$ per step. Random-walk treatments of this kind are known \cite{Ban}. Symmetries are also known to prevent exponential concentration with system size \cite{San}.
+
+\subsection{A ceiling for the total memory}
+\begin{theorem}[ceiling for every $n$]\label{thm:ceiling}
+\begin{enumerate}\setlength\itemsep{0pt}
+\item $\sum_{j\ge0}\E M_j\le\frac{13}2$, and $\E M_j\le\frac{13}{2(j+1)}$.
+\item The total strength of all products of $m$ different inputs is at most $\frac{13}2\bigl(\frac{11}2\bigr)^{m-1}$ on average.
+\item With $S$ shots per step, one fixed measurement and any linear readout, the capacities for single inputs add up to at most $\frac{13}2\sigma^2S$ on average.
+\item Dephasing of any strength, anywhere, does not raise these bounds.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\textbf{Bookkeeping.} For a string whose first non-trivial site is $l$, let $y$ be the first site of the pair that contains $l$ in the coming layer. Gates do not move the first site out of its pair, so each layer changes $y$ to $y-1$ or $y+1$. If $y$ becomes $0$, the string sits on qubit $1$ before the second layer, and the next reset deletes it. Call the other strings living, and let $W$ be their total weight $\sum c^2$.
+
+\textbf{A potential.} For strings $Z_le$, where the rest $e$ begins in a later pair $Y>y$, let $A_y(e)$ be the sum of the two coefficients of $Z_le$ with $l$ in the pair $y$. Put
+\[ \mathcal G=\sum_e\sum_{y,y'}A_y(e)A_{y'}(e)\,g_Y(y,y'),\qquad g_Y(y,y')=\min(y,y')-\frac{yy'}Y , \]
+without the last term if $e$ is trivial. As $g_Y$ is the covariance of a Brownian bridge, $\mathcal G\ge0$. Let
+\[ \Phi=6\,\mathcal G+\sum_{\text{living}}(3y^2+3y)\,c^2 . \]
+
+\textbf{Claim.} After a layer, $\E\Phi\le\Phi-W$, with $\Phi$ and $W$ on the right taken before the layer.
+
+Split the operator on the leading pair $y$ into irreducible parts under the gates. Let $r$ be the probability that the new first site is the right one of the pair. The second term of $\Phi$ then drops by $-3+(1-2r)(6y+3)$ per unit weight.
+\begin{enumerate}\setlength\itemsep{1pt}\renewcommand{\labelenumi}{(\arabic{enumi})}
+\item \emph{$(Z_a+Z_b)/\sqrt2$, $r=\frac12$.} The second term rises by $3$. Under the averaged walk $\min(y,y')$ keeps its mean for $y\ne y'$ and falls from $y$ to $y-\frac12$ for $y=y'$, while $yy'$ keeps its mean. So $6\mathcal G$ drops by $3A_y^2$, which is $6$ per unit weight. The net drop is $3$, that is $1$ for the claim and a spare $2$.
+\item \emph{$(Z_a-Z_b)/\sqrt2$ and the two hopping terms, $r=\frac16$.} The second term drops by $4y-1$. The new $Z$ strings raise $6\mathcal G$ by at most $6\cdot\frac13=2$. The net drop is at least $4y-3\ge1$.
+\item \emph{Charge $\pm2$, $r=0$.} The drop is $6y\ge1$.
+\item \emph{$Z_aZ_b$ ($r=0$, drop $6Y$) and charge $\pm1$ ($r=\frac14$, drop $3Y-\frac32$)}, with leading pair $Y$. These create new strings $Z_le$, which can interfere with strings $Z_le$ whose rest begins at $Y$. Let $\omega$ be the vector of coefficients of the part in question, let $e_y$ be the matching part of $e$ next to a $Z$ in the pair $y$, and $\beta=\sum_yy\,A_ye_y$. Three effects matter.
+ \begin{itemize}\setlength\itemsep{0pt}
+ \item The rest $e$ moves as well. This gives an extra drop $6d\,|\beta|^2$ with $d=\frac{1-r}{Y-1}+\frac r{Y+1}-\frac1Y$, where now $r=\frac12$ or $\frac14$ for the two cases.
+ \item The spare $2$ from (1) is $\sum_yA_y^2|e_y|^2\ge|\beta|^2/\binom Y3$, by Cauchy--Schwarz and $\sum y^2=\binom Y3$ over $y=Y-2,Y-4,\dots$
+ \item The created strings cost $12\frac{Y-1}{Y+1}|\omega|^2$ and a cross term of at most $\frac{12\sqrt2}{Y+1}|\beta||\omega|$ for $Z_aZ_b$, and $3\frac{Y-1}{Y+1}|\omega|^2$ and $\frac6{Y+1}|\beta||\omega|$ for charge $\pm1$.
+ \end{itemize}
+ For $Z_aZ_b$ the resulting quadratic form in $(|\beta|,|\omega|)$ is non-negative if and only if
+ \[ \frac{288}{(Y+1)^2}\le4\cdot\frac{6(2Y-1)}{Y(Y^2-1)(Y-2)}\cdot\Bigl(6Y-1-12\,\frac{Y-1}{Y+1}\Bigr), \]
+ which reduces to $16Y^2+5Y-11\ge0$. For charge $\pm1$ the coefficient of $|\omega|^2$ is $3Y-\frac52-3\frac{Y-1}{Y+1}\ge3$ for $Y\ge3$, and that of $|\beta|^2$ is $\frac{3Y^2+6Y-6}{Y(Y^2-1)(Y-2)}\ge\frac3{(Y+1)^2}$, so the form is non-negative as well. For $Y<3$ there is no $y$ below $Y$ of the right parity, and $\beta=0$.
+\end{enumerate}
+All other cross terms vanish on average, because gates on different pairs are independent and the parts are inequivalent. A last site without a partner has $r=0$ and only helps. This proves the claim.
+
+\textbf{(a)} A new input is the string $Z_1$ with $y=1$, so $\Phi=6+6=12$ and $W=1$. Adding the claim over all layers gives $\sum W\le12$. Let $w_j$ be the mean living weight at the start of step $j$ after the input. The weight between the two layers of that step is $w_{j+1}$, because the second layer keeps the living weight and the reset removes only dead strings. So $2\sum_jw_j-w_0\le12$ and $\sum_jw_j\le\frac{13}2$. Gates preserve the total weight, so $\E M_j=w_j$. Since $w_j$ never increases, $(j+1)\,w_j\le\frac{13}2$.
+
+\textbf{(b)} The next input turns $X$ into $Z_1X$ with the same weight, and then $\Phi\le12$ per unit weight. The time between two inputs is at least one step, so each earlier gap contributes at most $\frac{13}2-1=\frac{11}2$ and the last one at most $\frac{13}2$.
+
+\textbf{(c)} Let $F$ be the vector of measured frequencies. Its covariance is at least $\frac1S$ times that of a single shot. On average the state is $\1/2^n$, so outcome $z$ has probability $\tr M_z/2^n$. The response of $F$ to the input $j$ steps back is $\tr(M_zX)$. So the capacity for this input is at most
+\[ \sigma^2S\sum_z\frac{\tr(M_zX)^2}{\tr M_z/2^n}\ \le\ \sigma^2S\,2^n\,\tr X^2=\sigma^2S\,M_j , \]
+because $\tr(M_zX)^2\le\tr M_z\,\tr(M_zX^2)$. Now use (a).
+
+\textbf{(d)} Dephasing multiplies all strings $Z_le$ with the same $e$ by the same factor of size at most $1$, so $\Phi$ cannot rise.
+\end{proof}
+\textbf{Checks.} The claim was tested as a matrix inequality on all operators for $n=2,\dots,5$ and on all strings with one or two $Z$ for $n=8,12,16$. The two conditions in (4) were tested in exact fractions for $Y$ up to $5000$. Altered constants that must fail do fail.
+
+\textbf{Limits.} The gates are independent and random in every step. The bound is not proved for gates that are drawn once and kept, and it is false for special circuits: a chain of SWAP gates stores about $n$ inputs perfectly.
+
+\subsection{Which patterns hold which memories}
+\begin{theorem}[length equals degree]\label{thm:length}
+Let the gates be nearest-neighbour and charge conserving, and the start state $\1/2^n$. Suppose that the circuit is fully dephased after every gate, or that every gate is non-interacting (free fermions). Then the mean of a product of $m$ operators $Z_a$ on different sites contains only products of exactly $m$ different inputs.
+\end{theorem}
+\begin{proof}
+\emph{Dephased.} A gate swaps the two sites with some probability $q$. It maps $Z_a$ to $(1-q)Z_a+qZ_b$ and leaves $Z_aZ_b$ alone, so the number of factors is conserved. Traced backwards, a reset turns a factor $Z_1$ into $u$ and leaves the other sites alone. So each input uses up one factor.
+
+\emph{Non-interacting.} The input state is Gaussian and sits at the end of the Jordan--Wigner chain, so the state stays Gaussian. Its matrix $\Delta=\langle c_a^\dagger c_b\rangle-\frac12\delta_{ab}$ obeys $\Delta\mapsto U(\Delta_{\rm in}+\Delta_{\rm rest})U^\dagger$, so it is linear and homogeneous in the inputs. By Wick's theorem the mean of $m$ factors is an $m\times m$ minor of $-2\Delta$, which has degree $m$. The state is affine in each input, so the $m$ inputs are different.
+\end{proof}
+With interactions \emph{and} coherence the rule fails: a gate turns $Z_a$ into a hopping coherence, the interaction with a neighbour multiplies it by $Z_c$, and a later gate turns the result into $Z_aZ_c$. Table~\ref{tab:source} shows what this is worth in simulations of a six-qubit chain with fixed gates. That dephasing helps some tasks and hurts others was seen in \cite{Pet}, where the mechanism was left open.
+
+\begin{table}[!htb]\centering\small
+\begin{tabular}{lrrr}\toprule
+Circuit or machine & newest $\times$ avg(8--15) & newest $\times$ avg(4--7) & NARMA-10\\\midrule
+Coherent and interacting & 0.45 & 0.76 & 0.67\\
+Coherent, no interactions & 0.14 & 0.37 & 0.49\\
+Fully dephased & 0.28 & 0.37 & 0.56\\
+Coherent and interacting, rule enforced & 0.30 & 0.45 & 0.56\\\midrule
+Best of 40 classical 6-bit machines & 0.86 & 0.90 & 0.71\\\bottomrule
+\end{tabular}
+\caption{Share of the variance explained by a trained linear readout of all $63$ $Z$ patterns, with $10^6$ shots, averaged over 8 circuits. ``Rule enforced'' means that the memories that break Theorem~\ref{thm:length} were computed and subtracted. ``Newest $\times$ avg(8--15)'' is the newest input times the mean of the inputs 8 to 15 steps back. Six qubits, 2{,}000 training and 960 test points. The best classical machine was picked on the test data, which favours the classical side.}\label{tab:source}
+\end{table}
+
+\section{Status of the results}\label{sec:status}
+No statement in this document has been checked by a human expert. Table~\ref{tab:status} lists what each one depends on.
+\begin{table}[!htb]\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}}\toprule
+Result & Relies on & Tested by\\\midrule
+Theorems~\ref{thm:lower}, \ref{thm:tail}, \ref{thm:cap} & monomial bases \cite{FFL}, Pr\'ekopa's theorem \cite{Pre} & exact arithmetic, $N\le5$; searches for better machines\\
+Theorem~\ref{thm:upper} & nothing beyond standard facts & ---\\
+Theorem~\ref{thm:sharp} & Theorem~\ref{thm:upper}, Proposition~\ref{prop:first} & exact arithmetic, $N\le5$\\
+Theorem~\ref{thm:learner} & nothing beyond standard facts & simulation, 1 to 3 qubits\\
+Theorem~\ref{thm:running} & regret bound for matrix exponential weights & simulation, 1 and 2 qubits\\
+Theorem~\ref{thm:recall} & Holevo's bound & small random reservoirs, 2 to 5 qubits: no violation\\
+Theorem~\ref{thm:fixed} & spectrum from \cite{PS}; one integral in floating point & two separate programs\\
+Theorems~\ref{thm:catalan}, \ref{thm:ceiling}, \ref{thm:length} & nothing beyond standard facts & exact fractions; matrix checks; simulation, 6 qubits\\\bottomrule
+\end{tabular}
+\caption{What the results rely on. An expert should read Theorem~\ref{thm:tail} first, because the classical limits in Theorems~\ref{thm:lower} and~\ref{thm:cap} depend on it, and then Proposition~\ref{prop:first}, which carries the sharper law.}\label{tab:status}
+\end{table}
+
+\end{document}

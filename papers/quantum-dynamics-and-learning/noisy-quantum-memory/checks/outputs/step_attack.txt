@@ -1,0 +1,5 @@
+N=2 K= 16: best loss per step found 0.0642, proven minimum 0.0556  (loss of ideal round cells: 0.0625)
+N=3 K= 32: best loss per step found 0.1855, proven minimum 0.1624  (loss of ideal round cells: 0.1768)
+N=4 K= 32: best loss per step found 0.3311, proven minimum 0.2947  (loss of ideal round cells: 0.3150)
+N=4 K=  8: best loss per step found 0.5240, proven minimum 0.4678  (loss of ideal round cells: 0.5000)
+N=8 K= 32: best loss per step found 0.6347, proven minimum 0.5882  (loss of ideal round cells: 0.6095)

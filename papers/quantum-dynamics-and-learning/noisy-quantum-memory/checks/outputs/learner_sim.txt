@@ -1,0 +1,4 @@
+n=1 T=100 eps=0.01 C=14 m=115: simulated score 0.1985 +- 0.0135  exact 0.2009   ideal readout 0.2126 vs 0.2113
+n=2 T=100 eps=0.01 C=29 m=475: simulated score 0.1608 +- 0.0101  exact 0.1559   ideal readout 0.1626 vs 0.1637
+n=2 T=100 eps=0.01 C=29 m=475: simulated score 0.1677 +- 0.0102  exact 0.1559   ideal readout 0.1652 vs 0.1637
+n=3 T=100 eps=0.01 C=47 m=1261: simulated score 0.1303 +- 0.0129  exact 0.1161   ideal readout 0.1232 vs 0.1220

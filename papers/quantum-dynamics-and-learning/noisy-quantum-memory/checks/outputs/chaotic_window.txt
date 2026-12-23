@@ -1,0 +1,5 @@
+n=2: output variance 5.29e-02, purity*2^n 2.67 (theory 3) | l=2: 0.3335 (bound 1.3050) l=4: 0.0463 (bound 0.3262) l=6: 0.0082 (bound 0.0816) l=8: 0.0013 (bound 0.0204) l=10: 0.0002 (bound 0.0051)
+n=3: output variance 1.51e-02, purity*2^n 2.90 (theory 3) | l=2: 0.4668 (bound 1.3050) l=4: 0.1052 (bound 0.3262) l=6: 0.0238 (bound 0.0816) l=8: 0.0053 (bound 0.0204) l=10: 0.0013 (bound 0.0051)
+n=4: output variance 3.76e-03, purity*2^n 2.98 (theory 3) | l=2: 0.5046 (bound 1.3050) l=4: 0.1225 (bound 0.3262) l=6: 0.0301 (bound 0.0816) l=8: 0.0075 (bound 0.0204) l=10: 0.0019 (bound 0.0051)
+n=5: output variance 1.12e-03, purity*2^n 2.99 (theory 3) | l=2: 0.4544 (bound 1.3050) l=4: 0.1154 (bound 0.3262) l=6: 0.0265 (bound 0.0816) l=8: 0.0066 (bound 0.0204) l=10: 0.0016 (bound 0.0051)
+n=6: output variance 1.82e-04, purity*2^n 2.99 (theory 3) | l=2: 0.5187 (bound 1.3050) l=4: 0.1528 (bound 0.3262) l=6: 0.0425 (bound 0.0816) l=8: 0.0110 (bound 0.0204) l=10: 0.0025 (bound 0.0051)

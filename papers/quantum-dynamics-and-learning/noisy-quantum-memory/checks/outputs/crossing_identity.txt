@@ -1,0 +1,3 @@
+identity error 3.4083846855992306e-14  max of |Z-Z0|-2S (must be <=0): -5.985220115540878e-11
+short vectors used 828 minimal norm 1.3333333333333308 kissing 54
+G(E6*)=0.074302+-0.000019; ball bound 0.072301; c_4 <= (ratio)^3 = 1.0853; bits 0.1181

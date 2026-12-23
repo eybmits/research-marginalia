@@ -1,0 +1,6 @@
+n=8 odd  layer, constants gamma=1.000 a=6.0 mu=3.000 lam=3.0: smallest eigenvalue +0.0000
+n=8 even layer, constants gamma=1.000 a=6.0 mu=3.000 lam=3.0: smallest eigenvalue +0.8454
+n=12 odd  layer, constants gamma=1.000 a=6.0 mu=3.000 lam=3.0: smallest eigenvalue +0.0000
+n=12 even layer, constants gamma=1.000 a=6.0 mu=3.000 lam=3.0: smallest eigenvalue +0.5198
+n=16 odd  layer, constants gamma=1.000 a=6.0 mu=3.000 lam=3.0: smallest eigenvalue +0.0000
+n=16 even layer, constants gamma=1.000 a=6.0 mu=3.000 lam=3.0: smallest eigenvalue +0.3745

@@ -1,0 +1,2 @@
+N=4: 662 pairs; single-crossing failures 0; monotonicity failures of e_1,e_2: 0 of 1324; largest t_c so far 0.03091 at ([229, 221, 98, 91], [282, 276, 240, 31])
+N=4: 39 climbs, largest t_c 0.03618 = 0.1401 standard deviations, at spectra [518, 514, -514, -518] [241, 237, 233, -711]; so sharp bound seen for eps <= 0.7229, K >= 2.65

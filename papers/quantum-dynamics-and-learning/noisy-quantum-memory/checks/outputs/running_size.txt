@@ -1,0 +1,10 @@
+10 qubits, readout weight 1, input 8 bits, extra error 0.1
+memory time 1e+01: window 2.400e+02 bits | running machine 8.433e+03 bits (B=83, R=1, q=5)
+memory time 1e+02: window 2.400e+03 bits | running machine 1.341e+04 bits (B=638, R=1, q=5)
+memory time 1e+03: window 2.397e+04 bits | running machine 5.011e+04 bits (B=4386, R=1, q=5)
+memory time 1e+04: window 2.397e+05 bits | running machine 2.501e+05 bits (B=24010, R=2, q=6)
+memory time 1e+05: window 2.397e+06 bits | running machine 1.257e+06 bits (B=104770, R=5, q=8)
+memory time 1e+06: window 2.397e+07 bits | running machine 6.402e+06 bits (B=573467, R=10, q=9)
+memory time 1e+08: window 2.397e+09 bits | running machine 1.675e+08 bits (B=15340210, R=45, q=11)
+growth exponent between 1e6 and 1e8: 0.709
+dependence on N at memory time 1e8: ['1.68e+08', '3.28e+08', '6.43e+08']

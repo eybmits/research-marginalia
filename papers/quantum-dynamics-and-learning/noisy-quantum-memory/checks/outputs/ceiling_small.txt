@@ -1,0 +1,8 @@
+n=2 odd layer: smallest eigenvalue +0.0000  (>=0 means the inequality holds)   dead strings contribute 0.0e+00
+n=2 even layer + reset: smallest eigenvalue +11.0000  (>=0 means the inequality holds)   dead strings contribute 0.0e+00
+n=3 odd layer: smallest eigenvalue +0.0000  (>=0 means the inequality holds)   dead strings contribute 0.0e+00
+n=3 even layer + reset: smallest eigenvalue +2.0000  (>=0 means the inequality holds)   dead strings contribute 0.0e+00
+n=4 odd layer: smallest eigenvalue +0.0000  (>=0 means the inequality holds)   dead strings contribute 0.0e+00
+n=4 even layer + reset: smallest eigenvalue +2.0000  (>=0 means the inequality holds)   dead strings contribute 0.0e+00
+n=5 odd layer: smallest eigenvalue -0.0000  (>=0 means the inequality holds)   dead strings contribute 0.0e+00
+n=5 even layer + reset: smallest eigenvalue +1.2198  (>=0 means the inequality holds)   dead strings contribute 0.0e+00

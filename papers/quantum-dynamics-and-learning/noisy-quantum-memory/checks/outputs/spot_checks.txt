@@ -1,0 +1,10 @@
+two gates: rho_11=0.03051 leading coefficient -0.0086 (<0 needed) roots [0.3563] [2.1565] Cert=-0.000520 loss*K=0.02779
+Catalan law exact for j=1..12: True  constant j^1.5*M at j=2000: 0.0997
+size ceiling, 2x2 conditions Y=3..3000: True True
+1 [6.6, 10.0, 13.3]
+2 [19.9, 29.9, 39.9]
+3 [46.5, 69.8, 93.0]
+5 [206.0, 308.9, 411.9]
+10 [6796.7, 10195.0, 13593.3]
+20 [6966581.5, 10449872.3, 13933163.0]
+recall: 10 qubits x 1000 shots -> 13863 bits = 1733 bytes; window for 1%: l=10

@@ -1,0 +1,1 @@
+N=5: exact ratios, all t: 49 random pairs max 0.994384; 26 near-pure pairs max 0.99999986; 1 climbs max 0.99776933   (theorem: never above 1)

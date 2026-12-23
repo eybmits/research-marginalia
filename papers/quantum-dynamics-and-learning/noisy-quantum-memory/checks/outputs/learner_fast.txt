@@ -1,0 +1,15 @@
+n=1 T=100 eps=0.01 C=14 m=115, 8000 learners
+  chance of a right step  0.59254 +- 0.00052   exact 0.59151
+  2q-1 (learned signs)   0.9503 +- 0.0035     exact 0.9506
+  ideal readout          0.2131 +- 0.0010     exact 0.2113
+  score                  0.2025 +- 0.0012     exact 0.2009
+n=2 T=100 eps=0.01 C=29 m=475, 4000 learners
+  chance of a right step  0.54594 +- 0.00026   exact 0.54575
+  2q-1 (learned signs)   0.9535 +- 0.0034     exact 0.9526
+  ideal readout          0.1627 +- 0.0007     exact 0.1637
+  score                  0.1551 +- 0.0009     exact 0.1559
+n=3 T=100 eps=0.01 C=47 m=1261, 1500 learners
+  chance of a right step  0.52763 +- 0.00021   exact 0.52797
+  2q-1 (learned signs)   0.9498 +- 0.0046     exact 0.9513
+  ideal readout          0.1216 +- 0.0006     exact 0.1220
+  score                  0.1155 +- 0.0008     exact 0.1161

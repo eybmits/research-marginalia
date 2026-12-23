@@ -1,0 +1,1 @@
+N=2: exact ratios, all t: 3091 random pairs max 1.000000; 1460 near-pure pairs max 1.00000000; 46 climbs max 1.00000000   (theorem: never above 1)
