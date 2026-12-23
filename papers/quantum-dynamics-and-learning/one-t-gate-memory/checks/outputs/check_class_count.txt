@@ -1,0 +1,1 @@
+classes(m) == phi(m), m=5..14: True

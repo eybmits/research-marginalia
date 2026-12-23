@@ -1,0 +1,7 @@
+n=4 draws=12 seed=1
+   2 ('does not span', 'S derivable', 'phi=1: differs', 'T: differs')
+   1 ('does not span', 'not derivable', 'phi=1: ?', 'T: ?')
+   1 ('does not span', 'not derivable', 'phi=1: differs', 'T: differs')
+   4 ('spans', 'S derivable', 'phi=1: match', 'T: match')
+   4 ('spans', 'not derivable', 'phi=1: match', 'T: match')
+   mismatches in the predicted regime (draw, orbits, phi=1, T, derivable): [] 0

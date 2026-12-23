@@ -1,0 +1,1 @@
+n=2: 40 circuits with commuting orbit (from 161 draws), T up to 40: bound never exceeded; largest log2(states)/bound = 0.43

@@ -1,0 +1,3 @@
+n=2 draws=40000: P(z cyclic)=0.5341 (exact 0.5333) | among all: PU 0.1327 Sp 0.2677 SO 0.1338 | cheap case (a) 8000, cheap case (b) 7936
+   codim W_z: 0:0.5341 1:0.1318 2:0.2697 3:0.0643
+   n-n': 0:0.5341 1:0.2675 2:0.1984

@@ -1,0 +1,1 @@
+n=8 draws=3000: S0 meets W^perp: 0.0443   bound sum 0.662

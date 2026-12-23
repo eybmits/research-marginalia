@@ -1,0 +1,25 @@
+n=5 draws=400: S0 meets W^perp: 0.1675   bound sum 2.340
+   n'=5 rho=0 e=0 other      5
+   n'=5 rho=0 e=0 USp        61
+   n'=5 rho=0 e=0 SU         61
+   n'=5 rho=0 e=0 SO         74
+   n'=4 rho=1 e=0 other      9
+   n'=4 rho=1 e=0 USp        19
+   n'=4 rho=1 e=0 SU paired  16
+   n'=4 rho=1 e=0 SO         11
+   n'=4 rho=0 e=1 other      7
+   n'=4 rho=0 e=1 USp        23
+   n'=4 rho=0 e=1 SU         10
+   n'=4 rho=0 e=1 SO         9
+   n'=3 rho=2 e=0 other      5
+   n'=3 rho=2 e=0 USp        6
+   n'=3 rho=2 e=0 SU paired  4
+   n'=3 rho=2 e=0 SU         3
+   n'=3 rho=2 e=0 SO         4
+   n'=3 rho=1 e=1 other      3
+   n'=3 rho=1 e=1 USp        4
+   n'=3 rho=1 e=1 SU paired  4
+   n'=3 rho=0 e=2 other      1
+   n'=3 rho=0 e=2 USp        7
+   n'=3 rho=0 e=2 SU         5
+   n'=3 rho=0 e=2 SO         2

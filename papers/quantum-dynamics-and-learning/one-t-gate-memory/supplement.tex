@@ -1,0 +1,430 @@
+\documentclass[aps,prl,onecolumn,superscriptaddress,nofootinbib,11pt]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks,allcolors=blue!55!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}\renewcommand{\thetheorem}{S\arabic{theorem}}
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\renewcommand{\theequation}{S\arabic{equation}}\renewcommand{\thetable}{S\Roman{table}}
+\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\E}{\mathbb{E}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\1}{\openone}\newcommand{\F}{\mathbb{F}_2}\newcommand{\Tg}{\mathrm{T}}\newcommand{\Sg}{\mathrm{S}}
+\newcommand{\G}{\mathcal{G}}\newcommand{\Lie}{\operatorname{Lie}}\newcommand{\rad}{\operatorname{rad}}\newcommand{\Sp}{\mathrm{Sp}}\newcommand{\lalg}{\mathfrak{l}}\newcommand{\Lg}{\mathcal L}\newcommand{\cM}{\mathcal{M}}
+\begin{document}
+\title{Supplemental Material:\\ One T gate per step makes a quantum memory exponentially costly to replace}
+\author{Markus Baumann}
+\affiliation{Ludwig-Maximilians-Universit\"at M\"unchen, Munich, Germany}
+\maketitle
+
+\noindent\textbf{Conventions.} $d=2^n$, $\ln$ is the natural logarithm, and group elements are understood up to phases. $U=\Tg C$ with a Clifford unitary $C$ and $\Tg=\mathrm{diag}(1,e^{i\pi/4})$ on the first qubit, $K\ne\1$ is a Pauli operator, and $\ket{\psi_x}=V_x\ket0$ with $V_x=K^{x_L}U\cdots K^{x_1}U$ and independent fair bits $x_t$. The number of memory states $2^m$ is an integer, while $m$ need not be one. A machine is a conditional distribution $p(w|x)$ on the memory states. It covers machines that update their memory step by step, with any time-dependent or random rule. Random numbers that are independent of $x$ and known at both stages can be fixed to their best value. We write $\rho_w=\sum_xp(x|w)\ket{\psi_x}\bra{\psi_x}$.
+
+\section{What the fidelity controls}
+
+The best state to prepare from memory state $w$ is the eigenvector of $\rho_w$ with the largest eigenvalue $\mu_w$, so
+\begin{equation}
+F=\sum_wp(w)\,\mu_w .
+\label{eq:Fopt}
+\end{equation}
+A mixed state cannot do better. After the series, let a random basis $V$, independent of $(x,w)$, be announced.
+
+\medskip\noindent\emph{Forecasts.} The machine names forecasts $q_z$ for all $p_z=|\bra zV\ket{\psi_x}|^2$. Let $R^2$ be the fraction of the variance of $p_z$ around $1/d$ that the forecasts explain, for $V$ from the Clifford group, which is a unitary 2-design~\cite{Dankert2009}. The forecast with the least squared error is $\bra zV\rho_wV^\dagger\ket z$. For traceless Hermitian $A$, a 2-design gives $\E_V\sum_z\bra zVAV^\dagger\ket z^2=\tr A^2/(d+1)$. With $A=\rho_w-\1/d$ and $A=\ket{\psi_x}\bra{\psi_x}-\1/d$,
+\begin{equation}
+R^2\le\frac{\sum_wp(w)\tr\rho_w^2-1/d}{1-1/d}\le\sum_wp(w)\tr\rho_w^2\le\sum_wp(w)\mu_w=F .
+\label{eq:R2}
+\end{equation}
+
+\noindent\emph{One measurement per series.} Let $V$ be Haar random. The machine names one outcome $z$ and scores $S=\E[d\,|\bra zV\ket{\psi_x}|^2]-1$. Measuring the device itself gives $S=(d-1)/(d+1)$.
+\begin{lemma}\label{s:max}
+$S-\ln(1+S)\le F\ln d$ for $S\ge0$.
+\end{lemma}
+\begin{proof}
+The best machine names the most likely outcome, so $1+S\le\sum_wp(w)\E_V\max_zY_z$ with $Y_z=d\bra zV\rho_wV^\dagger\ket z$. Let $\lambda_i$ be the eigenvalues of $\rho_w$. For fixed $z$, $Y_z=d\sum_i\lambda_i|v_i|^2$ with a uniform unit vector $v$, and $\E Y_z^k=\frac{d^kk!}{d(d+1)\cdots(d+k-1)}h_k(\lambda)\le k!\,h_k(\lambda)$, where $h_k$ is the complete homogeneous symmetric polynomial. For $0<t<1/\mu_w$ this gives $\E e^{tY_z}\le\prod_i(1-t\lambda_i)^{-1}\le(1-t\mu_w)^{-1/\mu_w}$, because $-\ln(1-t\lambda)/\lambda$ increases with $\lambda$ and $\sum_i\lambda_i=1$. By Jensen's inequality, $\E\max_zY_z\le t^{-1}\ln\sum_z\E e^{tY_z}$. With $t=s/\mu_w$,
+\begin{equation}
+\E_V\max_zY_z\le\min_{0<s<1}\frac{\mu_w\ln d-\ln(1-s)}s .
+\end{equation}
+For every fixed $s$ this is linear in $\mu_w$. Averaging over $w$ gives $1+S\le[F\ln d-\ln(1-s)]/s$, and $s=S/(1+S)$ gives the claim.
+\end{proof}
+
+\noindent\emph{Clifford circuits without a T gate.} Let $U=C$. Then $\ket{\psi_x}=\pm P_x\,C^L\ket0$ with a Pauli operator $P_x$, because all kicks can be moved to the left. $C^L\ket0$ is a stabilizer state, and $P_x$ only flips the signs of its $n$ generators. The $n$ signs can be updated at every step with the help of a step counter. So $n$ bits give $F=1$ for all $L$.
+
+\section{Theorem 1: cheap or continuous}\label{sec:dich}
+
+\noindent\emph{Pauli vectors.} Up to phases, Pauli operators form the space $\mathcal V=\F^{2n}$ with the symplectic form $\omega$. $P_a$ is the Hermitian Pauli operator of $a\in\mathcal V$, and $P_a,P_b$ commute if and only if $\omega(a,b)=0$. The circuit acts as $CP_aC^{-1}=\pm P_{Ma}$ with $M\in\Sp(2n,2)$. Let $z$ and $k$ be the vectors of $Z$ and $K$. Put $a_j=M^jz$ and $O=\{a_j:j\in\mathbb Z\}$, which is a finite orbit. A vector $a$ is called \emph{odd} if $\omega(z,a)=1$ and \emph{even} otherwise. $\Sg=\Tg^2$. $\G$ is the closure of the group generated by $U$ and $K$, modulo phases, and $\G_0$ is its identity component. In a compact group, the closure of the set of products of $U$ and $KU$ is already a group, so this is the $\G$ of the Letter. Let $\lalg$ be the real Lie algebra generated by $\{iP_a:a\in O\}$ and $\Lg$ the connected group with this Lie algebra. The span of $O$ is called $W$, with radical $\rad W=W\cap W^\perp$, and
+\begin{equation}
+n'=\tfrac12(\dim W-\dim\rad W),\qquad D=2^{n'} .
+\end{equation}
+The operators $P_a$, $a\in W$, generate the full matrix algebra of $n'$ qubits, tensored with the commutative algebra of $\rad W$.
+
+\begin{theorem}\label{s:dich}
+\emph{(a)} If $\omega(z,M^jk)=0$ for all $j$, then $2n$ bits and a step counter give $F=1$ for all $L$.
+\emph{(b)} If $\omega(z,a_j)=0$ for all $j$, then $2n+r(r+1)/2$ bits and a step counter give $F=1$ for all $L$, with $r=\dim W\le n$.
+\emph{(c)} Otherwise $\G$ contains $\Tg$, $C$ and $e^{i\theta Z}$ for all $\theta$, and $\G_0=\Lg$. The algebra $\lalg$ is semisimple.
+\end{theorem}
+
+\begin{proof}[Proof of (a)] The T gates act only on Pauli operators that commute with $Z$. So $\ket{\psi_x}=\pm P_{v(x)}U^L\ket0$ with $v(x)\in\mathcal V$, and $v(x)$ is updated by $v\mapsto Mv+x_tk$.\end{proof}
+
+\begin{proof}[Proof of (b)] Let $H$ be the group generated by all Pauli operators and by $\Sg_a=e^{-i\pi P_a/4}$, $a\in W$. $C$ normalizes $H$ because $MW=W$. $\Tg$ normalizes $H$ as well: it commutes with all $P_a$, $a\in W$, and with even Pauli operators, and $\Tg P_b\Tg^{-1}=P_b\Sg^{\pm1}$ for odd $b$. So $U$ normalizes $H$, and $\ket{\psi_x}=E_xU^L\ket0$ with $E_x\in H$. The $\Sg_a$ are diagonal in the common eigenbasis of the commuting $P_a$, $a\in W$. Modulo Pauli operators and phases they generate the phases $i^{y_i}$ and $(-1)^{y_iy_j}$ of $r$ bits $y$, which are $2^{r(r+1)/2}$ elements. With the $4^n$ Pauli operators this gives the stated number of bits.\end{proof}
+
+\begin{proof}[Proof of (c)] All group elements below lie in $\G$. Conjugation with $U^{-1}$ is $X\mapsto C^{-1}\Tg^{-1}X\,\Tg C$. For odd $a$ we have $\Tg P_a\Tg^{-1}=P_a\Sg^{\pm1}$ and $\Tg^{-1}P_a\Tg=P_a\Sg^{\pm1}$. For even $a$, $\Tg$ commutes with $P_a$.
+
+\emph{Step 1: $P_z\in\G$.} Let $p\ge0$ be minimal with $M^{-p}k$ odd and $f\ge1$ minimal with $M^fk$ odd. Both exist because $M$ has finite order. Then $U^{-p}KU^p=P_c$ with $c=M^{-p}k$ odd. Moreover $U^fKU^{-f}=\Tg P_b\Tg^{-1}=P_b\Sg^{\pm1}=:g_0$ with $b=M^fk$ odd. $P_c$ inverts $\Sg$ under conjugation, so the commutator of $P_c$ and $P_b\Sg^{\pm1}$ is $\Sg^{\pm2}=Z$ up to a phase.
+
+\emph{Step 2: $P_{a_{-j}}\in\G$ for $0\le j\le s$,} where $s\ge1$ is minimal with $a_{-s}$ odd. Such an $s$ exists since $\omega(z,a_{-j})=\omega(z,a_j)$. Conjugate $P_z$ repeatedly with $U^{-1}$ and use that $a_0,\dots,a_{-s+1}$ are even.
+
+\emph{Step 3: for $0\le j\le s$ there is a Pauli operator $P_{c_j}$ with $g_j:=P_{c_j}\Sg_{-j}\in\G$,} where $\Sg_{-j}=C^{-j}\Sg C^j$. The element $g_0$ is from step 1. The signs of exponents, and the case $C^jZC^{-j}=-Z$, only change $P_{c_j}$, because $\Sg^{-1}=\Sg Z$ up to a phase. Since $a_{-s}$ is odd, $g_1:=U^{-1}P_{a_{-s}}U$ equals $C^{-1}P_{a_{-s}}\Sg^{\pm1}C=P_{a_{-s-1}}\Sg_{-1}^{\pm1}$ up to a phase. For $1\le j<s$, $\Sg_{-j}$ commutes with $\Tg$, so $U^{-1}g_jU=P_{M^{-1}c_j}\Sg_{-1}^e\Sg_{-j-1}$ with $e\in\{0,\pm1\}$. The factor $\Sg_{-1}^e$ is removed with $g_1$. This uses that $\Sg_{-1}$ and $\Sg_{-j-1}$ commute, since $\omega(a_{-1},a_{-j-1})=\omega(z,a_{-j})=0$.
+
+\emph{Step 4: a tetrahedral group.} $A:=P_z$ and $B:=P_{a_{-s}}$ anticommute. Modulo $\langle A,B\rangle$ and phases, $P_{c_0}$ and $P_{c_s}$ can be replaced by Pauli operators that commute with $A$ and $B$, and hence with $\Sg_0$ and $\Sg_{-s}$; these commute with each other up to a phase. So the commutator of $g_0$ and $g_s$ equals the commutator of $\Sg_0$ and $\Sg_{-s}$ up to an element of $\{\1,A,B,AB\}$. This is a rotation by $120^\circ$ on the qubit whose algebra is generated by $A$ and $B$. Together with $A$ and $B$ it generates the rotation group of a tetrahedron, $\mathrm{Tet}(A,B)\subset\G$.
+
+\emph{Step 5: $iZ\in\Lie(\G_0)$.} Write $\Tg_{-j}=C^{-j}\Tg C^j$. Then $U^{-s}=\Tg_{-1}^{-1}\cdots\Tg_{-s}^{-1}C^{-s}$. Conjugating $\mathrm{Tet}(A,B)$ with $U^{-s}$ shows that $Y\,\mathrm{Tet}(B,E)\,Y^{-1}\subset\G$ with $E:=P_{a_{-2s}}$, $Y:=Y_1\Tg_{-s}^{-1}$ and $Y_1:=\Tg_{-1}^{-1}\cdots\Tg_{-s+1}^{-1}$. For $1\le l<s$, $\Tg_{-l}$ commutes with $A$ and $B$, because $\omega(z,a_{-l})=0$ and $\omega(a_{-s},a_{-l})=\omega(z,a_{-(s-l)})=0$. So $Y_1^{-1}\G Y_1$ contains the closed group
+\begin{equation}
+J=\overline{\big\langle\,\mathrm{Tet}(A,B),\ \Tg_{-s}^{-1}\,\mathrm{Tet}(B,E)\,\Tg_{-s}\,\big\rangle}.
+\end{equation}
+$B$ anticommutes with $A$ and with $E$. Therefore either $AE$ or $ABE$ is central in the algebra generated by $A,B,E$. Call it $\zeta$, with a phase such that $\zeta^2=\1$. In each sector $\zeta=\pm1$, $E$ equals $\pm A$ or $\pm iAB$. So $\mathrm{Tet}(B,E)$ is the same rotation group as $\mathrm{Tet}(A,B)$, and $\Tg_{-s}^{-1}(\cdot)\Tg_{-s}$ turns it by $45^\circ$ about the axis $B$. A closed group that contains a tetrahedral rotation group and its copy turned by $45^\circ$ about one of its twofold axes is $\mathrm{SO}(3)$. Otherwise it would be finite, hence tetrahedral, octahedral or icosahedral. The first two contain only one tetrahedral subgroup. Two different tetrahedral subgroups of the icosahedral group share no twofold axis.
+
+If $\zeta$ is a scalar, there is one sector and $\Lie(J)=\mathfrak{su}(2)$. Otherwise, all generators of $J$ have representatives with determinant one in each sector, so $\Lie(J)$ contains no relative phase $i\zeta$. It lies in $\mathfrak{su}(2)\oplus\mathfrak{su}(2)$ and projects onto each summand. By Goursat's lemma it is either everything or the graph of an automorphism $\alpha$ of $\mathfrak{su}(2)$. In the second case $\alpha$ commutes with $\mathrm{Tet}(A,B)$, which acts in the same way in both sectors and irreducibly on $\mathbb R^3$, so $\alpha=1$. In all cases $iA\in\Lie(J)$. Since $Y_1$ commutes with $A$, $iZ=iA\in\Lie(\G_0)$.
+
+\emph{Step 6: the group.} Hence $e^{i\theta Z}\in\G_0$ for all $\theta$, in particular $\Tg\in\G_0$, and $C=\Tg^{-1}U\in\G$. All $C^j(iZ)C^{-j}$ lie in $\Lie(\G_0)$, so $\lalg\subset\Lie(\G_0)$. The algebra $\lalg$ is spanned by the $iP_b$ with $b$ in the orbit of $O$ under the transvections $t_a:v\mapsto v+\omega(v,a)a$, $a\in O$, because $[iP_a,iP_b]=\pm2iP_{a+b}$ for anticommuting operators. A central element of $\lalg$ is a combination of $P_b$ with $b\in\rad W$. Transvections with $a\in O\subset W$ fix $\rad W$ pointwise, so such a $b$ would lie in $O$. But every $a_j$ has the partner $a_{j+s}$ with $\omega(a_j,a_{j+s})=1$. So $\lalg$ has no center and is semisimple, and $\Lg$ is compact. Conversely, $\Tg\in \Lg$, and $C$ and $K$ normalize $\Lg$. The group $\langle C,K\rangle$ is finite modulo phases. So $\langle C,K\rangle \Lg$ is closed and contains $\G$, and $\G_0=\Lg$.
+\end{proof}
+
+\noindent\emph{Case (c) does not always mean an expensive memory.} Let $\xi_0,\dots,\xi_{2n-1}$ be Majorana operators with $Z=i\xi_0\xi_1$ up to a sign. Let $C$ be a Clifford unitary that maps $\xi_i\mapsto\xi_{i+1}$ up to signs, with indices modulo $2n$, and let $K=Z$. For $n\ge3$, $Z$ anticommutes with $CZC^{-1}\propto\xi_1\xi_2$, so neither (a) nor (b) applies. But $\Tg$, $C$ and $K$ all map Majorana operators to linear combinations of Majorana operators. So $\ket{\psi_x}$ is a fermionic Gaussian state, which is fixed by a real $2n\times2n$ matrix, and polynomially many bits describe it with any fixed fidelity. Here $\lalg$ has dimension $n(2n-1)$, which we confirmed for $n=3$ to $6$. Theorem 3 of the Letter shows that such circuits are rare.
+
+\section{Theorem 2: how many qubits are spectators}
+
+\begin{theorem}\label{s:lost}
+Let $C$ be uniformly random. For $0\le j<n$, $\Pr(n'=n-j)=2^{-(j+1)}/(1-4^{-n})$, and $\Pr(n'=0)=1/(2^n+1)$.
+\end{theorem}
+\begin{proof}
+$M$ is uniform in $\Sp(2n,2)$. This distribution is invariant under conjugation, and $\Sp(2n,2)$ acts transitively on nonzero vectors, so we may take $z$ uniform in $\mathcal V\setminus\{0\}$ and independent of $M$. We first let $z$ be uniform in $\mathcal V$. The events $n'\ge1$ exclude $z=0$, which leads to the factor $1/(1-4^{-n})$ at the end.
+
+\emph{Reduction to one subspace.} $W$ is the smallest $M$-invariant subspace that contains $z$. A subspace has type $(r,\rho)$ if it has codimension $r$ and a radical of dimension $\rho$. Types exist for $\rho\le r$ and $\rho\equiv r$ mod 2. By Witt's theorem $\Sp(2n,2)$ acts transitively on the subspaces of one type. The expected number of $M$-invariant subspaces of a given type is therefore one. Conditioned on $MW'=W'$, the restriction of $M$ to $W'$ is uniform in the group $\mathrm{Isom}(W')$ of all linear maps that preserve $\omega|_{W'}$, again by Witt's theorem. So
+\begin{equation}
+\Pr\big(W\text{ has type }(r,\rho)\big)=2^{-r}q,
+\end{equation}
+where $q$ is the probability that a uniform $z\in W'$ generates $W'$ under a uniform $M'\in\mathrm{Isom}(W')$.
+
+\emph{Counting pairs.} $\mathrm{Isom}(W')$ acts freely on the generating pairs $(M',z)$, so $q=N/|W'|$ with the number $N$ of isomorphism classes of such pairs. A class is given by a polynomial $f$ over $\F$ of degree $\dim W'=2n'+\rho$ with $f(0)=1$, together with an alternating form on $\F[x]/(f)$ that is invariant under multiplication by $x$ and has a radical of dimension $\rho$; here $z$ corresponds to the element 1. The radical is an ideal, so $f=f'g$ with $\deg g=\rho$, and the form is the pullback of a nondegenerate form on $R=\F[x]/(f')$. The number of $g$ with $g(0)=1$ is $1$ for $\rho=0$ and $2^{\rho-1}$ for $\rho\ge1$.
+
+\emph{Nondegenerate forms.} A nondegenerate invariant form requires that $f'$ equals its reciprocal, so $f'=x^{n'}h(y)$ with $y=x+x^{-1}$ and $h$ monic of degree $n'$. Let $R_+=\F[y]/(h)$. Then $R=R_+\oplus xR_+$, and $u\mapsto\bar u$, $x\mapsto x^{-1}$, is an involution of $R$. Every invariant form is $\omega(u,v)=\lambda(u\bar v)$ with a linear functional $\lambda$. For $u=a+xb$ with $a,b\in R_+$ we have $u\bar u=a^2+aby+b^2\in R_+$. The form is alternating if and only if $\lambda(u\bar u)=0$ for all $u$. The choices $b=0$, then $a=0$, and then $a=1$ give $\lambda(1)=0$, $\lambda(b^2)=0$ and $\lambda(by)=0$ for all $b\in R_+$. Since $1$ and $yR_+$ span $R_+$, this means $\lambda|_{R_+}=0$, and the converse is clear. So $\lambda(a+xb)=\mu(b)$ with a functional $\mu$ on $R_+$. The form is nondegenerate if and only if $\ker\mu$ contains no nonzero ideal of $R_+$: if it contains the ideal $I$, then $I+xI$ is in the radical; if $u=a+xb$ is in the radical, then $\mu(bc)=0$ and $\mu(ac)=0$ for all $c\in R_+$. The dual of $R_+$ is a free module of rank one over $R_+$, and these $\mu$ are its generators. Their number is the number $\phi(h)$ of units of $R_+$. The number of classes is
+\begin{equation}
+\sum_{\deg h=n'}\phi(h)=2^{2n'}-2^{2n'-1}=2^{2n'-1}\qquad(n'\ge1).
+\label{eq:classes}
+\end{equation}
+
+\emph{Sum.} For $n'\ge1$ we get $q=\frac12$ if $\rho=0$ and $q=\frac14$ if $\rho\ge1$. With $j=n-n'=(r+\rho)/2$,
+\begin{equation}
+\Pr(n'=n-j)=\sum_{r=j}^{2j-1}\frac{2^{-r}}4+\frac{2^{-2j}}2=2^{-(j+1)}
+\end{equation}
+for uniform $z\in\mathcal V$, and division by $1-4^{-n}$ gives the claim. The remaining probability belongs to $n'=0$.
+\end{proof}
+
+\noindent\emph{How often are the cheap cases?} Case (b) of Theorem~\ref{s:dich} is $n'=0$, with probability $1/(2^n+1)$. Case (a) never happens if $K$ anticommutes with $Z$, and coincides with $n'=0$ if $K=Z$. For any other $K$, $(z,k)$ can be taken as a uniform pair of distinct, nonzero, commuting vectors. Case (a) requires $k\in W^\perp$, which has $2^r$ elements, while there are $2^{2n-1}-2$ choices for $k$. With $\Pr(\operatorname{codim}W=r)\le(\frac r2+1)2^{-r}/(1-4^{-n})$, its probability is at most $\sum_{r\le2n}(\frac r2+1)/[(2^{2n-1}-2)(1-4^{-n})]=O(n^24^{-n})$.
+
+\section{Theorem 3: the memory cost}\label{sec:cost}
+
+\subsection{Types of the group}
+
+Put $R=\rad W$, $\rho=\dim R$, $e=n-n'-\rho\ge0$ and $E=2^e$. Then $d=D\,2^\rho E$ and
+\begin{equation}
+\mathbb C^d=\bigoplus_\chi\mathbb C^D\otimes\mathbb C^E .
+\label{eq:sectors}
+\end{equation}
+The $2^\rho$ sectors $\chi$ are the joint eigenspaces of the commuting operators $P_b$, $b\in R$. We denote the eigenvalue of $P_b$ by $\chi(b)=\pm1$; the product $\chi\chi'$ of two such functions is a character of $R$. Fix a complement $W_0$ of $R$ in $W$ and write $a=a_0+r(a)$ with $a_0\in W_0$ and $r(a)\in R$. In sector $\chi$ the operator $P_a$, $a\in W$, acts as $\varepsilon_\chi(a)\bar P_a\otimes\1$. Here $\bar P_a$ is the Pauli operator of $n'$ qubits that belongs to $a_0$, and the signs obey
+\begin{equation}
+\varepsilon_\chi(a)\,\varepsilon_{\chi'}(a)=(\chi\chi')(r(a)).
+\label{eq:signs}
+\end{equation}
+So $\lalg$ acts in every sector as the same algebra $\mathfrak s\otimes\1$, where $\mathfrak s$ is generated by the $i\bar P_a$, $a\in O$.
+
+Let $\Gamma$ be the group generated by the transvections $t_a$, $a\in O$, on $W/R\cong\F^{2n'}$. By step 6 above, $\mathfrak s$ is spanned by the $i\bar P_b$ with $b$ in the $\Gamma$-orbit of $O$.
+\begin{itemize}
+\item If $\Gamma=\Sp(2n',2)$, the orbit contains all nonzero vectors, and $\mathfrak s=\mathfrak{su}(D)$.
+\item If $\Gamma$ is the full orthogonal group of a quadratic form $q$ with $q=1$ on $O$, the orbit is $\{q=1\}$. Let $\Theta$ be the antiunitary operator on $\mathbb C^D$ with $\Theta\bar P_b\Theta^{-1}=(-1)^{q(b)}\bar P_b$. It commutes with $\mathfrak s$, and $\mathfrak s=\mathfrak{so}(D)$ if $\Theta^2=\1$ or $\mathfrak s=\mathfrak{sp}(D/2)$ if $\Theta^2=-\1$, depending on the Arf invariant of $q$.
+\end{itemize}
+This relation between Pauli Lie algebras and quadratic forms is known~\cite{Aguilar2024,Cuypers2026}. We call these three types \emph{regular}: unitary, orthogonal and symplectic. The condition $q=1$ on $O$ is automatic if $\Gamma$ is the orthogonal group of $q$, because $t_a$ preserves $q$ if and only if $q(a)=1$.
+
+\begin{lemma}\label{s:exotic}
+For uniformly random $C$ and $0\le j<n$,
+\begin{equation}
+\Pr(n'=n-j\text{ and not regular})\le\frac{2^{-j}\varepsilon(n-j)}{1-4^{-n}},
+\end{equation}
+where, with Euler's function $\phi$,
+\begin{equation}
+\varepsilon(N)=4^{-N}\Big[\sum_{q\ge2,\,q|N}2^{2N/q-1}+\phi(2N+1)+\phi(2N+2)\Big].
+\end{equation}
+The sum over $j$ is $O(n2^{-n})$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal X$ be a property of the pair $(M,z)$ on $W/R$, and let $X$ of the $2^{2n'-1}$ classes in Eq.~\eqref{eq:classes} have it. The proof of Theorem~\ref{s:lost} gives $\Pr(n'=n-j\text{ and }\mathcal X)=2^{-j}X4^{-n'}/(1-4^{-n})$. We count the classes that are not regular. Connect two vectors of $O$, taken modulo $R$, if they anticommute.
+
+\emph{Disconnected graph.} The space is an orthogonal sum of $q\ge2$ blocks with $q|n'$, which $M$ permutes cyclically. The class of $(M,z)$ is fixed by the class of $(M^q,z)$ on the block of $z$. There are at most $2^{2n'/q-1}$ of them.
+
+\emph{Connected graph.} Then $\Gamma$ is irreducible. To see this, let $Y$ be an invariant subspace. If $Y$ contains a vector that anticommutes with $a\in O$, then it contains $a$ and, since the graph is connected, all of $O$. Otherwise $Y\subset O^\perp=\{0\}$. By McLaughlin's theorem~\cite{McLaughlin1969}, an irreducible group generated by transvections over $\F$ is symplectic, orthogonal, or a symmetric group $S_\nu$ with $\nu=2n'+1$ or $2n'+2$, generated by the transpositions. In the last case $M$ normalizes $S_\nu$. The centralizer of $\Gamma$ in $\Sp(2n',2)$ is trivial, because $gt_ag^{-1}=t_a$ implies $ga=a$, and $O$ spans the space. For $\nu\ge7$ all automorphisms of $S_\nu$ are inner, so $M$ is a permutation of $\nu$ points, and $z$ is a transposition whose orbit under $M$ connects all points. So $M$ either is one cycle, and $z$ joins two points at a distance coprime to $\nu$, or it has two cycles of coprime lengths, joined by $z$. Each option has $\phi(\nu)/2$ classes. For $\nu\le6$ the symmetric groups are regular types or have $n'=1$, where the bound is trivial because $\varepsilon(1)=1$.
+\end{proof}
+
+\subsection{The initial state sees all symmetries}
+
+Let $S_0\subset\mathcal V$ be the $n$-dimensional space of the vectors of all products of Pauli $Z$ operators. It is the stabilizer of $\ket0$, and $z\in S_0$.
+
+\begin{lemma}\label{s:generic}
+For uniformly random $C$, $S_0\cap W^\perp=\{0\}$ except with probability $O(n^22^{-n})$.
+\end{lemma}
+\begin{proof}
+$z\in W^\perp$ means $n'=0$, which has probability $1/(2^n+1)$. For each of the other $2^n-2$ nonzero $s\in S_0$, invariance under conjugation allows us to take $(z,s)$ as a uniform pair of distinct, nonzero, commuting vectors. As for case (a) above, $s\in W^\perp$ has probability at most $\sum_{r\le2n}(\frac r2+1)/[(2^{2n-1}-2)(1-4^{-n})]=O(n^24^{-n})$. The union bound gives the claim.
+\end{proof}
+
+\begin{lemma}\label{s:entangled}
+Let $S_0\cap W^\perp=\{0\}$, and let $\ket s=c\ket0$ with $c$ in the group generated by $C$ and $K$. In the decomposition~\eqref{eq:sectors}, let $B_\chi\in\mathbb C^{D\times E}$ be the matrix of the component of $\ket s$ in sector $\chi$. Then $B_\chi^\dagger B_\chi=\frac Dd\1$ for every $\chi$. Moreover, there is an $a\in O$ with $P_a\ket s=\pm\ket s$.
+\end{lemma}
+\begin{proof}
+Up to signs, $\ket s$ has the stabilizer $M^lS_0$ for some $l$, because $K$ only changes signs. $M^l$ preserves $W^\perp$, so $M^lS_0\cap W^\perp=\{0\}$ and $\bra sP_b\ket s=0$ for all nonzero $b\in W^\perp$. The projector on sector $\chi$ times a Pauli operator on $\mathbb C^E$ is a combination of the $P_b$, $b\in W^\perp$, in which $\1$ has weight $2^{-\rho}$ if the Pauli operator is $\1$ and weight zero otherwise. So the component in sector $\chi$ has the reduced state $2^{-\rho}\1/E=\frac Dd\1$ on $\mathbb C^E$. Finally $a=M^lz\in O\cap M^lS_0$.
+\end{proof}
+
+\subsection{Different sectors are independent}
+
+\begin{lemma}\label{s:indep}
+Let the type be regular and $n'\ge4$. If the type is orthogonal or symplectic, $\Lg$ is the product of independent copies of $\mathrm{SO}(D)$ or $\mathrm{USp}(D)$, one for each sector. If the type is unitary, one of the following holds. Either $\Lg$ is the product of independent copies of $\mathrm{SU}(D)$, one for each sector, or the sectors form pairs $\{\chi,\chi'\}$, and $\Lg$ is the product of independent copies of $\mathrm{SU}(D)$, one for each pair, which act as $g$ on $\chi$ and as $\Theta g\Theta^{-1}$ on $\chi'$. Here $\Theta$ is an antiunitary operator on $\mathbb C^D$ with
+\begin{equation}
+\Theta\bar P_a\Theta^{-1}=-(\chi\chi')(r(a))\,\bar P_a\qquad(a\in O).
+\label{eq:link}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $n'\ge4$ the algebra $\mathfrak s$ is simple. $\lalg$ projects onto $\mathfrak s$ in every sector. By Goursat's lemma it is a direct sum of copies of $\mathfrak s$, one for each class of linked sectors. Two sectors are linked if there is an automorphism $\alpha$ of $\mathfrak s$ with $X_{\chi'}=\alpha(X_\chi)$ for all $X\in\lalg$. By Eq.~\eqref{eq:signs} this requires
+\begin{equation}
+\alpha(i\bar P_a)=(\chi\chi')(r(a))\,i\bar P_a\qquad(a\in O).
+\label{eq:alpha}
+\end{equation}
+All automorphisms of $\mathfrak{sp}(D/2)$, and all automorphisms of $\mathfrak{so}(D)$ with $D\ge16$, have the form $\alpha(X)=VXV^\dagger$ with a unitary $V$. For $\mathfrak{su}(D)$ there are also those of the form $\alpha(X)=\Theta X\Theta^{-1}$ with an antiunitary $\Theta$.
+
+\emph{Unitary case.} The operators $\bar P_a$, $a\in O$, generate all matrices on $\mathbb C^D$. So $V\bar P_bV^\dagger=\pm\bar P_b$ for all $b\in W_0$, and $V$ is a Pauli operator up to a phase, with some vector $u\in W_0$. Hence $(\chi\chi')(r(a))=(-1)^{\omega(u,a_0)}$ for all $a\in O$. Both sides are characters of $W$, and $O$ spans $W$, so they agree on $W$. The left side is trivial on $W_0$. This gives $u=0$ and then $\chi=\chi'$.
+
+\emph{Antiunitary case.} Equation~\eqref{eq:alpha} becomes Eq.~\eqref{eq:link}, because $\Theta$ anticommutes with $i$. Whether such a $\Theta$ exists depends only on $\chi\chi'$. If $\chi$ is linked in this way to $\chi'$ and to $\chi''$, then $\chi'$ and $\chi''$ are linked by a unitary, and $\chi'=\chi''$. So there is at most one nontrivial character $\chi\chi'$ with this property, and either no sector is linked or all sectors are linked in pairs.
+\end{proof}
+
+\subsection{Comparison with random states}
+
+\begin{lemma}\label{s:compare}
+Let the type be regular, $n'\ge4$, $S_0\cap W^\perp=\{0\}$ and $2E+1<D$. For every state $\ket s$ as in Lemma~\ref{s:entangled}, every unit vector $\varphi\in\mathbb C^d$ and every integer $k\ge1$,
+\begin{equation}
+\int_{\Lg}|\bra\varphi g\ket s|^{2k}dg\le\eta^{-2k}\binom{d+k-1}k^{-1},\qquad\eta=1-\frac{2E+1}{2D}.
+\label{eq:compare}
+\end{equation}
+\end{lemma}
+\noindent Without the factor $\eta^{-2k}$ the right side is the average over all pure states of $n$ qubits. The idea is that a uniformly random vector splits into a random frame, distributed as in $g\ket s$, and an independent positive matrix close to a multiple of $\1$. Averaging over the matrix can only reduce moments.
+\begin{proof}
+\emph{Frames.} We describe a vector $v\in\mathbb C^d$ by matrices $Y$ with $D$ rows and $p$ columns, one for each class of linked sectors. Let $v_\chi\in\mathbb C^{D\times E}$ be the component of $v$ in sector $\chi$.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+type & $Y$ & $p$ & entries\\
+\midrule
+unitary, sectors not linked & $v_\chi$ & $E$ & complex\\
+unitary, linked pairs & $(v_\chi,\Theta^{-1}v_{\chi'})$ & $2E$ & complex\\
+orthogonal & $\sqrt2\,(\operatorname{Re}v_\chi,\operatorname{Im}v_\chi)$ & $2E$ & real\\
+symplectic & $(v_\chi,\Theta v_\chi)$ & $2E$ & quaternionic\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the orthogonal type, $\operatorname{Re}$ and $\operatorname{Im}$ refer to a basis in which $\Theta$ is the complex conjugation. The map $v\mapsto(Y)$ is real linear and invertible onto its image, and it preserves the norm up to a constant. An element $g\in\Lg$ acts as $Y\mapsto gY$, with an independent factor $g$ for each class.
+
+\emph{The state $\ket s$.} We claim that its matrices obey $Y^\dagger Y=\frac Dd\1$. For the first row of the table this is Lemma~\ref{s:entangled}. For the others it remains to show that the two halves of $Y$ are orthogonal, that is, that every column of $v_\chi$ is orthogonal to all $\Theta^{-1}v_{\chi'}$ or $\Theta v_\chi$; for the orthogonal type this is equivalent to $Y^{\mathsf T}Y=\frac Dd\1$. By Lemma~\ref{s:entangled}, $P_a\ket s=\pm\ket s$ for some $a\in O$. So all columns of $v_\chi$ are eigenvectors of $\bar P_a$ with the same eigenvalue $\lambda=\pm1$. For the orthogonal and symplectic types $q(a)=1$, so $\Theta\bar P_a\Theta^{-1}=-\bar P_a$, and the columns of $\Theta v_\chi$ have the eigenvalue $-\lambda$. For linked pairs, the columns of $v_{\chi'}$ have the eigenvalue $\lambda\,(\chi\chi')(r(a))$ by Eq.~\eqref{eq:signs}, and Eq.~\eqref{eq:link} shows that the columns of $\Theta^{-1}v_{\chi'}$ have the eigenvalue $-\lambda$. This proves the claim.
+
+Hence $Y=\sqrt{D/d}\,Q$ with an orthonormal frame $Q$. The group $\mathrm{SU}(D)$ acts transitively on complex frames, $\mathrm{SO}(D)$ on real frames and $\mathrm{USp}(D)$ on quaternionic frames, since $p<D$. So for Haar-random $g\in\Lg$ the frames of $g\ket s$ are uniform and independent for different classes.
+
+\emph{A random vector.} Let $v$ be uniform on the unit sphere of $\mathbb C^d$. Almost surely $Y$ has full rank and a unique polar decomposition $Y=\sqrt{D/d}\,Q\,A^{1/2}$ with $A=\frac dDY^\dagger Y$. For $g\in\Lg$, $gv$ has the same distribution as $v$, the frames $gQ$ and the same matrices $A$. So the frames are uniform, independent for different classes, and independent of all matrices $A$. The distribution of $v$ is also invariant under $Y\mapsto Yu$ for every unitary, orthogonal or quaternionic unitary $p\times p$ matrix $u$, because this is an isometry. Then $A\mapsto u^\dagger Au$, so $\E A^{1/2}$ is a multiple of $\1$,
+\begin{equation}
+\E A^{1/2}=\eta_0\1,\qquad\eta_0=\frac1p\,\E\tr A^{1/2}.
+\end{equation}
+$\eta_0$ is the same for all classes, because permuting the sectors (or the linked pairs) is an isometry. So the conditional mean of $v$ for given frames $Q$ is $\E[v|Q]=\eta_0\,\psi_Q$, where $\psi_Q$ is the vector with the matrices $\sqrt{D/d}\,Q$. This vector is distributed as $g\ket s$. By Jensen's inequality for the convex function $v\mapsto|\braket\varphi v|^{2k}$,
+\begin{equation}
+\eta_0^{2k}\int_{\Lg}|\bra\varphi g\ket s|^{2k}dg=\E\big|\bra\varphi\E[v|Q]\rangle\big|^{2k}\le\E|\braket\varphi v|^{2k}=\binom{d+k-1}k^{-1}.
+\end{equation}
+
+\emph{The factor $\eta_0$.} For $t\ge0$ we have $\sqrt t-\frac12(3t-t^2)=\frac12\sqrt t(\sqrt t-1)^2(\sqrt t+2)\ge0$. So $\eta_0\ge\frac32\frac1p\E\tr A-\frac12\frac1p\E\tr A^2$. The moments follow from $v=G/\|G\|$ with a Gaussian vector $G$ whose norm is independent of $v$. With independent complex entries of unit variance, $\E\|G\|^2=d$ and $\E\|G\|^4=d(d+1)$, and the known second moments of Wishart matrices, $\E\tr Y^\dagger Y=Dp$ and $\E\tr(Y^\dagger Y)^2=Dp(D+c)$, give
+\begin{equation}
+\frac1p\E\tr A=1,\qquad\frac1p\E\tr A^2=\frac d{d+1}\Big(1+\frac cD\Big),\qquad c=E,\;2E,\;2E+1,\;2E-1
+\label{eq:wishart}
+\end{equation}
+for the four rows of the table. Therefore $\eta_0\ge1-\frac c{2D}\ge\eta$.
+\end{proof}
+
+\subsection{From overlaps to memory}
+
+\begin{lemma}\label{s:moment}
+Let $M_k=\max_\varphi\E_x|\braket\varphi{\psi_x}|^{2k}$. For every integer $k\ge1$, every machine obeys $F^k\le2^mM_k$, that is
+\begin{equation}
+m\ge\log_2\frac1{M_k}-k\log_2\frac1F .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\varphi_w$ be the leading eigenvector of $\rho_w$. By Eq.~\eqref{eq:Fopt} and Jensen's inequality, first for $w$ and then for $x$ given $w$,
+\begin{equation}
+F^k\le\sum_wp(w)\Big(\sum_xp(x|w)|\braket{\varphi_w}{\psi_x}|^2\Big)^k\le\sum_{w,x}p(x)p(w|x)|\braket{\varphi_w}{\psi_x}|^{2k}\le\sum_wM_k=2^mM_k .
+\end{equation}
+The last inequality uses $p(w|x)\le1$.
+\end{proof}
+
+\begin{lemma}\label{s:long}
+In case (c) of Theorem~\ref{s:dich}, for every $k$,
+\begin{equation}
+\limsup_{L\to\infty}M_k(L)\le B_k:=\max_{\varphi,s}\int_{\G_0}|\bra\varphi g\ket s|^{2k}dg ,
+\end{equation}
+where the maximum is over unit vectors $\varphi$ and over $\ket s=c\ket0$ with $c$ in the group generated by $C$ and $K$.
+\end{lemma}
+\begin{proof}
+Put $\varrho(V)=V^{\otimes k}\otimes\bar V^{\otimes k}$, $\cM=\frac12[\varrho(U)+\varrho(KU)]$ and $\Phi_\varphi=\varphi^{\otimes k}\otimes\bar\varphi^{\otimes k}$. Then $\E_x|\braket\varphi{\psi_x}|^{2k}=\bra{\Phi_\varphi}\cM^L\ket{\Phi_0}$. Let $\Pi_0$ be the projector onto the $\G_0$-invariant vectors. $\G_0$ is normal in $\G$, so $\Pi_0$ commutes with $\varrho(U)$, $\varrho(K)$ and $\cM$.
+
+On the range of $\1-\Pi_0$ all eigenvalues of $\cM$ have modulus below one. Suppose $\cM v=\lambda v$ with $|\lambda|=1$. Since $\cM$ is the mean of two unitaries, $\varrho(U)v=\varrho(KU)v=\lambda v$. So $\G$ acts on $v$ by a character, which is trivial on the connected semisimple group $\G_0$, and $v$ is in the range of $\Pi_0$. Hence $\cM^L(\1-\Pi_0)\to0$, uniformly in $\varphi$. The other part is
+\begin{equation}
+\bra{\Phi_\varphi}\Pi_0\,\cM^L\ket{\Phi_0}=\E_x\int_{\G_0}|\bra\varphi g\ket{\psi_x}|^{2k}dg .
+\end{equation}
+Since $\Tg\in\G_0$, and $C$ and $K$ normalize $\G_0$, we have $\ket{\psi_x}=g_xc_x\ket0$ with $g_x\in\G_0$ and $c_x$ in the group generated by $C$ and $K$. The integral does not depend on $g_x$, so it is at most $B_k$.
+\end{proof}
+\noindent This proof gives no rate, because the eigenvalues can be close to the unit circle.
+
+\subsection{Lower bound}
+
+\begin{theorem}\label{s:cost}
+Let case (c) of Theorem~\ref{s:dich} and the conditions of Lemma~\ref{s:compare} hold, let $0<F<1$ and $F'=F\big(1-\frac{2E+1}D\big)$. For every $\delta>0$ there is an $L_0$ that depends on the circuit (including $K$), $F$ and $\delta$, such that for all $L\ge L_0$ every machine with fidelity $F$ obeys
+\begin{align}
+m&\ge\max_{k\ge0}\Big[\log_2\binom{d+k-1}k-k\log_2\frac1{F'}\Big]-\delta\label{eq:maxks}\\
+&\ge d\log_2\frac1{1-F'}-\log_2\Big[\tfrac43(4\sigma+1)\Big]-\delta,\qquad\sigma=\frac{\sqrt{dF'}}{1-F'},\label{eq:closed}\\
+&\ge d\log_2\frac1{1-F}-\frac{3F}{(1-F)\ln2}\,4^{\,j}-\log_2\Big[\tfrac43(4\sigma_F+1)\Big]-\delta,\qquad j=n-n',\quad\sigma_F=\frac{\sqrt{dF}}{1-F}.\label{eq:closedj}
+\end{align}
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{s:dich}, $\G_0=\Lg$. Lemmas~\ref{s:long} and \ref{s:compare} give $\limsup_LM_k\le\eta^{-2k}\binom{d+k-1}k^{-1}$, and $\eta^2\ge1-\frac{2E+1}D$. With Lemma~\ref{s:moment} this is Eq.~\eqref{eq:maxks}, because only finitely many $k$ can attain the maximum. For Eq.~\eqref{eq:closed}, note that $p_k=\binom{d+k-1}kF'^k(1-F')^d$ is the negative binomial distribution, with mean $dF'/(1-F')$ and standard deviation $\sigma$. By Chebyshev's inequality the open interval of length $4\sigma$ around the mean has weight at least $\frac34$. It contains at most $4\sigma+1$ integers. So one of them has $p_k\ge\frac34/(4\sigma+1)$. For Eq.~\eqref{eq:closedj},
+\begin{equation}
+d\ln\frac{1-F'}{1-F}\le\frac{d\,(F-F')}{1-F}=\frac{F}{1-F}\,2^j(2E+1)\le\frac{3F}{1-F}\,4^j ,
+\end{equation}
+because $d/D=2^j$ and $E\le2^j$, and $\sigma\le\sigma_F$ because $F'\le F$.
+\end{proof}
+\noindent\emph{Almost all circuits.} The logarithm in Eq.~\eqref{eq:closedj} is $O(n)$ for fixed $F$. The conditions exclude the cases (a) and (b), the types that are not regular, the circuits with $S_0\cap W^\perp\ne\{0\}$, and those with $n'\le3$, which have probability at most $2^{3-n}$. Together this is a fraction $O(n^22^{-n})$. The condition $2E+1<D$ fails only if $e\ge n'-1$, hence $2j\ge n-1$. Then Eq.~\eqref{eq:closedj} is trivially true, because $d\le3\cdot4^j$ and hence $d\ln\frac1{1-F}\le\frac{dF}{1-F}\le\frac{3F}{1-F}4^j$, so that its right-hand side is negative. This proves the first part of Theorem 3 of the Letter. The second part is Proposition~\ref{s:code}.
+
+\medskip\noindent\emph{Numbers.} By Theorem~\ref{s:lost}, $\Pr(j\le6)=1-2^{-7}$ up to $O(2^{-n})$. For $n\ge20$ all excluded circuits together have probability below $10^{-3}$, and for $n=60$ below $10^{-13}$. So at least $99\%$ of the circuits have $j\le6$ and are not excluded. For $n=60$ and $F=\frac12$, Eq.~\eqref{eq:closed} with $E=2^6$ and $D=2^{54}$, which is its smallest value for $j\le6$, gives $m\ge2^{60}-1.2\times10^4$. By Eq.~\eqref{eq:R2}, $R^2\ge\frac12$ needs at least as many bits as $F=\frac12$. In the test with one measurement, $S\ge\frac12$ requires $F\ge(\frac12-\ln\frac32)/(60\ln2)=0.00227$ by Lemma~\ref{s:max}, and Eq.~\eqref{eq:closed} gives $m\ge3.78\times10^{15}$. For general $n$ this test needs at least about $0.19\cdot2^n/n$ bits.
+
+\subsection{Upper bound}
+
+\begin{proposition}\label{s:code}
+Let $0<F<1$ be fixed. For every distribution on pure states of $n$ qubits there is a memory with $m\le2^n\log_2\frac1{1-F}+\log_2n+O(1)$ that has mean fidelity at least $F$.
+\end{proposition}
+\begin{proof}
+Let $\delta=1/d$ and $F''=F/(1-\delta)$, which is below one for all but finitely many $n$. For these $n$ a list that achieves $F$ exists as well, for example a sufficiently fine net of states, and its size is absorbed in the $O(1)$, which depends on $F$. For the others, draw $N=\lceil\ln(1/\delta)/(1-F'')^{d-1}\rceil$ independent uniform states. A given state has fidelity at least $F''$ with any given one of them with probability $(1-F'')^{d-1}$. It has fidelity below $F''$ with all of them with probability at most $e^{-N(1-F'')^{d-1}}\le\delta$. The mean fidelity with the best state of the list, averaged over the list and the given distribution, is at least $(1-\delta)F''=F$. So some list achieves $F$. The machine stores the position of the best state. Finally $\log_2N\le(d-1)\log_2\frac1{1-F''}+\log_2(n\ln2)+1$, and replacing $F''$ by $F$ changes this by $O(1)$, because $F''-F=O(1/d)$.
+\end{proof}
+The list is chosen for the given distribution of states, here the uniform distribution of the input series, and the fidelity is a mean over this distribution. The machine sees the whole series before it stores anything. In a sample of 300 random circuits with $n=60$, the unitary, symplectic and orthogonal types with $n'=n$ had frequencies $0.17$, $0.20$ and $0.15$, each with a statistical error of $0.02$. A larger sample of 6000 circuits with $n=16$ gave $0.167$, $0.168$ and $0.170$, consistent with $\frac16$ each.
+
+\section{Linear growth for circuits that generate all unitaries}
+
+If $n'=n$ and the type is unitary, then $\G=\mathrm{PU}(d)$. This is the case for about one circuit in six. Lemma~\ref{s:long} can then be given a rate.
+\begin{proposition}\label{s:gap}
+Let $\G=\mathrm{PU}(d)$ and $n\ge3$. There is a $\gamma>0$ that depends on $C$ and $K$ but not on $k$ or $L$, such that
+\begin{equation}
+M_k(L)\le\binom{d+k-1}k^{-1}+\sqrt e\,e^{-\gamma L}\qquad\text{for all }k\text{ and }L,
+\label{eq:gap}
+\end{equation}
+and for $\gamma L\le2^{n/2}$ every machine with fidelity $F$ obeys
+\begin{equation}
+m\ge\frac{\gamma L}{\ln2}\Big[1-\frac2n\log_2\frac1F\Big]-n-1 .
+\label{eq:linear}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{A symmetric measure.} Let $\mu=\frac12(\delta_U+\delta_{KU})$, and let $\Omega_\ell$ be the set of the products of $\ell$ factors from $\{U,KU\}$. Let $H_\ell$ be the closed subgroup of $\mathrm{PU}(d)$ generated by $\Omega_\ell^{-1}\Omega_\ell$. We show that $H_\ell=\mathrm{PU}(d)$ for some $\ell$.
+
+First, $H_\ell\subset H_{\ell+1}$, because $(Uv)^{-1}(Uw)=v^{-1}w$. Next, $U^{-j}KU^j\in H_\ell$ for $1\le j\le\ell$, because $U^\ell$ and $U^{\ell-j}KU^j$ are in $\Omega_\ell$. Let $H$ be the closure of $\bigcup_\ell H_\ell$. From $U^{-1}(v^{-1}w)U=(vU)^{-1}(wU)$ we get $U^{-1}HU\subset H$. The closure of $\{U^{-j}:j\ge0\}$ is a group, so $U$ normalizes $H$, and $K=U(U^{-1}KU)U^{-1}\in H$. So $H$ is a closed normal subgroup of $\G=\mathrm{PU}(d)$ that contains $K\ne\1$, and $H=\mathrm{PU}(d)$.
+
+The Lie algebras of the $H_\ell$ increase with $\ell$ and are constant, equal to some $\mathfrak h$, for $\ell\ge\ell_0$. Each $H_\ell$ with $\ell\ge\ell_0$ normalizes $\mathfrak h$, so $H$ does as well, and $\mathfrak h$ is an ideal of $\mathfrak{su}(d)$. If $\mathfrak h=\mathfrak{su}(d)$, then $H_{\ell_0}=\mathrm{PU}(d)$. If $\mathfrak h=0$, all $H_\ell$ are finite. By Jordan's theorem there is a number $J$ that depends only on $d$, such that $g^J$ and $g'^J$ commute for all $g,g'$ in one finite subgroup of $\mathrm{PU}(d)$. This would hold for all $g,g'\in\bigcup_\ell H_\ell$ and by continuity for all elements of $\mathrm{PU}(d)$, which is false.
+
+\emph{Spectral gap.} Fix $\ell$ with $H_\ell=\mathrm{PU}(d)$, and let $\Pi(\mu)$ be the operator of $\mu$ on the functions in $L^2(\mathrm{PU}(d))$ with mean zero. The operator $[\Pi(\mu)^\ell]^\dagger\Pi(\mu)^\ell$ belongs to a probability measure with support $\Omega_\ell^{-1}\Omega_\ell$, which generates a dense subgroup. The entries of $C$, $K$ and $\Tg$ can be chosen in $\mathbb Q(e^{i\pi/4})$ up to a phase, so the adjoint matrices are algebraic. Theorem 1.2 of Ref.~\cite{Benoist2016} states that the spectral radius of this operator is below one. The operator is positive, so its norm $\|\Pi(\mu)^\ell\|^2$ is below one as well. Choose $\gamma>0$ with $\|\Pi(\mu)^\ell\|\le e^{-\gamma\ell}$ and $\gamma\ell\le\frac12$. Since $\|\Pi(\mu)\|\le1$, $\|\Pi(\mu)^L\|\le e^{-\gamma\ell\lfloor L/\ell\rfloor}\le\sqrt e\,e^{-\gamma L}$.
+
+\emph{Moments.} By the Peter--Weyl theorem the same bound holds in every representation without invariant vectors, in particular for $\cM^L(\1-\Pi_0)$ in the proof of Lemma~\ref{s:long}, for all $k$. The part with $\Pi_0$ is at most $\binom{d+k-1}k^{-1}$. This proves Eq.~\eqref{eq:gap}.
+
+\emph{Memory.} Let $A=\gamma L\le2^{n/2}$, and let $k$ be the largest integer with $\binom{d+k-1}k\le e^A$. If $k=0$, then $e^A<d$ and Eq.~\eqref{eq:linear} is trivial. Let $k\ge1$. Increasing $k$ by one multiplies the binomial by $(d+k)/(k+1)\le d$, so $\binom{d+k-1}k\ge e^A/d$ and $M_k\le(d+\sqrt e)e^{-A}\le2d\,e^{-A}$. Furthermore $\binom{d+k-1}k\ge(d/k)^k$. This implies $k\le A\le2^{n/2}$: for $n\ge4$ the integer $k_0=\lfloor A\rfloor+1$ satisfies $d/k_0\ge e$ and hence $(d/k_0)^{k_0}\ge e^{k_0}>e^A$, and for $n=3$ the values $k_0=1,2,3$ are checked directly. So $\log_2(d/k)\ge n/2$ and $k\le\frac2n\frac A{\ln2}$. Insert both in Lemma~\ref{s:moment}.
+\end{proof}
+Because of the last terms, Eq.~\eqref{eq:linear} says something only for $\gamma L\gtrsim n\ln2$. The theorem of Ref.~\cite{Benoist2016} is not quantitative. We do not know how $\gamma$ depends on $n$, and it could be very small.
+
+\medskip\noindent\emph{What simulations say about $\gamma$.} For $k=2$, $\bra{\Phi_0}(\cM^L)^\dagger\cM^L\ket{\Phi_0}$ is the mean of $|\braket{\psi_x}{\psi_y}|^4$ over two independent series. By the same argument its excess over the value $2/[d(d+1)]$ of random states is at most $e^{1-2\gamma L}$. So a measured decay $e^{-2\gamma_2L}$ of the excess at late times suggests $\gamma\le\gamma_2$. We fit the excess of $M=\frac{d(d+1)}2\E|\braket{\psi_x}{\psi_y}|^4$ over 1 in the range of $L$ where it lies between $0.01$ and $1$. For random circuits with a T gate, of any type, we find $\gamma_2$ between $0.08$ and $0.16$ for $n=6$ (6 circuits), between $0.11$ and $0.15$ for $n=8$ (6 circuits), and between $0.14$ and $0.15$ for $n=10$ (4 circuits). Other fit ranges change single values by up to $0.02$. 
+This moment shows no decrease with $n$ in this small range. It says nothing about higher moments, on which the memory depends.
+
+\section{Theorem 4: one Haar-random unitary}
+
+Now let $U$ be one draw from the Haar measure on $\mathrm U(d)$ and
+\begin{equation}
+\kappa=\sqrt{12(L+n)/d} .
+\end{equation}
+\begin{theorem}\label{s:orth}
+Let $32L\kappa\le1$. With probability at least $1-2^{-n}$ over $U$, $|\braket{\psi_x}{\psi_{x'}}|\le2\kappa$ for all $x\ne x'$.
+\end{theorem}
+\noindent\emph{Consequence for the memory.} The nonzero eigenvalues of $\rho_w$ are those of the matrix with entries $\sqrt{p(x|w)p(x'|w)}\braket{\psi_x}{\psi_{x'}}$. Its diagonal part has norm $\max_xp(x|w)$, and the Frobenius norm of the rest is at most $2\kappa$. So
+\begin{equation}
+F=\sum_wp(w)\mu_w\le\sum_w\max_xp(x)p(w|x)+2\kappa\le2^{m-L}+2\kappa,
+\end{equation}
+which is the bound of Theorem 4 of the Letter. For $n=60$ and $L=45\,420$ we have $32L\kappa=0.99999$ and $\kappa=6.9\times10^{-7}$, so $F=\frac12$ requires $m\ge L-1.00001$.
+
+\medskip The rest of this section proves Theorem~\ref{s:orth}.
+\noindent\emph{The list of queries.} Fix $x\neq x'$. For every prefix $p$ of $x$ or $x'$, let $\ket{q_p}$ be the state reached after that prefix. For prefixes of length at most $L-1$, let $\ket{a_p}=U\ket{q_p}$. Then $\ket{q_\emptyset}=\ket0$ and $\ket{q_{pb}}=K^b\ket{a_p}$. We order the distinct prefixes of length at most $L-1$ by length and number them $1,\dots,N$. Their number is $N\le2L-1$, and $\ket{q_1}=\ket0$. Every $\ket{q_i}$ with $i>1$ equals $K^b\ket{a_p}$ for some $p<i$. The final states $\ket{\psi_x},\ket{\psi_{x'}}$ have the same form.
+
+\medskip\noindent\emph{One unitary, many fresh directions.} Apply Gram--Schmidt to $q_1,q_2,\dots$ in this order. This gives orthonormal $\ket{o_1},\dots,\ket{o_N}$; if some $q_i$ lies in the span of its predecessors, choose $o_i$ orthogonal to them by a fixed rule. Put $\ket{g_i}=U\ket{o_i}$. \emph{Claim:} $(g_1,\dots,g_N)$ is a Haar-random orthonormal frame. Indeed, $o_1$ is fixed, so $g_1$ is uniform. Given $g_1,\dots,g_{i-1}$, the action of $U$ on the span of $o_1,\dots,o_{i-1}$ is known. The state $q_i$ is $K^ba_p$ with $p<i$, and $q_p$ lies in that span, so $q_i$ and hence $o_i$ are determined. Conditioned on this information, $U$ maps the orthogonal complement of $o_1,\dots,o_{i-1}$ onto that of $g_1,\dots,g_{i-1}$ by a Haar-random isometry. So $g_i$ is uniform on the unit sphere of the latter.
+
+\medskip\noindent\emph{Good event.} Let $G_{x,x'}$ be the event that
+\begin{equation}
+|\bra{g_i}K\ket{g_j}|\le\kappa,\qquad |\bra0K^b\ket{g_j}|\le\kappa\qquad\text{for all }i,j\le N,\ b\in\{0,1\}.
+\label{eq:good}
+\end{equation}
+\begin{lemma}\label{s:good} The event $G_{x,x'}$ fails with probability at most $4N^2e^{-d\kappa^2/4}$.\end{lemma}
+\begin{proof}
+For a uniform unit vector $g$, $\bra gK\ket g=2B-1$ with $B\sim\mathrm{Beta}(d/2,d/2)$, because $K$ has eigenvalues $\pm1$ with equal multiplicity. The Beta distribution is sub-Gaussian with variance proxy $1/[4(d+1)]$~\cite{Marchal2017}. Hence
+\begin{equation}
+\Pr\big(|\bra gK\ket g|\ge t\big)\le2e^{-(d+1)t^2/2}\le 2e^{-dt^2/2}.
+\label{eq:beta}
+\end{equation}
+For $i\neq j$, polarization gives $\operatorname{Re}\bra{g_i}K\ket{g_j}=\tfrac12(\bra{g_+}K\ket{g_+}-\bra{g_-}K\ket{g_-})$ with the uniform unit vectors $g_\pm=(g_i\pm g_j)/\sqrt2$. The imaginary part is the same with $g_j\to ig_j$. If all four diagonal elements are at most $\kappa/\sqrt2$ in modulus, then $|\bra{g_i}K\ket{g_j}|\le\kappa$. This fails with probability at most $8e^{-d\kappa^2/4}$ for each of the $N(N-1)/2$ pairs. The diagonal elements $i=j$ add $2Ne^{-d\kappa^2/2}$. For a fixed unit vector $\phi$, $\Pr(|\braket\phi g|\ge\kappa)=(1-\kappa^2)^{d-1}\le e^{-(d-1)\kappa^2}$, and there are two choices of $b$. In total, the failure probability is at most $4N(N-1)e^{-d\kappa^2/4}+4Ne^{-d\kappa^2/4}=4N^2e^{-d\kappa^2/4}$.
+\end{proof}
+With $N\le2L$ and $d\kappa^2/4=3(L+n)$, the union bound over the fewer than $4^L/2$ pairs $\{x,x'\}$ gives a total failure probability of at most
+\begin{equation}
+\tfrac12\,4^L\cdot16L^2e^{-3(L+n)}=8L^2\,(4e^{-3})^L\,e^{-3n}\le 2\,e^{-3n}\le2^{-n}.
+\end{equation}
+
+\noindent\emph{Errors do not add up.} The rest is deterministic. Assume \eqref{eq:good} for the pair $x,x'$.
+\begin{lemma}\label{s:induct}
+If $32L\kappa\le1$ and \eqref{eq:good} holds, then for all $i,l\le N$ and $b\in\{0,1\}$
+\begin{equation}
+|\bra{a_i}K\ket{a_l}|\le2\kappa,\qquad|\bra0K^b\ket{a_i}|\le2\kappa,\qquad|\braket{q_i}{q_l}|\le2\kappa\ \ (i\ne l).
+\label{eq:three}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Induction over $i$. Suppose the first two bounds hold for all indices below $i$ and the third for all pairs below $i$.
+
+\emph{Overlaps of $q_i$.} Write $q_i=K^ba_p$ and take $l<i$. If $q_l=\ket0$, then $\braket{q_l}{q_i}=\bra0K^b\ket{a_p}$ is an old element of the second kind. Otherwise $q_l=K^{b'}a_{p'}$. If $b=b'$, then $p\neq p'$ and $\braket{q_l}{q_i}=\braket{a_{p'}}{a_p}=\braket{q_{p'}}{q_p}$ is an old element of the third kind. If $b\ne b'$, it is $\bra{a_{p'}}K\ket{a_p}$, an old element of the first kind (here $p=p'$ is allowed). So the third bound holds for $i$.
+
+\emph{Expansion.} Write $q_i=\sum_{l<i}c_lq_l+\rho\,o_i$ with $0\le\rho\le1$. The coefficients solve $(\1+\Delta)c=v$ with $v_l=\braket{q_l}{q_i}$ and $\Delta_{ll'}=\braket{q_l}{q_{l'}}$ for $l\neq l'$. By the third bound, $\|v\|_1\le2\kappa N\le4L\kappa\le\tfrac18$, and every column sum of $|\Delta|$ is at most $\tfrac18$. Hence $\|c\|_1\le\tfrac18/(1-\tfrac18)=\tfrac17$. Applying $U$,
+\begin{equation}
+a_i=\sum_{l<i}c_l\,a_l+\rho\,g_i,\qquad\|c\|_1\le\tfrac17 .
+\label{eq:expand}
+\end{equation}
+
+\emph{Elements with $g$.} Fix any $j$ and let $Y$ be the largest $|\bra{g_j}K\ket{a_l}|$ over $l\le i$. By \eqref{eq:expand} for $a_l$ and \eqref{eq:good}, $Y\le Y/7+\kappa$, so $Y\le\tfrac76\kappa$.
+
+\emph{New elements.} For $l<i$, \eqref{eq:expand} gives $|\bra{a_i}K\ket{a_l}|\le\tfrac17\cdot2\kappa+\tfrac76\kappa<1.46\,\kappa$. Using this bound once more, $|\bra{a_i}K\ket{a_i}|\le\tfrac17\cdot1.46\,\kappa+\tfrac76\kappa<1.38\,\kappa$. Finally, $|\bra0K^b\ket{a_i}|\le\tfrac17\cdot2\kappa+\kappa<1.29\,\kappa$. All are below $2\kappa$. The case $i=1$ is the same with an empty sum.
+\end{proof}
+The final states $\psi_x$ and $\psi_{x'}$ are of the form $K^ba_p$. The first step of the proof therefore applies to them as well and gives $|\braket{\psi_x}{\psi_{x'}}|\le2\kappa$. This proves Theorem~\ref{s:orth}.
+
+\medskip\noindent\emph{Relation to path recording.} A weaker version follows from Ref.~\cite{Ma2025}, whose Theorem~5 states that $t$ queries to a Haar unitary are within trace distance $2t(t-1)/(d+1)$ of the path-recording oracle. For $t=2L$ this gives a mean squared overlap of order $L^2/d$. The overlap is a $2L$-Lipschitz function of $U$, so concentration of measure and a union bound give a largest overlap of order $L\sqrt{(L+n)/d}$, a factor of order $L$ above ours.
+
+
+\section{Numerical methods}
+
+\noindent\emph{Random circuits.} We draw a uniformly random symplectic matrix over $\F$ and random signs. For simulations of states we build the corresponding $d\times d$ Clifford matrix column by column. The kick $K$ is the Pauli $Z$ operator on the last qubit, and the T gate acts on the first. For circuits with a T gate, draws in the cheap cases (a) and (b) of Theorem~\ref{s:dich} are replaced by new draws. The Clifford circuits without a T gate are not selected. Haar-random unitaries come from the QR decomposition of a complex Gaussian matrix with the phases of the diagonal of $R$ removed.
+
+\medskip\noindent\emph{Figure 2(b).} For 6000 random symplectic matrices with $n=60$ we compute the span of the orbit of $z$ and the rank of the symplectic form on it. The points are the relative frequencies of $n-n'$. Three draws have $j>10$ and lie outside the plot.
+
+\medskip\noindent\emph{Figure 3(a).} We propagate two sets of 2048 random series and average $|\braket{\psi_x}{\psi_y}|^4$ over all pairs of one series from each set. Pairs with $x=y$ are removed from the sample and added with their exact weight $2^{-L}$.
+
+\medskip\noindent\emph{Figure 3(b), upper bound.} For every $L$ we compute all $2^L$ states and look for $2^m$ states $\varphi_w$ that maximize the mean of $\max_w|\braket{\varphi_w}{\psi_x}|^2$, by alternating between the best $w$ for every $x$ and the leading eigenvector for every $w$ (eight rounds from one random start). We increase the integer $m$ until the mean fidelity reaches $\frac12$. This memory is explicit, so $m$ is an upper bound on the cost for the circuit. For small $L$ the search sometimes ends above $L-1$ bits. These are always enough: if two series share a memory state, one can prepare a state that has fidelity at least $\frac12$ on average. The figure shows the smaller of the two numbers, averaged over the circuits. At $L=14$ the six circuits with a T gate have $m=11$ (one circuit) or $12$.
+
+\medskip\noindent\emph{Figure 3(b), lower bound.} Write $\E_x|\braket\varphi{\psi_x}|^{2k}=\|B^\dagger\varphi^{\otimes k}\|^2$, where the columns of $B$ are the vectors $2^{-L/2}\psi_x^{\otimes k}$. The maximum over all unit vectors, not only those of the form $\varphi^{\otimes k}$, is the largest eigenvalue of $B^\dagger B$. This matrix has the entries $2^{-L}\braket{\psi_x}{\psi_y}^k$. So $M_k$ is at most this eigenvalue, which we compute by power iteration, with a margin of $0.1\%$ for the finite number of iterations. Lemma~\ref{s:moment} with $F=\frac12$ then gives a lower bound on $m$, and we take the best $k\le5$. At $L=14$ the bounds are $8.5$, $9.0$, $9.4$, $9.3$, $9.3$ and $9.2$ bits for the six circuits with a T gate, $7.0$ bits for each of the four Clifford circuits, and $10.8$ bits for two Haar-random unitaries. For the Clifford circuits, $7=n-1$ is exact at late times: the states form an orthonormal stabilizer basis, and a state that is a superposition of two basis states has fidelity $\frac12$ with both. The search for the upper bound does not always find this memory and returns 7 or 8 bits.
+
+\medskip\noindent\emph{Checks of the proofs.} We built steps 1 to 5 of the proof of Theorem~\ref{s:dich}(c) as explicit matrices from $U$ and $K$ for 845 random circuits with $n=2$ to $6$. We compared Theorem~\ref{s:lost} with $75\,300$ random symplectic matrices with $n=2$ to $60$. Lemma~\ref{s:indep} predicts the dimension of $\lalg$, which we computed exactly for all circuits with $n'\ge4$ among 1900 random circuits with $n=4$ and $5$. It agrees for 923 of them. The remaining 127 occur as often as expected for the types that are not regular. The frequency of $S_0\cap W^\perp\ne\{0\}$ falls from $0.24$ at $n=4$ to $0.0007$ at $n=14$. We checked Eq.~\eqref{eq:wishart} by sampling. For 13 circuits with $n=4$ and $5$ that have one or two spectators (seven of them have $n'=3$, where the proof of Lemma~\ref{s:compare} still works because none is of the orthogonal type with $\rho\ge1$), we estimated $\max_\varphi\E_x|\braket\varphi{\psi_x}|^{2k}$ for $L=260$ from $60\,000$ series, with $\varphi$ optimized on one half of them and evaluated on the other. For $k\le4$ it is between $0.99$ and $1.19$ times the value for random states, below the bound of Lemma~\ref{s:compare}. We tested Lemma~\ref{s:moment} together with the random-state value of $M_k$ against numerically optimized memories in dimensions 2 to 4. All results agree with the statements. The types of $\Gamma$ in Lemma~\ref{s:exotic} for large $n'$ rest on McLaughlin's theorem.
+
+\bibliography{refs}
+\end{document}

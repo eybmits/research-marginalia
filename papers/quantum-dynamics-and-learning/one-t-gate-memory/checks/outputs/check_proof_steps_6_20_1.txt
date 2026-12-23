@@ -1,0 +1,1 @@
+n=6 draws=20: every step verified for 20 circuits; skipped as cheap: 0 in case (a), 0 in case (b); largest s = 3; conclusion tested directly on 0

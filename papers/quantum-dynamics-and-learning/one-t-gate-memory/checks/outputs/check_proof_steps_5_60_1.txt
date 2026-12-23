@@ -1,0 +1,1 @@
+n=5 draws=60: every step verified for 60 circuits; skipped as cheap: 0 in case (a), 0 in case (b); largest s = 5; conclusion tested directly on 0

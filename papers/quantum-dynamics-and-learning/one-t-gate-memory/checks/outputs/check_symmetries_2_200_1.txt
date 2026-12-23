@@ -1,0 +1,7 @@
+n=2 draws=200 seed=1
+   35 ('cheap case (a)', 'not derivable', 'phi=1: differs', 'T: differs')
+   4 ('does not span', 'S derivable', 'phi=1: differs', 'T: differs')
+   2 ('does not span', 'S derivable', 'phi=1: match', 'T: match')
+   149 ('spans', 'S derivable', 'phi=1: match', 'T: match')
+   10 ('spans', 'not derivable', 'phi=1: match', 'T: match')
+   mismatches in the predicted regime (draw, orbits, phi=1, T, derivable): [] 0

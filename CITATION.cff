@@ -21,6 +21,17 @@ preferred-citation:
   url: "https://github.com/eybmits/research-marginalia"
 references:
   - type: generic
+    title: "One T gate per step makes a quantum memory exponentially costly to replace"
+    authors:
+      - family-names: Baumann
+        given-names: Markus
+    collection-title: "Research Marginalia"
+    version: "1.0"
+    date-published: 2026-12-23
+    year: 2026
+    url: "https://github.com/eybmits/research-marginalia/releases/tag/one-t-gate-memory-v1.0"
+    notes: "Not peer reviewed"
+  - type: generic
     title: "How much classical memory is a noisy quantum memory worth?"
     authors:
       - family-names: Baumann

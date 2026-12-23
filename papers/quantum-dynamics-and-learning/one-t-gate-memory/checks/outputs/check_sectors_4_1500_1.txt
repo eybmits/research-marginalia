@@ -1,0 +1,12 @@
+n=4 draws=1500: S0 meets W^perp: 0.2360   bound sum 3.214
+   n'=4 rho=0 e=0 other      106
+   n'=4 rho=0 e=0 USp        250
+   n'=4 rho=0 e=0 SU         211
+   n'=4 rho=0 e=0 SO         178
+   n'=3 rho=1 e=0 other      76
+   n'=3 rho=1 e=0 USp        64
+   n'=3 rho=1 e=0 SU paired  47
+   n'=3 rho=0 e=1 other      54
+   n'=3 rho=0 e=1 USp        62
+   n'=3 rho=0 e=1 SU         58
+   n'=3 rho=0 e=1 SO         19

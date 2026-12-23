@@ -1,0 +1,1 @@
+n=2 draws=400: every step verified for 290 circuits; skipped as cheap: 56 in case (a), 54 in case (b); largest s = 2; conclusion tested directly on 290

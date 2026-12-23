@@ -1,0 +1,160 @@
+\documentclass[aps,prl,reprint,superscriptaddress,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,microtype}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning}
+\usepackage[colorlinks,allcolors=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\E}{\mathbb{E}}\newcommand{\G}{\mathcal{G}}
+\begin{document}
+\title{One T gate per step makes a quantum memory exponentially costly to replace}
+\author{Markus Baumann}
+\affiliation{Ludwig-Maximilians-Universit\"at M\"unchen, Munich, Germany}
+\date{23 December 2026}
+\begin{abstract}
+How much classical memory does it take to store the state of a quantum system driven by a time series? Let a fixed $n$-qubit Clifford circuit act at every step, and let each input bit decide whether a Pauli kick follows. Then $n$ bits and a step counter suffice, however long the series. We prove that one T gate per step changes this for almost every circuit: once the series is long enough, any fixed fidelity costs a number of bits proportional to $2^n$, to leading order as many as for random states. The series must be exponentially long. How fast the cost grows is open.
+\end{abstract}
+\maketitle
+
+\emph{Introduction.---}A driven system keeps a record of its past. Reservoir computing uses this record as a resource: a fixed dynamical system is driven by a time series, and a readout answers questions about the inputs~\cite{Jaeger2004,Lukosevicius2009}. Quantum reservoirs promise a large record from few qubits~\cite{Fujii2017,Mujal2021}, because $n$ qubits live in a space of dimension $2^n$. But a large space is not yet a large memory. No more than $n$ bits can be read out of $n$ qubits~\cite{Holevo1973}. Clifford circuits, which map Pauli operators to Pauli operators, produce highly entangled states that a classical computer describes with few bits~\cite{Aaronson2004}. What turns a large Hilbert space into a memory that no small classical device can replace?
+
+Non-Clifford gates are the natural candidate. Together with Clifford gates, the T gate is universal~\cite{Boykin2000}, and the cost of the best known classical simulations grows exponentially with the number of T gates~\cite{Bravyi2019}. Very few T gates already leave a mark. A single one changes the entanglement spectrum of random Clifford circuits~\cite{Zhou2020}, and a few change their level statistics~\cite{Szombathy2025}. A number independent of $n$ is enough to reproduce the low moments of random unitaries up to a small additive error~\cite{Haferkamp2023}. Stronger notions of randomness and chaos need at least of order $n$ T gates~\cite{Leone2021,Leone2026}. These results describe spectra, or averages over many circuits. They do not say how much a classical device must store to replace one given circuit.
+
+In this Letter we answer this question for a circuit that is drawn once and then repeated at every step of a time series. To replace it means to store its final state so well that the state can be recreated with a fixed fidelity. Without a T gate, $n$ classical bits and a step counter achieve this forever. With one T gate per step, almost every circuit eventually needs of order $2^n$ bits, to leading order the same number as random states [Fig.~\ref{fig:cost}(a)]. Because the inputs themselves can always be stored instead, this takes exponentially many steps. The bound is unconditional: it holds for machines with unlimited computing power that know the circuit and may read the whole series before they store anything.
+
+\begin{figure}[b]
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=1.6mm]},
+ g/.style={draw=black!65,rounded corners=1pt,minimum height=4.6mm,minimum width=5mm,inner sep=1.5pt,fill=white},
+ c/.style={draw=black!65,rounded corners=1pt,minimum height=16mm,minimum width=6.4mm,inner sep=0pt,fill=black!7},
+ m/.style={draw=black!65,circle,minimum size=5.6mm,inner sep=0pt,fill=black!6}]
+ \definecolor{t}{HTML}{1f5fa8}
+ \foreach \y in {0,.6,1.2} {\draw[black!65] (.05,\y)--(3.62,\y); \draw[black!65] (4.02,\y)--(5.98,\y); \node at (3.82,\y) {$\cdots$};}
+ \node at (-.2,.6) {$\ket0$};
+ \foreach \x in {.6,2.35,4.5} \node[c] at (\x,.6) {$C$};
+ \foreach \x in {1.4,3.15,5.3} \node[g,fill=t!75,text=white] at (\x,1.2) {T};
+ \node[g] (k1) at (1.4,0) {$K^{x_1}$}; \node[g] (k2) at (3.15,0) {$K^{x_2}$}; \node[g] (kt) at (5.3,0) {$K^{x_L}$};
+ \node (s) at (6.45,.6) {$\ket{\psi_x}$};
+ \node (x1) at (1.4,-.82) {$x_1$}; \node (x2) at (3.15,-.82) {$x_2$}; \node at (3.82,-.82) {$\cdots$}; \node (xt) at (5.3,-.82) {$x_L$};
+ \foreach \a/\b in {x1/k1,x2/k2,xt/kt} \draw[->,black!65] (\a)--(\b);
+ \node[m] (w1) at (1.4,-1.65) {}; \node[m] (w2) at (3.15,-1.65) {}; \node (wd) at (3.82,-1.65) {$\cdots$}; \node[m] (wt) at (5.3,-1.65) {$w$}; \node (f) at (6.45,-1.65) {$\ket{\varphi_w}$};
+ \draw[->] (w1)--(w2); \draw (w2)--(wd); \draw[->] (wd)--(wt); \draw[->] (wt)--(f);
+ \foreach \a/\b in {x1/w1,x2/w2,xt/wt} \draw[->,black!65] (\a)--(\b);
+ \draw[<->,black!65] (s)--node[right,text=black] {$F$} (f);
+ \node[anchor=west] at (-.5,-1.65) {$2^m$ states};
+\end{tikzpicture}
+\caption{Setting. The same Clifford circuit $C$ and the same T gate act at every step. Input bit $x_t$ decides whether the Pauli operator $K$ acts as a kick. A classical machine with $m$ bits follows the same series and ends in memory state $w$. Its quality is the mean fidelity $F$ with which it can recreate the quantum state.}
+\label{fig:setting}
+\end{figure}
+
+\emph{Setting.---}Let $d=2^n$, and let $C$ be an $n$-qubit Clifford circuit, drawn once and uniformly from the Clifford group. The inputs $x=(x_1,\dots,x_L)$ are independent fair bits. At every step the device applies $U=\mathrm TC$, where $\mathrm T=\mathrm{diag}(1,e^{i\pi/4})$ acts on the first qubit. If the input is 1, a fixed Pauli operator $K\ne\openone$ follows (Fig.~\ref{fig:setting}):
+\begin{equation}
+\ket{\psi_x}=K^{x_L}U\,K^{x_{L-1}}U\cdots K^{x_1}U\ket0 .
+\label{eq:state}
+\end{equation}
+A classical replacement maps the series to one of $2^m$ memory states $w$ by any rule, possibly a random one. What can it still know about $\ket{\psi_x}$? We measure this by the best mean fidelity of a state $\ket{\varphi_w}$ prepared from the memory,
+\begin{equation}
+F=\E\,|\braket{\varphi_w}{\psi_x}|^2 .
+\label{eq:F}
+\end{equation}
+The device itself has $F=1$.
+
+The fidelity limits what the machine can say about a random measurement that is announced only after the series. If it must forecast all outcome probabilities for a random Clifford basis, the fraction $R^2$ of their variance that it explains is at most $F$. If it must name one likely outcome $z$ in a Haar-random basis, its score $S$, the mean of $2^np(z)-1$, obeys $S-\ln(1+S)\le F\,n\ln2$~\cite{SM}. The device scores $S\approx1$ with a single measurement. Reference~\cite{Kretschmer2025} discusses this second test as a variant of a 12-qubit experiment with random Clifford bases, and proves a bound of the same form for random states. Easier questions can cost much less. Up to factors polynomial in $n$, $2^{n/2}$ bits suffice to estimate the mean of any single observable of bounded norm~\cite{Gosset2019}, and polynomially many bits if the observable comes from a known list of exponential length~\cite{Aaronson2005}. We ask for the cost of the state itself.
+
+Without the T gate the problem is trivial. Every kick is a Pauli operator that can be moved to the front of Eq.~\eqref{eq:state}, where it only flips signs of the $n$ stabilizers, the commuting Pauli operators that define a fixed state. These $n$ signs and a step counter reproduce the device exactly, for every $L$. A general stabilizer state needs of order $n^2$ bits~\cite{Karanjai2018}, but here the circuit is known and nothing is measured on the way.
+
+\emph{Results.---}Let $Z$ be the Pauli $Z$ operator on the qubit with the T gate, and write $P(l)=C^lPC^{-l}$ for the orbit of a Pauli operator under the Clifford circuit. Let $\G$ be the group of all unitaries that products of $U$ and $KU$ approximate arbitrarily well, up to phases.
+
+\begin{theorem}[Cheap or continuous]\label{th:dich}
+Let $C$ be any Clifford circuit. If $Z$ commutes with the whole orbit $K(l)$, or with its own orbit $Z(l)$, then $2n+n(n+1)/2$ bits and a step counter replace the device exactly for every $L$. In all other cases, $\G$ contains $C$, the T gate itself, and all rotations $e^{i\theta Z}$.
+\end{theorem}
+
+There is no intermediate case for the group: either polynomially many bits are enough forever, or the driven circuit can undo its own Clifford part and use the T gate at will. A continuous group need not make the memory expensive. For example, if $C$ maps Majorana operators to Majorana operators and $K=Z$, the device is a free-fermion circuit, which polynomially many bits describe. Theorem~\ref{th:cost} shows that such circuits are rare.
+
+In the continuous case the circuit can also perform all rotations $e^{i\theta Z(l)}$. The operators $Z(l)$ generate the full operator algebra of $n'\le n$ effective qubits, together with some Pauli operators that commute with all of them. We call the other $j=n-n'$ qubits spectators. They can control the rotations but do not take part in them.
+
+\begin{theorem}[Spectators]\label{th:lost}
+For uniformly random $C$ and $0\le j<n$, there are exactly $j$ spectator qubits with probability
+\begin{equation}
+\Pr(n'=n-j)=\frac{2^{-(j+1)}}{1-4^{-n}} .
+\label{eq:lost}
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Memory cost]\label{th:cost}
+Let $C$ be uniformly random and $K$ fixed. For all but a fraction $O(n^22^{-n})$ of the circuits the following holds for every fixed $0<F<1$. If the series is long enough, any classical replacement with mean fidelity $F$ needs
+\begin{equation}
+m\;\ge\;2^n\log_2\frac1{1-F}-O(4^{\,j}+n)
+\label{eq:cost}
+\end{equation}
+bits, where $j$ is the number of spectators. The constant depends on $F$, and the required length on $F$ and the circuit. Conversely, $2^n\log_2\frac1{1-F}+O(\log n)$ bits are enough for every distribution of $n$-qubit pure states.
+\end{theorem}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig2.pdf}
+\caption{(a) Classical bits needed for mean fidelity $\frac12$ in the limit of long series, for machines that may read the whole series first. Blue: at least 99\% of all circuits with one T gate per step. The proven lower and upper bounds coincide on this scale. Red: $n$ bits, which are enough for Clifford circuits together with a step counter. (b) Probability that a random circuit has $j$ spectator qubits. Line: Eq.~\eqref{eq:lost}. Points: 6000 random Clifford circuits on 60 qubits, with 68\% confidence intervals. Three circuits have $j>10$ and are not shown.}
+\label{fig:cost}
+\end{figure}
+
+Theorems~\ref{th:lost} and \ref{th:cost} combine to a simple picture (Fig.~\ref{fig:cost}). Half of all circuits have no spectators, the average number is one, and large numbers are exponentially rare. So almost every circuit ends up as expensive to store as random $n$-qubit states, up to a tiny correction. At $n=60$, more than 99\% of the circuits have $j\le6$. For $F=\frac12$ they eventually need $2^{60}\approx1.15\times10^{18}$ bits, up to a correction of at most $1.2\times10^4$ bits. Without the T gate, 60 bits and a clock are enough. Forecasts with $R^2\ge\frac12$ need at least as many, although the device itself then has to be run about $2^n$ times. In the test with one measurement per series, a single run of the device competes with the memory, and half its score requires at least $3.7\times10^{15}$ bits. The series must have at least as many steps, and as many T gates, as the bits it costs.
+
+\emph{How the circuit rebuilds its T gate.---}Products of $U$ and $KU$ also approximate their inverses, so $K$ and $U^{-1}$ are available. Follow the kick backwards in time, $U^{-p}KU^p$. It remains a Pauli operator until it first anticommutes with $Z$; call this one $P$. Follow it forwards. When the T gate first acts on it, it becomes $\mathrm TP'\mathrm T^\dagger=P'\mathrm S^{\pm1}$, where $P'$ also anticommutes with $Z$ and $\mathrm S=\mathrm T^2$ is a quarter turn about $Z$. Applying two operations and then their inverses, $ABA^{-1}B^{-1}$, gives $Z$ itself for $A=P$ and $B=P'\mathrm S^{\pm1}$, up to a phase. The circuit has thus isolated the axis of its T gate.
+
+Conjugation with $U^{-1}$ carries $Z$ and the quarter turn to earlier times. At the first time $s$ at which $Z(-s)$ anticommutes with $Z$, there are quarter turns $A$ and $B$ about two perpendicular axes. Then $ABA^{-1}B^{-1}$ is a $120^\circ$ rotation. Together with half turns about the axes it generates the rotation group of a tetrahedron. We carry this group back by another $s$ steps. The T gates it meets on the way turn it by $45^\circ$ about one of its axes. No finite rotation group contains two tetrahedra in this position. Products of their elements therefore come arbitrarily close to every rotation, in particular to $e^{i\theta Z}$ and to the T gate. Removing the T gate from $U$ leaves $C$. The complete proof treats the additional Pauli factors and symmetries~\cite{SM}. The only escapes are the two cases of Theorem~\ref{th:dich}. If the kicks never meet the T gate, they remain Pauli operators. If all $Z(l)$ commute, all turns commute and only a finite set of diagonal gates appears.
+
+\emph{Why this is typical.---}The rotations generate a Lie algebra, and commutators $AB-BA$ of Pauli operators are again Pauli operators. So this algebra follows from a problem on binary vectors, on which $C$ acts as a random symplectic matrix. Known classifications~\cite{McLaughlin1969,Aguilar2024,Cuypers2026} leave three common types. The group acts on the effective qubits as the full unitary group, or as the subgroup that commutes with an antiunitary operator $\Theta$, where $\Theta^2=\pm\openone$. All other types together have probability $O(n2^{-n})$~\cite{SM}. Equation~\eqref{eq:lost} follows from counting the subspaces that a random symplectic matrix generates from one vector.
+
+\emph{From the group to the memory.---}A memory is small if few states $\ket{\varphi_w}$ represent all $\ket{\psi_x}$. For any integer $k\ge1$, Jensen's inequality gives
+\begin{equation}
+F^k\le\sum_w\E_x|\braket{\varphi_w}{\psi_x}|^{2k}\le2^m\max_\varphi\,\E_x|\braket{\varphi}{\psi_x}|^{2k}.
+\label{eq:moment}
+\end{equation}
+The first step bounds the probability of ending in memory state $w$ by one. A long random product of $U$ and $KU$ spreads evenly over the continuous part of $\G$, as in other random circuits~\cite{Emerson2005}. If $\G$ contains all unitaries, the average over $x$ becomes an average over random states, with the value $\binom{d+k-1}k^{-1}$ for every $\varphi$.
+
+In general $\G$ is smaller, because of spectators and of $\Theta$. Why does this not make the memory cheaper? The reason is the initial state. For almost every circuit, every Pauli operator that commutes with all rotations has mean zero in $\ket0$, so the state is spread evenly over the spectators. And every state of the effective qubits that occurs in $\ket0$ is orthogonal to its image under $\Theta$. Random elements $g$ of $\G$ then turn $\ket0$ into a nearly random state of all $n$ qubits. More precisely, a random state is $g\ket0$ with a small random deformation that is independent of $g$. Averaged over the deformation, the random state gives back $g\ket0$, up to a factor close to one. By Jensen's inequality, this averaging can only lower the moments, so those of $g\ket0$ are hardly larger than those of random states. The maximum in Eq.~\eqref{eq:moment} is at most $\binom{d+k-1}k^{-1}$ times $[1-O(4^j/2^n)]^{-k}$ in the limit of long series~\cite{SM}. Hence
+\begin{equation}
+m\ge\max_k\Big[\log_2\tbinom{d+k-1}{k}-k\log_2\tfrac1F\Big]-O(4^{\,j}).
+\label{eq:maxk}
+\end{equation}
+The numbers $\binom{d+k-1}{k}F^k$ sum to $(1-F)^{-d}$ and are concentrated around $k=dF/(1-F)$, which yields Eq.~\eqref{eq:cost}. The relevant moments are thus of the order of the Hilbert space dimension. A unitary design of fixed order $k$ would only give about $kn$ bits. This is why the continuous group matters.
+
+The upper bound uses a list of random states, as in Ref.~\cite{Kretschmer2025}. A list of $\ln(1/\delta)(1-F)^{-(d-1)}$ of them contains one with fidelity at least $F$ to a given state with probability $1-\delta$. It is enough to store its position. This uses the whole series at once. We do not know how much more a machine needs that must update its memory step by step.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig3.pdf}
+\caption{Simulation. The circuits with a T gate are not in the cheap class of Theorem~\ref{th:dich}. (a) Fourth-power overlap of the states of two random series, $M=\frac{d(d+1)}2\,\E|\braket{\psi_x}{\psi_y}|^4$, for $n=10$. Independent random states have $M=1$ (dotted). Red: 3 Clifford circuits, which stop at $M\approx d/2$. Blue: 4 circuits with one T gate per step. Gray: 2 random unitaries. (b) Classical bits needed for mean fidelity $\frac12$, averaged over all $2^L$ series, for $n=8$. Blue band: between the lower bound from Eq.~\eqref{eq:moment} and the best memory we found, both averaged over 6 circuits with a T gate. Red: lower bound for 4 Clifford circuits, which reaches the exact long-time value $n-1$. Dotted: $L-1$ bits, which are always enough, because two series can share a memory state.}
+\label{fig:num}
+\end{figure}
+
+\emph{How long must the series be?---}Storing the inputs always works, so the cost never exceeds $L$. For a comparison, replace $U$ by one Haar-random unitary. Then the growth can be followed explicitly.
+\begin{theorem}[Random unitary]\label{th:haar}
+Let $U$ be Haar random, $\kappa^2=12(L+n)/2^n$ and $32L\kappa\le1$. With probability at least $1-2^{-n}$ over $U$, all $2^L$ states obey $|\braket{\psi_x}{\psi_{x'}}|\le2\kappa$ for $x\ne x'$, and
+\begin{equation}
+m\ge L-\log_2\frac1{F-2\kappa}\qquad(F>2\kappa).
+\label{eq:haar}
+\end{equation}
+\end{theorem}
+Every input bit then costs one classical bit, up to $L\approx2^{n/3}/23$. At $n=60$ and $F=\frac12$, a series of $45\,420$ bits requires more than $45\,418$ bits.
+
+For one T gate per step we can prove the final value, but not how fast it is reached. There is a partial answer if $\G$ contains all unitaries, which is the case for about one in six of our sampled circuits. A spectral-gap theorem~\cite{Benoist2016} then gives
+\begin{equation}
+m\ge\frac{\gamma L}{\ln2}\Big[1-\frac2n\log_2\frac1F\Big]-n-1\qquad(\gamma L\le2^{n/2})
+\label{eq:gamma}
+\end{equation}
+with a rate $\gamma>0$ that depends on the circuit~\cite{SM}. So after an initial time of order $n/\gamma$ the cost grows at least linearly, as long as $\gamma L\le2^{n/2}$. We have no lower bound on $\gamma$ in terms of $n$. Such bounds are known for circuits with fresh random gates at every step~\cite{Brandao2021,Chen2025}. Here only the kicks are random.
+
+Simulations of small systems give a first impression (Fig.~\ref{fig:num}). For ten qubits, the overlaps of all four sampled circuits with a T gate come within a few percent of those of random states after 36 steps, while Clifford circuits stay a factor of 500 away. At late times the excess $M-1$ falls by 10 to 30\% per step for 6 and 8 qubits, and by about 25\% for 10 qubits~\cite{SM}. This second moment shows no slowing down with $n$ in this small range, but it bounds $\gamma$ only from above. For eight qubits we can bound the memory of each circuit from both sides. Without a T gate, the cost stops at $n-1=7$ bits. After 14 steps, all six sampled circuits with a T gate need more, at least 8.5 to 9.4 bits, and the best memories we found have 11 or 12 bits. The lower bounds still grow by about 0.7 bits per step at the end of the simulation.
+
+\emph{Relation to earlier work.---}That a general $n$-qubit state needs of order $2^n$ classical bits is known from communication complexity~\cite{Montanaro2019}. Quantum devices that read an input step by step can need exponentially less memory than classical ones for designed tasks~\cite{Ambainis1998,LeGall2006,BarYossef2008,Gavinsky2008,Kallaugher2024,Zhao2026}, and random input states have been used to demonstrate an unconditional gap with 12 qubits~\cite{Kretschmer2025}. For sequence models and for stabilizer circuits, contextuality gives polynomial memory gaps~\cite{Kleinmann2011,Karanjai2018,Anschuetz2023,Anschuetz2026}. Here the circuit is not designed. It is typical, repeated without change, and its input enters through a single Pauli operator. Repeated Clifford circuits with freely chosen rotations in between are a known model of quantum computation~\cite{Nautrup2024}. In our case the T gate is fixed and only the kicks vary. Quantum models of classical processes can also save memory~\cite{Elliott2020}, and exact replacement can require arbitrarily many classical states even for a single qubit~\cite{Galvao2003,Kam2026}. Our bounds tolerate a constant error and any time dependence. Schack and Caves found numerically that chaotic quantum maps spread weakly perturbed histories like random vectors, so that keeping track of them costs much information~\cite{Schack1996}. Our result is in the same spirit, for strong kicks and long times. Recent work studies the overlaps of input histories for one reused random unitary that receives a fresh input qubit at every step~\cite{Wang2026}. There is no conflict with the finding that scrambling reservoirs forget early inputs~\cite{Xiong2025}. There, part of the system is reset at every step, and the question is what simple observables still show. Our device is closed and unitary, and we ask for its state.
+
+\emph{Scope.---}The result has clear limits. (i) It concerns long series. For one T gate per step we cannot bound the length from which Eq.~\eqref{eq:cost} holds. (ii) It holds for typical elements of the Clifford group, which are deep circuits. It does not cover shallow or local circuits, where perturbed Clifford dynamics can stay localized~\cite{Kovacs2026}. (iii) It compares memories, not usefulness. The question comes after the series and at random. A reservoir computer with fixed observables and a trained readout may need far less. (iv) It is not a proposal for an experiment. Forecast averages are of size $2^{-n}$ and take about $2^n$ runs to resolve. The test with one measurement per series avoids this, but its Haar-random basis needs exponentially many gates. (v) The device must work without errors. If every step depolarizes the state with probability $q$, we expect useful series only up to a length of order $1/q$, so an exponential cost needs an exponentially small $q$.
+
+The main open problem is the rate $\gamma$, and its analog for the circuits not covered by Eq.~\eqref{eq:gamma}. If it decreases no faster than a power of $1/n$, polynomially many steps are enough to exceed any fixed power of $n$. It would also be interesting to know which other fixed circuits have an expensive memory.
+
+\emph{Conclusion.---}A repeated Clifford circuit on $n$ qubits is worth $n$ classical bits and a clock. With one additional T gate per step, almost every circuit is eventually worth as much as random $n$-qubit states. Two conditions make the reachable set of operations continuous: the kicks must meet the T gate, and the circuit must move the axis of the T gate so that its positions do not all commute. For almost every Clifford circuit both hold, and the memory is then expensive. So one T gate per step typically decides whether the Hilbert space is eventually used as a memory.
+
+\begin{acknowledgments}
+The AI system Claude (Anthropic) was used extensively in this work: to develop and check the proofs, to write the simulation code, to search the literature, and to draft the text. The \LaTeX\ source, the code and the data are available at \href{https://github.com/eybmits/research-marginalia/tree/main/papers/quantum-dynamics-and-learning/one-t-gate-memory}{github.com/eybmits/research-marginalia}.
+\end{acknowledgments}
+
+\bibliography{refs}
+\end{document}

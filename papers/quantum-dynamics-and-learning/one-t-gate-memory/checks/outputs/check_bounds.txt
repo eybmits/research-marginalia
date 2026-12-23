@@ -1,0 +1,28 @@
+(1) optimised codebooks on Haar states: bits m, best mean fidelity on a fresh sample, bits required by the bound
+  d=2 m=1: F=0.7500  bound 0.76  ok
+  d=2 m=3: F=0.9349  bound 2.55  ok
+  d=2 m=5: F=0.9839  bound 4.53  ok
+  d=2 m=7: F=0.9959  bound 6.48  ok
+  d=3 m=1: F=0.5001  bound 0.59  ok
+  d=3 m=3: F=0.7550  bound 2.37  ok
+  d=3 m=5: F=0.8761  bound 4.24  ok
+  d=3 m=7: F=0.9372  bound 6.15  ok
+  d=4 m=1: F=0.3750  bound 0.58  ok
+  d=4 m=3: F=0.6072  bound 2.25  ok
+  d=4 m=5: F=0.7521  bound 4.08  ok
+  d=4 m=7: F=0.8420  bound 5.95  ok
+(2) closed form above exact maximum: 0 times;  h=1024 F=.5: exact 1017.17 closed 1016.08 h log2 1/(1-F) = 1024
+(3) d=4 F=0.7: 6.69 bits, fraction of states with fidelity >= F: 0.940 (promised 0.938), mean fidelity 0.810
+(3) d=8 F=0.5: 8.79 bits, fraction of states with fidelity >= F: 0.969 (promised 0.969), mean fidelity 0.608
+(4) n=60 n'=54 S=0.5: F>=0.00227; SO 2.9572e+13 bits, SU 5.9143e+13;  0.0984*2^n'/n=2.954e+13
+(4) n=60 n'=54 S=1: F>=0.00738; SO 9.6233e+13 bits, SU 1.9247e+14;  0.0984*2^n'/n=2.954e+13
+     F=1/2: SO 9.00720e+15, SU 1.80144e+16
+(4) n=60 n'=60 S=0.5: F>=0.00227; SO 1.8926e+15 bits, SU 3.7852e+15;  0.0984*2^n'/n=1.891e+15
+(4) n=60 n'=60 S=1: F>=0.00738; SO 6.1589e+15 bits, SU 1.2318e+16;  0.0984*2^n'/n=1.891e+15
+     F=1/2: SO 5.76461e+17, SU 1.15292e+18
+(4) n=20 n'=14 S=0.5: F>=0.00682; SO 7.5496e+01 bits, SU 1.5588e+02;  0.0984*2^n'/n=8.061e+01
+(4) n=20 n'=14 S=1: F>=0.02213; SO 2.5832e+02 bits, SU 5.2236e+02;  0.0984*2^n'/n=8.061e+01
+     F=1/2: SO 8.18258e+03, SU 1.63741e+04
+(4) n=30 n'=24 S=0.5: F>=0.00455; SO 5.5134e+04 bits, SU 1.1028e+05;  0.0984*2^n'/n=5.503e+04
+(4) n=30 n'=24 S=1: F>=0.01476; SO 1.7991e+05 bits, SU 3.5982e+05;  0.0984*2^n'/n=5.503e+04
+     F=1/2: SO 8.38859e+06, SU 1.67772e+07

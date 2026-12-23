@@ -1,0 +1,6 @@
+n=3: dimension 15, n(2n-1) = 15  ok;  full unitary group: 63
+n=4: dimension 28, n(2n-1) = 28  ok;  full unitary group: 255
+n=5: dimension 45, n(2n-1) = 45  ok;  full unitary group: 1023
+n=6: dimension 66, n(2n-1) = 66  ok;  full unitary group: 4095
+n=7: dimension 91, n(2n-1) = 91  ok;  full unitary group: 16383
+n=8: dimension 120, n(2n-1) = 120  ok;  full unitary group: 65535
