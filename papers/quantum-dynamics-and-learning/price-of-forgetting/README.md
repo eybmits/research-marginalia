@@ -16,7 +16,7 @@ All results are proved in the paper, and exact simulations at small sizes check 
 | --- | --- | --- |
 | Window bound (Theorem 5) | A reservoir that forgets within $T^\ast$ steps has a memory of at most $(b+m)T^\ast$ bits. | Elementary |
 | Fixed size (Proposition 6) | Uniform forgetting on a $d$-dimensional memory takes at most $d(d-1)/2$ steps, so the memory is bounded at fixed size. | Not found |
-| Stabilizer window (Theorem 10) | A stabilizer reservoir that forgets needs at most $u+\min(bT^\ast,\,u(u+1)/2+1.26)$ bits. | Elementary |
+| Stabilizer window (Theorem 10) | A stabilizer reservoir that forgets needs at most $u+\min(bT^\ast, u(u+1)/2+1.26)$ bits. | Elementary |
 | Periodic inputs (Proposition 11) | A stabilizer reservoir forgets a periodic input within $u$ periods or never. | Essentially Ha and Huse |
 | Scrambling (Proposition 12) | With a fresh random Clifford unitary at every step, the memory typically stays mixed for at least order $2^u$ steps: the median purification time is at least $2^u/7.6$. | Known up to constants |
 | Delay line (Theorem 14) | It forgets after $u$ steps, yet exact classical simulators need $2u$ bits, and simulators with deterministic updates need $u\log_2 6$ bits even approximately. | Randomized lower bound not found; $2u$-bit model known |

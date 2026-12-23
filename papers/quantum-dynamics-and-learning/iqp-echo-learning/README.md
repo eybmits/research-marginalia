@@ -16,7 +16,7 @@ Once the rate is known, a generator imitates the noisy device by mixing a few id
 
 | Result | Statement |
 | --- | --- |
-| Crossover (Theorem 1) | If $a$ is the probability that a shot has no fault and $\sqrt{k}\,a\to b$, then the distance between $k$ noisy shots and fair bits tends to $2\Phi(b/2)-1$. |
+| Crossover (Theorem 1) | If $a$ is the probability that a shot has no fault and $a\sqrt{k}\to b$, then the distance between $k$ noisy shots and fair bits tends to $2\Phi(b/2)-1$. |
 | Calibration (Theorem 2) | Reversed runs suffice once their number exceeds $\log m$ by any growing factor, and this is necessary. With ordinary output alone the number must grow faster than $k$. |
 | 128 qubits, 128 shots (Theorem 3) | After 1,024 reversed runs, the generator uses fewer than 12 ideal circuit runs on average and misses the target by less than 0.0081 nats. Every model whose log probability has interactions of at most 14 bits misses it by more than 0.412 nats. |
 | Faults inside the circuit (Theorem 4) | The noisy output equals a mixture of the ideal output and fair bits, with an error that is small even compared with the weak remaining signal. |
