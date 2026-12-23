@@ -1,0 +1,48 @@
+\newpagehead{1 \quad What changes in the interference pattern}
+Use the $X$ checks on faces with lower left corner
+\[
+  0\le x\le d-2,\qquad -1\le y\le d-1,\qquad x+y\ \text{even}.
+\]
+Clip each face to the patch. The complementary $Z$ faces have $-1\le x\le d-1$, $0\le y\le d-2$, $x+y$ odd. Take the logical $X$ along data column $x=0$. Each $Z$ pulse flips the incident $X$ checks and can also flip the logical $X$. Label a pulse by an edge. Its ends are the flipped checks, using $L$ when it flips the logical $X$ and adding $R$ if needed to make the total number of ends even. A two-site pulse uses the symmetric difference of the two single-site labels. Every nonempty label has two ends.
+
+\head{An exact graph representation}
+Start in $\ket{+_L}$. All physical $Z$ strings with the same label act identically on this input because their product is a $Z$ stabilizer. This remains true throughout the diagonal evolution. Add their signed angles. Empty labels give a global phase. Equivalently, initialize a spin in $\ket{+}$ at every graph vertex and apply
+\[
+   \prod_{uv}\exp(iJ_{uv}Z_uZ_v).
+\]
+In the $X$ basis each factor either leaves the labels alone with amplitude $\cos J_{uv}$ or toggles the endpoints with amplitude $i\sin J_{uv}$. Expansion gives exactly the physical amplitudes, up to a common phase. This is the surface-code mapping of Ref.~[1] with two explicit boundary spins. It is an instantaneous quantum polynomial-time (IQP) circuit.
+
+\begin{center}
+\begin{tikzpicture}[x=.84cm,y=.69cm]
+\foreach \offset/\flag in {0/0,9/1}{
+\begin{scope}[shift={(\offset,0)}]
+\foreach \x in {0,1,2}\foreach \y in {-1,...,4}{
+\pgfmathtruncatemacro{\parity}{mod(\x+\y+2,2)}
+\ifnum\parity=0
+\ifnum\y<4 \draw[thin] (\x,\y)--(\x+1,\y+1);\fi
+\ifnum\y>-1 \draw[thin] (\x,\y)--(\x+1,\y-1);\fi
+\fi}
+\draw[thin] (-1,-1)--(0,4) (3,-1)--(4,4);
+\draw[very thick] (-1,-1)--(3,-1) (0,4)--(4,4);
+\ifnum\flag=0
+\draw[thin] (-1,-1)--(0,0) (-1,-1)--(0,2) (4,4)--(3,3) (4,4)--(3,1);
+\draw[thick,dashed] (0,0)--(0,4) (1,-1)--(1,3) (2,0)--(2,4) (3,-1)--(3,3);
+\draw[thick,dashed] (-1,-1) to[bend right=19] (1,1)--(3,1) (-1,-1)--(1,3)--(3,3)
+ (0,0)--(2,0)--(4,4) (0,2)--(2,2) to[bend right=19] (4,4);
+\node at (1.5,-1.84) {\small Ordinary};
+\else
+\node at (1.5,-1.84) {\small With the sign pattern};
+\fi
+\foreach \x/\lo in {0/0,1/-1,2/0,3/-1}\foreach \j in {0,1,2}
+\fill (\x,\lo+2*\j) circle (2.6pt);
+\foreach \x/\y/\s in {-1/-1/L,4/4/R}
+\node[draw,fill=white,circle,inner sep=1.1pt] at (\x,\y) {\small $\s$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\captext{\textbf{Figure 2.} Effective edges at $d=5$. Thin lines represent single-site rotations. Dashed edges have two physical $ZZ$ sources. Heavy boundary edges have only one. Dots are $X$ checks. Crossings without dots have no spin. $L$ and $R$ are bookkeeping variables.}
+
+\head{An exact cancellation}
+A horizontal or vertical effective edge of length two has two physical representatives on opposite sides of one $Z$ face, except along the top and bottom. Their ratio is that stabilizer. Each such face has one negative site under $\xs$, so the signed angles cancel. The same argument applies to two single-site representatives on a weight-two boundary $Z$ check. The single-site edges in the interior have no duplicates and retain magnitude $|\phi|$.
+
+Exactly $d-1$ crosstalk edges and $d^2-2d+2$ single-site edges survive, $d^2-d+1$ edges in total. The resulting graph is planar. Its full output probabilities and suitable sequential marginals can be computed by planar Ising methods [2]. The same holds with unequal strengths between different pairs of opposite bonds, provided each cancelling pair is matched. A mismatch leaves its signed difference on the corresponding edge.

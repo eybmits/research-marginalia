@@ -1,0 +1,22 @@
+\newpagehead{E \quad Which signs are optimal at weak rotation?}
+Here distance is fixed first. Each pulse expands into a cosine times the identity and $i$ times a sine times a flip. At a given fault count the leading amplitude is $i$ to that power times a real sum of signed products of slopes. Its squared modulus is even in the scale $t$.
+
+\head{Mixed rotations}
+Let $d=4k-1$, $\theta=t$, $\phi=at$ for fixed $a>0$. Among static physical $X$ conjugations the pattern attains the smallest possible leading Pauli risk,
+\[
+ \RP=\binom{2k}{k}\min(a^2,1)t^{2k}+O_d(t^{2k+2}).
+\]
+To see this, combine representatives of the two opposite classes with the same syndrome. Their symmetric difference contains an $L$--$R$ path. Each edge advances at most two in $x$ and the separation is $4k-1$. Thus a contribution at order $2k$ requires exactly $k$ faults in each class. Their union is a single monotone path with one single-site edge of advance one and $2k-1$ horizontal edges of advance two. No spare edge is available.
+
+Only two such paths remain after cancellation. One starts with the single at $L$ and runs across the top. The other crosses the bottom and ends with the single at $R$. Colour the edges by the two classes. The syndrome marks the transitions of the two colours. Up to exchanging colours each path gives $\binom{2k}k/2$ distinct syndromes. The paths have disjoint syndrome sets. The class containing the single has slope product of magnitude $a$, the other one has magnitude one.
+
+These same syndromes give a lower bound for \emph{every} choice of signs. Ordered transition positions fix each run length as the ceiling of half its horizontal displacement. Only one run has odd displacement. On the top path it is the first run. Moving its single away from $L$ would require an initial horizontal edge one row in from the top. Such an edge has two physical representatives, so its slope is zero or an even integer. The original boundary path has unique representatives. Thus the leading coefficient of the class with the single is an odd integer times $a$. The other class is unchanged. Reflect the argument for the bottom. This also proves leading optimality for unrestricted recovery since the two equal-weight amplitudes have the same phase up to a sign.
+
+We prove this only for $d=4k-1$. For $d=4k+1$ with both angles nonzero we make no general claim. At $d=5$, enumerating all 4,096 sectors at $\phi/\theta=0.7$ finds the pattern among the 16 minimizers of the leading Pauli risk. The statement about unrestricted recovery does not extend to all ratios there: at $d=5$ and $\phi=\theta$, other sectors have a smaller leading unrestricted risk.
+
+\head{Single-site rotations alone}
+When $\theta=0,\ \phi=t$, the only surviving contacts are $(0,d-1)$ and $(d-2,-1)$. The shortest path now has length $d+2$. If any doubled contact fails to cancel, there is a path of length $d$ monotone in $x$ to the opposite corner. Alternating the two colours along it fires every internal vertex. Their ordered positions force this unique path and both leading amplitudes are nonzero. Its Pauli risk has order $t^{d+1}$.
+
+With both boundaries cancelled, every shortest path descends one row at each interior step. It moves backwards in $x$ exactly once, in positions $3,\ldots,d$ counting the initial contact as position one. Colour $(d+1)/2$ edges light and the rest dark. The syndrome fixes the word by its transition heights and identifies the run containing the backward step by its $x$ coordinates. Every position in that run between $3$ and $d$ is possible. Only its own colour has a choice. Moving the step one position multiplies the amplitude by the negative plaquette sign. The alternating sum has minimum possible magnitude, zero for even count and one for odd. If the light class cancels, its next allowed weight increases by two by bipartiteness.
+
+Thus the optimum Pauli coefficient of $t^{d+3}$ is the total number of odd runs in positions $3,\dots,d$ over these words. For $d=3,5,7$ it is $10,55,286$. The unrestricted recovery can remove a known pure single-site rotation after the syndrome at odd distance, since the two classes then have opposite weight parity and $K_s$ is proportional to a unitary [3].

@@ -1,0 +1,22 @@
+\newpagehead{A \quad Bounding failure by paths between the boundaries}
+Condition on all $X$ outcomes $s$ except $L,R$. Even total parity leaves the unnormalized two-spin state $\psi_s=A_{s0}\ket{0,\pi_s}+A_{s1}\ket{1,1\oplus\pi_s}$ in the $X$ basis, with $\pi_s$ the parity of $s$. For two copies let $\tau_v$ swap site $v$ and $P^-_L=(I-\tau_L)/2$. The antisymmetric norm gives
+\[
+ R^{\rm P}\le \sum_s|A_{s0}A_{s1}|=\sum_s\|P^-_L\psi_s^{\otimes2}\|=:M.
+\]
+We prove $M\le W$, where $W$ sums $\prod_{e\in\gamma}|\sin(2J_e)|$ over trails from $L$ to the first visit to $R$. Trails may revisit a vertex but never an edge.
+
+\textbf{Two copies.} Put $D_v=(Z_v^{(1)}-Z_v^{(2)})/2$ and $T_e=(e^{iJ_e Z_uZ_v})^{\otimes2}$ for $e=uv$. Split $T_e=E_e+O_e$ into its even and odd parts under conjugation by $\tau_u$. Direct evaluation gives
+\[
+ E_e=(T_e+\tau_uT_e\tau_u)/2,\qquad O_e=i\sin(2J_e)D_uD_v .
+\]
+The parities at $v$ are the same as at $u$. In the commuting expansion mark edges using $O_e$ as active. The doubled product input and equal measurement bras are locally symmetric. Thus every measured vertex has even active degree on a surviving term, and $L$ has odd degree.
+
+\textbf{Selecting a unique trail.} Order all incident edges locally. Insert a fictitious active edge first at $L$ and pair consecutive active edges at each vertex other than $R$. Following these pairs from the fictitious edge must end at $R$. The component containing the fictitious free end cannot be a cycle. For a prescribed trail require its edges active. At each visit using a pair $e<f$, require all intervening edges inactive and an even active count before $e$, including the fictitious edge if present. These are precisely the pairing constraints. They are affine binary conditions on the remaining edges. We need impose no other conditions since non-surviving terms already vanish.
+
+\textbf{Bounding the entire group.} A consistent affine indicator is an average of signed parity characters, by expanding independent constraint indicators. Each free edge then sums to $E_e+O_e=T_e$ or $E_e-O_e$. The minus can occur only next to a required edge. A factor $D_v$ is already present there. On its support the two spins at $v$ are opposite, so $D_v(E_e-O_e)=D_vT_e^\dagger$. Expand each required $D_v$ as a difference of two separate local unitaries divided by two. The total absolute coefficient is at most the trail weight. For each separated pair of unit vectors $\xi,\eta$, the equal-branch norm sum after projection is at most $\sum_s\|\xi_s\|\|\eta_s\|\le1$. This proves the claimed bound without summing absolute values over unrelated loops.
+
+\head{Applying the bound}
+In the signed graph $L$ has degree two and odd active degree, so the trail cannot return to $L$. Multiply each directed weight by $z^{x_v-x_u}h_v/h_u$, with $z=27/8$, $x_L=-1,\ x_R=d-1$, $h=7/25$ in the bulk and $h_v=1$ on both extreme rows and at $L,R$. Set $g=.056(z+1/z)$. Bulk row sums are at most $g(1+1/h)$, and ordinary extreme-row sums are at most $.08(z^2+z^{-2})+gh$. At the two single-site contacts the bounds are $.08z^2+.056(z^{-1}+hz)$ and $.08z^{-2}+.056(z+h/z)$. All are below one. The initial sum is at most $.08z^2+.056z<1.11$. Stopping at $R$, the total tilted mass reaching it cannot increase beyond this. Undoing the telescoping factors yields
+\begin{equation}
+ \RP\le 1.11(8/27)^d. \label{eq:upper}
+\end{equation}

@@ -1,0 +1,27 @@
+\newpagehead{D \quad Completing the scaling argument}
+\head{The other odd distances}
+For $d=4k+1$ keep the first $k-1$ centres and guards. Replace the final cell by two negative checks at $A=(4k-4,4)$ and $B=(4k-2,6)$. Impose no additional guard outcomes. These centres are not adjacent. They share three neighbours whose slopes are $2,2,a$. Write $r$ for the central incoming sign, $s,s'$ for the preceding right guard pairs and $u=(u_1,u_2)$ for the free signs immediately to the left of $A$ at ordinates $4\pm1$. The two incident fields divided by $t$ are
+\[
+ H_A=2r+a(u_1+u_2)+\xi+\xi_A,\qquad H_B=2R+\xi+\xi_B.
+\]
+Here $\xi,\xi_A,\xi_B$ are independent sums of fair signs with slopes $(2,2,a)$, $(2,a)$ and $(2,a,a,a)$, respectively. Average
+\[
+  e^{2it(s-s')\cdot u}\sin^2(tH_A)\sin^2(tH_B)/t^4
+\]
+over the free signs, including $R$, with weight $1$ or $R$ for the two terminal vectors. Equation~\eqref{eq:strip} now has prefactor $t^{2k+2}$. The even terminal norm is at most $8\cdot3\cdot18^2$ by Cauchy--Schwarz and the fourth moment of a sign sum with second moment at most 18. Fixing one sign leaves its fourth moment unchanged.
+
+For the odd terminal, first averaging $R$ and then the other independent signs gives $K G$ with
+\[
+ G=\E_u e^{2it(s-s')\cdot u}\sin(4tr+2at(u_1+u_2)),\quad
+ K=\frac{\cos^2(4t)\cos^4(2at)\sin(4t)}{4t^4}\E \sin^2(2t\xi).
+\]
+Using the same $v,P$ as in Appendix C, the integer bounds give $|v^\dagger G|>1.199$, $\|PG\|<.041$ and $K>590$. The initial component along $v$ has magnitude above 500 and the relative transverse part is below $.04$. One step gives growth at least $6.68$ and restores the $.02$ bound. As $k\ge3$, there is at least one such step. Hence
+\[
+ |f|\ge 290 t^{2k+2}6.74^{k-2},\qquad p\le6400t^{2k+2}7.7^{k-2}.
+\]
+Inserting these bounds gives the second line of Eq.~\eqref{eq:main}.
+
+\head{Why the exponential effect persists}
+First consider fixed $a>0$ and $t\to0$. The normalized transfer is analytic at zero. At $t=0$ it maps every function to one depending only on the central incoming spin. On this two-dimensional image, summing the outgoing guards leaves $(2r+2r')^2$ averaged over the next fair sign $r'$. The map is $8I$. Each sector therefore has a simple eigenvalue 8 and all other eigenvalues vanish. The first cell replaces $2r$ by $2ar$, so both leading overlaps are nonzero. The same holds for the second terminal by its explicit formula. Continuity gives a lower exponential base $t^2(8+o(1))$ per $k$ in Eq.~\eqref{eq:flag}. Taking $z^2=.9/(2t)$ in Appendix A gives an upper base $4t^2/.9^2$. The row inequalities hold for sufficiently small $t$. This argument works for each fixed ratio independently of the certificate.
+
+At the certified angles all the cone and row bounds have strict slack. Small independent angle perturbations therefore preserve the bulk inequalities with the same reference $v$, even for different cells. The terminal conditions persist by continuity. Appendix F explains how to handle the extra boundary contacts.

@@ -1,0 +1,37 @@
+\newpagehead{4 \quad A nine-qubit test of irreversible information loss}
+At distance three the control flips only $(0,1)$ and $(2,1)$. Two measurements on the ordinary memory suffice to bound the performance of \emph{every} subsequent recovery. Four more test a specified recovery of the signed memory. The six experiments use destructive data readout and require no check ancillas.
+
+\head{The ordinary memory}
+Prepare logical zero or one, perform the idle, and measure all data in $X$. Set the flag $I$ when the product of the four $X$ checks is negative. This is simply the parity of the six readouts in the two outer columns. Put $u=\Pr(I\mid0_L)$, $v=\Pr(I\mid1_L)$. Coarse graining Eq.~\eqref{eq:any} gives
+\[
+  \RA\ \ge\ B(u,v)=
+  \frac{(\sqrt u-\sqrt v)^2+(\sqrt{1-u}-\sqrt{1-v})^2}{4}.
+\]
+In the ideal model, put $w_b=\phi+(-1)^b\theta$. The flag probability is
+\[
+  p_b(I)=\frac{1-\cos^2(4w_b)\cos^2(2w_b)}{2}.
+\]
+Indeed, all internal edges commute with the product of checks. Fixing the logical input leaves four boundary fields with magnitudes $2|w_b|, |w_b|, |w_b|,2|w_b|$. When $\phi=\theta$, the flag is impossible for logical one. The ordinary measurement has learned something about the encoded state.
+
+\head{The signed memory}
+Prepare each of $\ket{+_L},\ket{-_L},\ket{0_L},\ket{1_L}$, apply the signed idle and measure in the preparation basis. Apply the fixed classical correction specified in Appendix~F. Let $e_X$ and $e_Z$ be the mean wrong-bit probabilities in the two bases. For this recovery,
+\[
+   \RP\le R_{\rm fixed}\le e_X+e_Z .
+\]
+The two averages equal the corresponding error probabilities of the channel's Pauli twirl. Their sum counts a logical $Y$ fault twice. The inference requires consistent preparations and measurements of a common channel. Each readout gives the marginal of the relevant checks and logical observable because they commute with the full ideal stabilizer measurement.
+
+\head{How many shots?}
+We chose $\phi=\theta=0.12$ to make the signal visible. The table gives model predictions, with independent symmetric reporting errors $q$ per data bit. Each trial uses 20,000 shots for each of the six settings. We simulated 20,000 trials per row.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$q$& $u$ & $v$ & Ordinary floor $B$& Signed ceiling & Certified trials\\
+\midrule
+0 &0.37061&0&0.10333&0.02825&100\%\\
+0.005&0.37818&0.02926&0.05894&0.02976&100\%\\
+0.010&0.38538&0.05708&0.04521&0.03286&99.1\%\\
+0.015&0.39222&0.08351&0.03634&0.03747&0\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{\textbf{Table 2.} A trial succeeds if simultaneous one-sided 99\% bounds separate the two risks. The witness loses its margin near the last row. An inconclusive result does not imply equal risks. The percentages describe simulated power. No hardware data enter this study.}

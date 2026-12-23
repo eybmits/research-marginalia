@@ -1,0 +1,18 @@
+\newpagehead{F \quad Perturbations, decoders and verification}
+\head{Additional contacts from a mismatch}
+For nonuniform angles it is useful to stop a path at either endpoint, with no internal visits to $L,R$. Let $W_0$ sum the weights of edge-simple $L$--$R$ trails with that restriction. We claim $M\le2W_0$. In the proof of Appendix A pair only the internal vertices. Odd degree at both ends forces at least one path between them. Use inclusion--exclusion on the presence of such paired paths. Two compatible distinct paths cannot share an edge since following the pairs fixes the entire path. An intersection again imposes affine conditions at the required endpoints, so its cost is at most the product of path weights by the same two-copy argument. Hence $M\le e^{W_0}-1$, which is at most $2W_0$ for $W_0\le1$. For larger $W_0$ use $M\le1/2$.
+
+Small mismatches reintroduce edges at $L,R$ and in the bulk. Every nonterminal row still has bounded degree and the new weights vanish continuously with mismatch. There are finitely many local geometries, so one size-independent neighbourhood preserves the strict internal row bounds. The initial row now costs $O(d)$. With no returns to $L$, its polynomial prefactor leaves the exponential separation intact. This is a neighbourhood statement for known deterministic angles. The numerical spreads below probe a different question.
+
+\head{Performance without individual calibration}
+For each pulse $e$ with nominal signed angle $J_e$, let its multiplier be uniform on $[1-s,1+s]$, independently. Averaging the centred offset is exactly a Pauli flip channel of spin bias $\operatorname{sinc}(2sJ_e)$, with $\operatorname{sinc}(x)=\sin(x)/x$. For a label $m$ the approximate decoder uses edge probability
+\[
+ q_m=\tfrac12\left[1-\cos\!\Big(2\sum_{e\mapsto m}J_e\Big)
+                 \prod_{e\mapsto m}\operatorname{sinc}(2sJ_e)\prod_{j\mapsto m}(1-2p_j)\right],
+\]
+where $p_j$ are additional physical $Z$-fault probabilities. The independent physical baseline replaces the cosine of the sum by the product of cosines. We minimize the sum of $\log((1-q_m)/q_m)$ over edge sets with the observed boundary, a minimum-weight $T$-join. For the exhaustive calculations a binary dynamic program visits all masks, rounding costs to $10^{-5}$ and breaking ties uniformly. We evaluate each rule under the true averaged coherent law. The decoder does not receive realized angles.
+
+\head{The six-circuit protocol}
+Number sites $3x+y$ and pack negative $X$-check outcomes as bits $0$ to $3$ on faces $(0,0),(0,2),(1,-1),(1,1)$. The logical raw bit is the parity on sites $0,1,2$. Flip that bit for syndrome integers $1,2,6,7,11$. For $Z$ readout rotate the sites by $(x,y)\mapsto(2-y,x)$ and apply the same rule. These are classical corrections to the two conjugate readouts of one fixed Pauli recovery.
+
+Use one-sided Clopper--Pearson intervals [9] with tail $0.01/6$ for each of the six probabilities. Evaluate $B$ at the lower endpoint for $u$ and upper endpoint for $v$ if ordered, using zero otherwise. Use the four upper endpoints for the signed ceiling. A union bound covers all six. This assumes independent shots from stable settings. Symmetric independent reporting errors in either basis are consistent with a common channel of independent data $X$ and $Z$ errors before ideal readout. Unknown preparation or basis-dependent measurement biases require separate controls.

@@ -1,0 +1,45 @@
+\newpagehead{B \quad A lower bound from an observable strip}
+For any event $I$ in the ordinary syndrome record let
+\[
+  p=\tfrac12(p_0(I)+p_1(I)),\qquad f=\tfrac12(p_0(I)-p_1(I)).
+\]
+In the auxiliary graph $p$ is the event probability and $f=\langle Z_L Z_R\,{\bf1}_I\rangle$. Indeed $Z_L Z_R$ exchanges the two boundary strings and contributes $2\operatorname{Re}(A_{s0}^*A_{s1})$. The single flag bound on page~5, retaining just its first square, implies
+\begin{equation}
+ \RA\ge f^2/(4p). \label{eq:flag}
+\end{equation}
+Thus we need an event with a sufficiently large difference of probabilities, even if the event itself is rare.
+
+\head{Choosing the event for $d=4k-1$}
+Require a negative outcome at each centre $(4j,4)$, $0\le j< k$. Require positive outcomes at all their off-axis neighbouring checks. We call these checks guards. Leave the other measurements unrestricted.
+\begin{center}
+\begin{tikzpicture}[x=.74cm,y=.49cm]
+\foreach \x in {0,4,8}{
+\foreach \u/\v in {-1/-1,-1/1,1/-1,1/1,0/2,0/-2}
+  \draw (\x,0)--(\x+\u,\v);
+\foreach \u/\v in {-1/-1,-1/1,1/-1,1/1,0/2,0/-2}
+  \draw[fill=white] (\x+\u,\v) circle (2.3pt);
+\draw[thick] (\x-2,0)--(\x+2,0);
+\fill (\x,0) circle (3.4pt);}
+\foreach \x in {-2,2,6,10}\foreach \v in {-2,0,2}
+\draw[fill=white] (\x,\v) ++(-.095,-.14) rectangle ++(.19,.28);
+\foreach \x in {1,5}\foreach \v in {1,-1}\draw[dashed] (\x,\v)--(\x+2,\v);
+\node[anchor=west,align=left,text width=5.1cm,font=\small] at (10.7,0)
+{Filled centres read $-1$.\\Open guards read $+1$.\\Squares are summed spins.\\Dashed bonds join guards.};
+\end{tikzpicture}
+\end{center}
+\captext{\textbf{Figure 4.} Three bulk cells with centre bonds and links crossing between guards. The diagram omits other bonds incident on guards. All contribute to the transfer below.}
+
+\textbf{Cell data.} Relative to a centre the guards are $(0,\pm2)$ and $(\pm1,\pm1)$. At the left end omit $(-1,\pm1)$. A cut carries the three unmeasured signs at ordinates $0,\pm2$ on the midpoint column, and the two right guard signs in each of ket and bra. Thus it has $2^{3+2+2}=128$ states. At an outer end retain just $L$ or $R$.
+
+Unmeasured spins can be summed in $Z$ as fair signs because their trace identifies both copies. Only edges touching a measured spin survive. Write $t=\theta$, $a=\phi/t$. Let $H$ be the sum of neighbouring signs times their edge slopes $J/t$ at the centre. Let $E$ sum $(J/t)z_uz_v$ over all other edges touching this cell's guards, including bonds to the preceding cell and excluding bonds to the next cell's guards. This partitions the surviving edges. The remaining free signs $e$ in each cell are private to it. In bulk these are $(0,\pm4)$ and $(\pm1,\pm3)$.
+
+\textbf{Transfer.} Denote incoming and outgoing midpoint strings by $a_0,b_0$, the preceding guard strings by $u,u'$ and current right guards by $v,v'$. With $g$ guards in the cell, define
+\[
+ F_{a_0 b_0 e u v}=2^{-g}\!\!\sum_{\text{other guards}}\!\!
+   \frac{\sin(tH)}{t}\,e^{it E},\quad
+ T_{a_0uu',b_0vv'}=\frac1{N_b}\E_e F_{a_0b_0euv}\overline{F_{a_0b_0eu'v'}} .
+\]
+Here $N_b$ counts outgoing midpoint strings, eight in bulk and two at $R$. The sine is the centre's negative projection with a factor $it$ removed. Sum the final right guards inside $F$. Average the first two rows with weights $1$ or $L$ to obtain $\ell_\pm$ and sum the two last columns with weights $1$ or $R$ to obtain $r_\pm$. Simultaneous sign reversal commutes with the transfer. Restrict to the even and odd sectors, respectively. Then
+\begin{equation}
+ p=t^{2k}\ell_+T_+^{k-2}r_+,\qquad f=t^{2k}\ell_-T_-^{k-2}r_- .\label{eq:strip}
+\end{equation}

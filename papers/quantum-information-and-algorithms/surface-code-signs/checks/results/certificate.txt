@@ -1,0 +1,16 @@
+sector 1 (display only)
+     l  0.802185546    proved between 0/1000 and 810/1000
+     r  56.869573582    proved between 54000/1000 and 57000/1000
+     T  7.645058744    proved between 0/1000 and 7700/1000
+sector -1 (display only)
+     l  0.685301876    proved between 0/1000 and 700/1000
+     r  54.817424210    proved between 54000/1000 and 55000/1000
+     T  7.408921185    proved between 0/1000 and 8000/1000
+    lv  0.619975347    proved between 610/1000 and 700/1000
+   vtv  6.862539377    proved between 6800/1000 and 7000/1000
+   PTv  0.038937102    proved between 0/1000 and 50/1000
+   vTP  2.769714288    proved between 0/1000 and 3000/1000
+   PTP  0.353317261    proved between 0/1000 and 500/1000
+Two-center terminal checks passed for d=4k+1, k>=3.
+All rational inequalities passed, prefactor > 0.04 growth per k > 1.22
+Data angles phi=7/250 theta=1/25. d=4k-1, k>=3.

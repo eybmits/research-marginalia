@@ -1,0 +1,15 @@
+ordinary_0_X 0.37060742
+ordinary_1_X 0.0
+protected_plus_X 0.02825405
+protected_minus_X 0.02825405
+protected_0_Z 0.0
+protected_1_Z 0.0
+Synthetic validation only, independent 1% readout flips
+ordinary_0_X 19241 / 50000
+ordinary_1_X 2809 / 50000
+protected_plus_X 1588 / 50000
+protected_minus_X 1506 / 50000
+protected_0_Z 86 / 50000
+protected_1_Z 116 / 50000
+99% joint one-sided bounds, ordinary >= 0.04278234, protected <= 0.03596171
+Strict comparison certified under protocol assumptions

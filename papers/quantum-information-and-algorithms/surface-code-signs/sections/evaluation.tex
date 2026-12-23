@@ -1,0 +1,26 @@
+\newpagehead{3 \quad How much protection does the pattern buy?}
+We computed both logical amplitudes for all syndromes up to distance seven. At $d=7$ this means $2^{24}$ outcomes, each with two classes. Two calculations, one propagating amplitudes through the commuting rotations and one transforming the phase on the stabilizer orbit, agree on the Pauli risks. The unrestricted risks in the supplied files come from the second. Both use double precision. No syndrome sampling enters Table~1.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Ordinary}&\multicolumn{2}{c}{Signed}&\multicolumn{1}{c}{Gain}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$d$&Pauli&Unrestricted&Pauli&Unrestricted&$\RA/\RP$\\\midrule
+3&$7.838\times10^{-3}$&$7.656\times10^{-3}$&$1.566\times10^{-3}$&$1.566\times10^{-3}$&4.89\\
+5&$1.250\times10^{-3}$&$5.079\times10^{-4}$&$1.257\times10^{-5}$&$2.455\times10^{-6}$&40.39\\
+7&$8.218\times10^{-4}$&$6.436\times10^{-4}$&$7.531\times10^{-6}$&$7.491\times10^{-6}$&85.46\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{\textbf{Table 1.} Optimal entanglement infidelities for $\phi=0.028$, $\theta=0.040$. The final column gives the ordinary memory access to the stronger recovery. Comparing Pauli recovery on both sides gives factors $5.00$, $99.38$ and $109.13$. The ratio of angles was chosen during exploratory calculations.}
+
+\begin{center}\includegraphics[width=.993\linewidth]{figures/performance.pdf}\end{center}
+\captext{\textbf{Figure 3.} Distance-seven calculations. \textbf{a}, Varying both nominal angles at fixed ratio. \textbf{b}, Each physical pulse angle independently takes a uniform multiplier in $[1-s,1+s]$ about the Table~1 setting. The two codes share the same draw. Points are 16 draws at each $s$, ordered for visibility. Bars show medians. Each Pauli decoder knows the realization in this panel.}
+
+\head{When the individual angles are unknown}
+For a second test we gave the decoder only the nominal angles and the spread $s$. We averaged the physical channel before choosing the correction. A minimum-weight decoder can use the resulting edge probabilities after combining equivalent rotations (Appendix F). At $s=0.25$ the signed memory gave $8.68\times10^{-6}$. The optimum ordinary Pauli decoder, also averaged over the unknown angles, gave $8.40\times10^{-4}$.
+
+We then added an independent $Z$ error with probability $10^{-3}$ on each data qubit and at each applied $X$ gate. With the same spread the signed minimum-weight decoder gave $1.84\times10^{-5}$. Ordinary minimum-weight decoding based on the separate physical pulses gave $1.43\times10^{-3}$. Even the optimal ordinary Pauli risk was $1.19\times10^{-3}$. These calculations cover phase errors. They leave faults that change the stabilizer signs during the idle untested.
+
+The pattern need not be best at finite angle. At $d=5$ we checked all 4,096 sign sectors. Two gave a slightly smaller Pauli risk than our prescription at the Table~1 setting. The best achieved $1.2553\times10^{-5}$.

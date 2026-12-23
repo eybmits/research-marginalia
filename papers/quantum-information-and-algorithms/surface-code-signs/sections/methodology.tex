@@ -1,0 +1,32 @@
+\newpagehead{2 \quad Information lost in a syndrome measurement}
+For a full syndrome $s$, write $A_{s0},A_{s1}$ for the two physical amplitudes distinguished by their logical $X$ flip. An error representative with the observed syndrome and logical bit zero brings the state back to the code space. Its unnormalized operation on an arbitrary encoded input is
+\[
+ K_s=A_{s0}I+A_{s1}Z_L .
+\]
+The two logical basis states therefore give different syndrome laws
+$p_b(s)=|A_{s0}+(-1)^b A_{s1}|^2$, $b=0,1$. We use entanglement infidelity, the failure probability when the recovered memory is tested against one half of a maximally entangled pair.
+
+\head{Two exact benchmarks}
+For an ideal syndrome measurement with a retained classical result, the optimal Pauli recovery and the optimal trace-preserving quantum recovery have respective risks
+\begin{align}
+ R^{\rm P}&=\sum_s \min(|A_{s0}|^2,|A_{s1}|^2),\label{eq:pauli}\\
+ R^{\rm any}&=\tfrac12\left(1-\sum_s\sqrt{p_0(s)p_1(s)}\right).\label{eq:any}
+\end{align}
+For the first identity choose the more likely class. For the second, the entanglement fidelity of a recovered qubit channel with Kraus operators $B_{sj}$ is $\sum_{sj}|\tr B_{sj}|^2/4$. For each $s$, the vector of diagonal entries $(\bra b B_{sj}\ket b)_j$ has squared norm at most $p_b(s)$. The triangle inequality bounds that syndrome's contribution by $(\sqrt{p_0(s)}+\sqrt{p_1(s)})^2/4$. Cancelling the polar phase of $K_s$ attains the bound. The inequality alone holds for an arbitrary instrument, even after retaining just one flag from the syndrome.
+
+This comparison starts after the ordinary syndrome has been measured. A known unitary could be inverted before measurement if unrestricted coherent control were free. Our intervention uses only the two prescribed layers of one-qubit gates.
+
+\head{A fixed-angle separation}
+\textbf{Theorem 1.} In Eq.~\eqref{eq:idle}, take $\phi=7/250$ and $\theta=1/25$ in radians. Denote the ordinary code's optimal unrestricted risk by $\RA$ and the signed code's optimal Pauli risk by $\RP$. For every $k\ge3$,
+\begin{equation}
+ \RA\ \ge\
+ \begin{cases}
+  (1.22)^k\,\RP/25,& d=4k-1,\\
+  (1.22)^k\,\RP/2500,& d=4k+1 .
+ \end{cases}\label{eq:main}
+\end{equation}
+For every fixed $a>0$, an exponential separation also holds at $\phi=a t,\ \theta=t$ for all sufficiently small fixed $t>0$. No limit in $t$ is needed for Eq.~\eqref{eq:main}.
+
+\textbf{Proof strategy.} The signed code can fail only through amplitudes connecting opposite boundaries. A two-copy bound sums weighted paths between them. To bound ordinary failure from below we identify a set of syndromes that responds differently to logical zero and one. A fixed-size transfer matrix evaluates this difference in an arbitrarily long strip. The two bounds have different exponential rates. Appendices A--D give the proof and its rational certificate.
+
+The constants are conservative. For example, the first inequality starts guaranteeing a strict gain at $k=17$. Direct finite-size calculations on the next page give a separate test at distances below this range.

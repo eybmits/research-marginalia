@@ -1,0 +1,12 @@
+Pure Z, integer subset weights. Columns d ordinary protected formula
+3 50 10 10
+5 1242 55 55
+7 26990 286 286
+9 - - 1368
+11 - - 6254
+13 - - 27823
+15 - - 121550
+Mixed Z and ZZ, unit phi:theta=7:10. d, ordinary, protected, formula
+3 490 98 98 5.0
+7 2657400 29400 29400 90.38775510204081
+11 8359100000 9800000 9800000 852.969387755102

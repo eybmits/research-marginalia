@@ -1,0 +1,38 @@
+\newpagehead{C \quad A fixed-angle certificate}
+We bound powers of the transfer by rational inequalities. On a cut choose one representative of each pair of sign-reversed indices. The matrix in a sector has entries $T_{ij}\pm T_{i,\bar j}$ on these representatives. Double the restricted left row and restrict the right column without scaling. Norms below are Euclidean for vectors and Frobenius for matrices. Put $v=r_-/\|r_-\|$ and $P=I-vv^\dagger$.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+Quantity & Estimate & Bound & Quantity & Estimate & Bound\\ \midrule
+$\|\ell_+\|$ &0.80219&$<0.81$ & $\|\ell_-\|$ &0.68530&$<0.70$\\
+$\|r_+\|$ &56.8696&$<57$ & $\|r_-\|$ &54.8174&$>54$\\
+$\|T_+\|$ &7.64506&$<7.7$ & $|\ell_-v|$ &0.61998&$>0.61$\\
+$\|PT_-v\|$ &0.03894&$<0.05$ & $|v^\dagger T_- v|$ &6.86254&$>6.8$\\
+$\|PT_-P\|$ &0.35332&$<0.5$ & $\|v^\dagger T_-P\|$ &2.76971&$<3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{\textbf{Table 3.} Estimates are rounded for display. The outer bounds are checked using integers and rational arithmetic in \code{sim/certify.py}. The dimensions of this calculation are independent of $d$.}
+
+\head{Iteration}
+Take $w=\alpha v+b$ with $v^\dagger b=0$ and $\|b\|\le.02|\alpha|$. Under $T_-$ the corresponding components satisfy
+\[
+  |\alpha'|\ge(6.8-3\cdot.02)|\alpha|=6.74|\alpha|,
+  \qquad \|b'\|\le(.05+.5\cdot.02)|\alpha|<.02|\alpha'|.
+\]
+This holds starting at $r_-$. Applying the last row gives
+\[
+ |f|\ge32t^{2k}6.74^{k-2},\qquad p\le47t^{2k}7.7^{k-2}.
+\]
+Insert these in Eqs.~\eqref{eq:flag} and \eqref{eq:upper}. With $b_*=6.74^2/7.7$ and $z=27/8$ we find
+\[
+  \RA\ge \frac{32^2}{4\cdot47\cdot1.11z\, b_*^2}
+    (b_* t^2 z^4)^k\,\RP .
+\]
+The prefactor exceeds $1/25$ and the base exceeds $1.22$, as claimed.
+
+\head{Reproducing the rational bounds}
+All local phases are integer multiples of $1/250$. For $|x|\le4$ a Taylor polynomial through degree 28 for $25\sin x$ or $25\cos x$ has remainder at most $25\cdot4^{29}/29!<2^{-33}$. Round each to a multiple of $2^{-32}$. Use addition identities for $25\sin(tH)e^{itE}$ and sum over guards before rounding both components of $F$ to a mesh $Q^{-1}$, $Q=2^{22}$. The complex error is below $1/Q$. Each transfer entry has error at most $51/(Q N_b)$.
+
+The integer Gram sums have magnitude bounded by $2\cdot64(26Q)^2<2^{63}-1$. Subsequent tests of squared norms use unbounded integers. The errors in $\ell,r,T$ after symmetry restriction are bounded by $16\cdot51/(8Q)$, $16\cdot51/(2Q)$, $128\cdot51/(8Q)$, all below $1/4000$. Normalization changes $v$ by at most $2/(4000\cdot54)$ and the projector by at most twice that. Telescoping products with $\|T\|<8$ and $\|\ell\|<1$ costs less than $0.001$ per table quantity. The exact squared-norm comparisons leave this slack.
