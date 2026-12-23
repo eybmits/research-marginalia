@@ -1,0 +1,26 @@
+\newpagehead{5 \quad Why the path attenuations concentrate}
+We prove Eq.~\eqref{eq:wn}. For $u=0$ put all path bits equal to zero for the auxiliary averages below. Take $m$ large enough that all factors are positive. Uniformly in the path,
+\[
+  \log(\Gamma/a)=F_0+F_X+O_C((\log m)^2/m).
+\]
+Here $F_0+F_X=\sum_{g,P\ne I}r_{gP}\sigma_{gP}$, separated according as $c=0$ or $c\ne0$ in $P=X_cZ_b$. The remainder follows by summing $O(r_g^2)$. We show that for either sum $F$ and any fixed real $t$,
+\begin{equation}
+  \E\exp(tF)\le 1+O_{C,t}((\log m)^2/m).
+  \label{eq:mg}
+\end{equation}
+For $F_0$ each sign is a nonconstant character of the uniform cut $u$. Changing one bit changes the sum by $O_C(\log m/m)$. The bounded-differences exponential inequality gives Eq.~\eqref{eq:mg}.
+
+\head{Varying a path on a rectangle}
+For each term of $F_X$ choose one primary site $i$ where $c_i=1$. Independently assign each site one of three equally likely roles A, B and C. Retain the term when $i$ has role A and, for a pair gate, the other endpoint has role B. Multiply retained terms by three for singles and nine for pairs. Averaging over roles recovers $F_X$. By convexity it suffices to bound the exponential moment of the retained sum.
+
+Call a link a crossing if its ends are on opposite sides of $u$. For each A site $i$, list the incident pair gates in time order. Mark the crossings to C sites. Except with probability $O(m^{-B})$, for any prescribed fixed $B$, both sides of the cut have a C site and every window of $L=\lceil C_B\log m\rceil$ entries has a mark. Indeed a given window misses with probability $(5/6)^L$ and there are $O(m^2)$ windows. Before the first mark and after the last, the total retained absolute weight is $O_C(m(L+1)\log m/m^2)$.
+
+In an interior gap between marks $ij,ik$, choose a C site $v$ on the same side as $i$. Toggle the four crossing choices
+\[
+               ij,\quad ik,\quad vj,\quad vk .
+\]
+This bijection preserves closure. Among A and B sites only $i$ is touched. Its path bit changes exactly between the marks. Therefore all retained terms assigned to this gap reverse sign together, while every other retained term is unchanged. No retained term is on a marked link.
+
+Independently apply every such bijection with probability $1/2$. Overlaps of rectangles are allowed, since the toggles add modulo two. Conditional on the original path, the interior sum now has independent random signs, one per gap. The sum of squares of the coefficients is at most the sum, over A sites, of their squared total incident retained weights. This is $O_C((\log m)^2/m)$. The inequality $\cosh x\le\e^{x^2/2}$ proves Eq.~\eqref{eq:mg} on good cuts and roles. On the exceptional set the exponential is at most $\exp(9|t|\sum r_g)$, polynomial in $m$. Choose $B$ large enough.
+
+Cauchy--Schwarz gives the same exponential bound for $F_0+F_X$. With $x=\log(\Gamma/a)$, use $(\e^x-1)^2\le\e^{2x}+\e^{-2x}-2$. Taking $b_0=a$ in Eq.~\eqref{eq:path} proves Theorem 4. \hfill$\square$

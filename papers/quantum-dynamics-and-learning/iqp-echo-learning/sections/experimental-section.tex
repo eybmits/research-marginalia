@@ -1,0 +1,30 @@
+\newpagehead{3 \quad Finite circuits}
+\head{A guarantee beyond direct enumeration}
+\textbf{Theorem 3.} Let $m=k=128$, $r=3/10{,}000$ and $t=1{,}024$. Draw all labels independently and order the pair gates by a uniform random permutation, with the singletons first. Average over the programs, order and echo data. For the entire 128-shot record, the generator in Eq.~\eqref{eq:rule} uses fewer than 12 ideal circuit calls in expectation and satisfies
+\[
+  \E\KL(\Pe^{\otimes k}\|J_{\widehat a}^{\otimes k}) < 0.0081\ \text{nats},
+  \qquad
+  \E\TV(\Pe^{\otimes k},J_{\widehat a}^{\otimes k}) < 0.064 .
+\]
+For every model $Q$ whose log probability is a polynomial of degree at most 14 in the $mk$ visible bits, $\E\KL(\Pe^{\otimes k}\|Q)>0.412$ nats. The coefficients may depend on the exact rate, program and order. The model may couple different shots. Sections~9--10 prove the bounds.
+
+This class includes fully connected Ising models and autoregressive models conditioning each bit on at most 13 specified predecessors. It allows arbitrary training and computation. Marginalizing hidden variables or mixing models can produce higher-order terms. The lower bound does not cover all classical generators. Here $p\simeq 1.50\times10^{-4}$ per half-pulse. These are mathematical bounds for a model, with no processor measurements.
+
+For all but a fraction $0.000105$ of programs, no model in this class improves on fair bits by more than $2^{-46}$ nats in expected log score for the whole record (Section~10). The factor of 50 is therefore in effect a comparison with uniform output. The visible gain of the Ising fit at 8 qubits in Table~1 does not carry over to 128 qubits.
+
+\clearpage\head{A check with explicit output probabilities}
+We computed the complete noisy law by propagating Pauli coefficients. We compared it to an Ising model fitted by population maximum likelihood with every field and pair interaction. This baseline receives the exact target moments. We used $k=m$, $u=0$ and a fixed order of pairs.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Qubits & Programs & Fair bits & Pulse twin & Ising & 16 echoes & 64 echoes\\\midrule
+8 &24 &.397&.398&.332&.135&.110\\
+10&20 &.394&.394&.362&.140&.112\\
+12&16 &.387&.387&.372&.133&.103\\
+14&4  &.382&.382&.376&.126&.091\\\bottomrule
+\end{tabular}
+\end{center}
+\captext{\textbf{Table 1.} Mean batch TV, lower is better. Each entry uses 30,000 simulated trials per program, including fresh training where relevant. These small circuits also admit exact classical generation.}
+
+\begin{center}\includegraphics[width=.992\linewidth]{figures/learning.pdf}\end{center}
+\captext{\textbf{Figure 2.} \textbf{a}, Batches of $k=12$ shots at $u=0$ for the 16 programs of Table 1, from the same simulation. Bars give one standard deviation across programs. \textbf{b}, Root mean square of the scaled residual in Eq.~\eqref{eq:path} for a round-robin order and $\lambda=\frac12\log m$. We sampled second moments, using 10,000--100,000 paths per size. This procedure does not sample the device's output.}

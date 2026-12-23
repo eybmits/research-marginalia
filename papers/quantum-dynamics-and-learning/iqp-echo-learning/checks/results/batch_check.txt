@@ -1,0 +1,5 @@
+64 program-noise pairs verified by direct measured-basis simulation.
+Maximum absolute deterministic statistic discrepancy 1.28e-13.
+Checked binary intersection relation at moment orders 1 through 6.
+Checked all 512 two-spin programs and the exact covariance kernel.
+Checked the no-fault bound on 56 overlapping fault patterns.

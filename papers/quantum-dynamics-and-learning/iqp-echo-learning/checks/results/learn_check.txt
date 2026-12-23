@@ -1,0 +1,2 @@
+48 comparisons to direct two-pulse density matrices, 2–7 qubits
+Maximum absolute probability error 3e-15

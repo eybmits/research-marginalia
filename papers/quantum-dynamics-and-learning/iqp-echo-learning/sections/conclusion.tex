@@ -1,0 +1,24 @@
+\newpagehead{11 \quad What the comparison means}
+\head{A consequence for device modelling}
+At the transition, a customer receiving a single string could accept fair bits with vanishing TV error. The same approximation to a run of $k$ shots erases a measurable amount of information about the error rate. For example, at $k=m$, the two offsets $-0.4$ and $0.4$ give a limiting TV distance of about $0.319$ between batches. This statement concerns an optimal test with access to the true probabilities. Computing the test efficiently on a classical computer is a separate question.
+
+An echo is easy to simulate once the error rate is known. Its value lies in measuring that unknown rate on the device. Generation is the stage at which the ideal IQP resource enters. The finite guarantee concerns the expected log loss of a visible low-order model. It does not bound the best neural network with latent variables or an unrestricted classical circuit. Only Theorem~5 addresses such generators. It covers training on echo records and relies on the stated hypothesis.
+
+\head{Relation to earlier work}
+The dense ensemble is due to Bremner, Montanaro and Shepherd [1], who adapted the approximate-counting argument of Aaronson and Arkhipov [10] to commuting circuits. Pt\'a\v cek and colleagues [2] test nine classical imitations of IQP circuits, from replacing individual gates by random flips to maximum-entropy models with all interactions up to a fixed order. Theorem~3 proves a finite bound against a class that contains such maximum-entropy models up to order 14. Our angle distribution differs from theirs and our circuits are noisy, so neither result implies the other.
+
+Running a circuit forwards and then backwards to measure its noise is an established method [11,12]. The logarithmic shot count here is specific to our model. It uses the total number of flipped bits and the assumed independent depolarizing faults, which fix the average number of flips per fault. Counting only perfect returns, which occur with probability about $\e^{-4\lambda/5}$, would need polynomially many shots, of order $k^{2/5}$ at the transition.
+
+The roughly $1/F^2$ shots needed to estimate a small fidelity $F$ from ordinary output, and the description of noisy output as a mixture of ideal samples and uniform bits, are known from random circuit sampling [3,13,14,15]. Dalzell and colleagues [3] prove the white-noise approximation for random circuit architectures. Recent work there also identifies a logarithmic expected fault scale [7]. Orthogonality of Pauli paths is central to classical simulation of noisy random circuits [4]. Hangleiter and colleagues [16] analysed the average cross-entropy score and fidelity of related random IQP circuits with noise between the gates.
+
+Our contribution is a bound on the full output distribution of the dense ensemble whose error is small relative to the surviving signal, the crossover for repeated use of one program, and the resulting shot requirements for echo and ordinary calibration. For this ensemble, Theorem~2 proves that the $1/F^2$ scale is a lower limit for every calibration method that uses only ordinary records. We did not find these results in a limited literature search, which does not establish priority.
+
+With constant noise on every qubit, random dense IQP circuits become easy to sample classically [17,18]. We study much weaker noise, with an expected number of faults of order $\log m$ in the whole circuit, so Theorem~5 does not conflict with these results.
+
+The difference between fitting statistics and reproducing a distribution also arises in generative learning [8,9]. We specify the number of records and the measurement access. No conclusion follows about a generic learned circuit, natural classical datasets, correlated drift between shots, calibration-dependent error rates or the cost of fault-tolerant ideal sampling.
+
+\head{Reproduction}
+The scripts, circuit labels and results are in the \code{checks} folder of the \href{https://github.com/eybmits/research-marginalia/tree/main/papers/quantum-dynamics-and-learning/iqp-echo-learning}{study\textquoteright s page in Research Marginalia}. In checks with all 262,144 three-qubit programs, the path and direct density-matrix second moments agreed within $8\times10^{-16}$. The finite proof uses outward rounding independently of those simulations.
+
+\head{Status}
+This is an exploratory study that is no longer being developed. It has not been peer reviewed or tested on hardware, and no human expert has checked the proofs independently. The proofs, code and text were developed with AI assistance (OpenAI Codex). The first draft is dated 21 December 2026. Before publication, the proofs, numbers and references were checked again with AI assistance (Claude).

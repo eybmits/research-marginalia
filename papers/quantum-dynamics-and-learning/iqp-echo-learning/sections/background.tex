@@ -1,0 +1,27 @@
+\newpagehead{1 \quad The task and the transition}
+Let $D=2^m$. Identify each singleton and each unordered pair of $m$ sites with its binary mask $s$. Write $Z_s$ for the corresponding Pauli product. The public program $K$ consists of independent uniform labels $K_s\in\{0,\ldots,7\}$. The ideal circuit prepares $\ket{+}^{\otimes m}$, applies
+\[
+  U_K=\exp\left(\frac{i\pi}{8}\sum_s K_s Z_s\right)
+\]
+and measures every qubit in $X$. Call its output law $p_K$. The hardware splits each gate into two adjacent rotations with half-angle $\alpha_s=K_s\pi/16$. The echo negates all second angles. The schedule, including slots of angle zero, is independent of $K$.
+
+\head{A device with one unknown parameter}
+After each two-qubit pulse the device applies a uniformly chosen nonidentity two-qubit Pauli with probability $p$. All these choices are independent. We take $0\le p\le15/16$. Singles and readout are ideal. This depolarizing channel commutes with any gate on that same pair. Thus each pair of pulses is exactly one net gate followed by an error of total probability
+\[
+   r=2p-\tfrac{16}{15}p^2,\qquad
+   N=\tbinom m2,\qquad \lambda=Nr,\qquad a=(1-r)^N .
+\]
+Indeed the channel multiplies every traceless two-qubit Pauli by $1-16p/15$, which squares on composition. We count effective faults after combining each pair. The quantity $a$ is their no-fault probability. The resulting ordinary shot has law $\Pe$.
+
+\head{Which noise levels matter?}
+Let $U$ denote the uniform law on output strings, $\TV(P,Q)=\|P-Q\|_1/2$, and $\Phi$ the standard normal distribution function. A batch consists of $k$ independent shots of \emph{one} program. Unless noted otherwise $k$ grows at most polynomially in $m$. Limits for a typical program are in probability over $K$.
+
+\textbf{Theorem 1.} For $k\to\infty$ and $\lambda=O(\log m)$, if $\sqrt{k}\,a\to b\in[0,\infty]$, then
+\begin{equation}
+  \boxed{\displaystyle
+  \TV\big(\Pe^{\otimes k},U^{\otimes k}\big)\ \longrightarrow\ 2\Phi(b/2)-1.}
+  \label{eq:profile}
+\end{equation}
+The limit is zero also for $\lambda/\log m\to\infty$. At $\lambda=\tfrac12\log k+u$ with fixed $u$, the argument is $b=\e^{-u}$. At $u=0$ the distance is $0.3829$ even though a single shot converges to uniform.
+
+\textbf{A classical control.} Replace each pulse by its Pauli mask with probability $\sin^2\alpha_s$ [2]. The probabilities ignore the pulse signs. A label $K_s=4$ supplies a fair flip. With probability $1-\exp[-\Omega(m)]$, the fair pairs connect all sites and there is a fair singleton. The first claim follows by summing $\binom mj(7/8)^{j(m-j)}$ over cuts $1\le j\le m/2$. Tree edges span the even strings, and the singleton completes the basis. Extra Pauli faults preserve uniformity. This control is then exactly uniform in both modes, for every $p$.

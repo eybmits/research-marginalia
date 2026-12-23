@@ -1,0 +1,23 @@
+\newpagehead{6 \quad Moments of a typical program}
+Write $T=1+W$ and $v=\E_U W^2$, $g=\E_U W^3$. We give the counting argument because the finite bounds depend on this particular discrete ensemble. The amplitude at $y$ is
+\[
+  D^{-1}\sum_x \chi_y(x)\exp\left(\frac{i\pi}{8}\sum_s K_s\chi_s(x)\right).
+\]
+In $T^j$ use $j$ ket and $j$ bra strings. Each qubit gives a row $z=(x,x')$ of $2j$ bits. Set $\Delta(z)=|x|-|x'|$. Averaging over singleton and pair labels requires
+\[
+    \Delta(z)=0\bmod8,\qquad \Delta(z\wedge w)=0\bmod4
+\]
+for every row and pair of rows. The second follows from the singleton rule and $\Delta(z\oplus w)=\Delta(z)+\Delta(w)-2\Delta(z\wedge w)$. Retained arrays have normalization $2^{-jm}$ and phases of modulus one.
+
+\head{Why permutations dominate}
+Rows span a self-orthogonal binary space of dimension at most $j$. For dimension $j$ this space $V$ is self-dual. For any used row $z$, $f_z(w)=\Delta(z\wedge w)/2\bmod 2$ is defined on $V$. Its polarization is $(z\wedge w)\cdot w'$ modulo two, so it has degree at most two. A nonzero such polynomial is nonzero on at least a quarter of its inputs, by fixing all but the variables of a highest-degree monomial.
+
+If every used row has $f_z=0$ on $V$, polarization and self-duality give closure of $V$ under coordinatewise product. It contains the all-ones vector since every vector is even. This algebra consists of unions of its minimal nonempty sets. They partition the coordinates into $j$ even parts, necessarily pairs. Each pair has one coordinate on either side, since some used row contains it and $f_z$ vanishes on that pair. The bra is therefore a permutation of the ket.
+
+All remaining arrays have a smaller span or omit at least a quarter of their possible rows. There are finitely many spans and witnesses at fixed $j$. Each permutation contributes one for a single output label, up to overlaps of order $2^{-m}$. For several labels, permutations crossing distinct labels sum to zero by character orthogonality when summed over all rows. Thus mixed moments at distinct outputs converge to those of independent unit exponentials. Taking two independent uniform labels gives convergence in probability of the empirical moments of $T$, including $v\to1$ and bounded fourth moment. This also gives $\TV(p_K,U)\to1/\e$ by moment determinacy and uniform integrability.
+
+\head{Finite bounds for 128 sites}
+At orders two and three the strings must agree up to permutation even for deficient spans. At order three the majority in each row is known, and pair products identify rows sharing a minority position. At order two the relative signs suffice. Counting gives $\E v=1-1/D$ and $\E g=2-6/D+4/D^2$. At order four there are at most $\sum_{h=0}^4\binom8h2^{h(8-h)}<2^{24}$ spans by pivot coordinates, and at most 16 choices of witness. For $\E(\E_U T^2)^2$ only four permutations preserve both label groups. The two output averages impose separate row parities. Any crossing permutation satisfying these constraints is in a deficient span, already counted above. Counting full spans directly gives
+\[
+  \E v^2\le 1+2/D+2^{28}(3/4)^m .
+\]

@@ -1,0 +1,51 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,newtxtext,newtxmath,microtype,booktabs,tikz,graphicx,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Markus Baumann},pdftitle={Learning a noisy quantum circuit by reversing pulse signs}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\itshape Learning a noisy quantum circuit}\rhead{\small Exploratory study, not peer reviewed}\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\code}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\arc}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries #1}\par\nopagebreak}
+\newcommand{\sect}[1]{{\LARGE\bfseries #1\par}\vspace{2pt}}
+\newcommand{\newpagehead}[1]{\clearpage\sect{#1}}
+\newcommand{\captext}[1]{\par\vspace{2pt}{\small #1\par}\vspace{4pt}}
+\newcommand{\tr}{\operatorname{tr}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.0pt plus .6pt minus .4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Pe}{P_{K,r}}
+\newcommand{\Va}{\operatorname{Var}}
+\newcommand{\Bern}{\operatorname{Bern}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\thispagestyle{plain}
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/methodology}
+\input{sections/experimental-section}
+\input{sections/paths}
+\input{sections/whiten}
+\input{sections/moments}
+\input{sections/likelihood}
+\input{sections/hardness}
+\input{sections/bounds}
+\input{sections/evaluation}
+\input{sections/conclusion}
+\input{sections/related-work}
+\end{document}

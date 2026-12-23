@@ -1,0 +1,32 @@
+\newpagehead{9 \quad A finite calculation without a state vector}
+For Theorem 3 the only path quantities we need are a lower bound $\mu$ on $\E\1_{\{u\ne0\}}\Gamma$ and an upper bound $M$ on $\E\1_{\{u\ne0\}}\Gamma^2$. The expectation includes the random order. Put $\eta=1-16r/15$. Given a cut of weight $w>0$, set $\ell=m-w$ and $L=\binom{\ell}{2}$. Every gate touching the cut support contributes $\eta$. At outside sites there is a $Z$ exactly when the running parity of the selected crossings is odd. Hence $\Gamma=\eta^{N-X}$ where $X$ counts outside pairs with both running parities zero at their gate.
+
+Assign each pair an independent uniform time on $[0,1]$. At outside site $i$ let $b_i(t)$ indicate zero running parity. The trajectories are independent over outside sites by the path construction. Set $\xi_i=2b_i-1$ and $B(t)=t^w+(1-t)^w$. Uniform even selection gives
+\[
+  \E \xi_i(t)=B(t),\qquad \E \xi_i(t)\xi_i(t')=B(|t-t'|).
+\]
+Indeed a nonempty proper subset has fair parity. Only an interval containing none or all of the $w$ crossings contributes.
+
+Given these trajectories, the outside pair times remain independent. Thus $X$ is a sum of conditionally independent Bernoulli variables of means $P_{ij}=\int_0^1 b_i(t)b_j(t)\,dt$. Write
+\[
+ b=\frac{2}{w+1},\qquad c=\frac{2}{2w+1}+\frac{2}{(2w+1)\binom{2w}{w}}.
+\]
+These are the integrals of $B$ and $B^2$. Expanding the first two moments gives
+\[
+  q=\E P_{ij}=(1+2b+c)/4,\qquad
+  V=\Va P_{ij}=(1+6b+3c+6b^2)/16-q^2 .
+\]
+In the double integral the three terms $B(t),B(t'),B(|t-t'|)$ are pairwise independent for uniform independent times by symmetry modulo one.
+
+\head{Bounds at a fixed cut}
+A lower bound on $\E\Gamma$ is the line through consecutive integer points of $x\mapsto\eta^{N-x}$ bracketing $Lq$, evaluated at $Lq$. This line lies below the function at every integer. To bound the second moment put $d=\eta^{-2}-1$. The outside complete graph splits into $h$ matchings of equal size by round-robin scheduling, $h=\ell-1$ for even $\ell$, $h=\ell$ for odd $\ell$, and $h=1$ if $L=0$. H\"older's inequality over matchings, independence within each, and Taylor's formula give
+\[
+ \E\Gamma^2=\eta^{2N}\E\prod_{i<j\ {\rm outside}}(1+dP_{ij})
+ \le\eta^{2N}\left[(1+dq)^h+\binom h2 d^2(1+d)^{h-2}V\right]^{L/h}.
+\]
+Average with weights $2^{-m}\binom mw$ for $w=1,\ldots,m$. The supplied interval calculation gives
+\[
+   \mu>0.0884386212,\qquad M<0.0078313323,\qquad
+   0.0872684889<a<0.0872684890.
+\]
+Only the public ensemble is averaged. A particular program need not attain these bounds.

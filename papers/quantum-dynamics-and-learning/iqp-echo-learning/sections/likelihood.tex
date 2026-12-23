@@ -1,0 +1,25 @@
+\newpagehead{7 \quad How much can a batch reveal?}
+\textbf{Proof of Theorem 1.} In the regime of Theorem 4, let $V=(H-1)/a$. For a typical program $\|V-W\|_2=o(1)$ and $W$ has bounded fourth moment. Consider $k$ uniform strings $y_j$ and set $Z_k=k^{-1/2}\sum_j W(y_j)$. Under the uniform law $Z_k$ tends to a standard normal. This follows by the triangular-array central limit theorem since $v\to1$ and the fourth moments are bounded. The same statements hold along typical subsequences if the moment bounds are initially in probability.
+
+For $\sqrt k\,a\to b<\infty$ the likelihood ratio $L$ of the ordinary batch against uniform satisfies
+\[
+ \log L=\sum_{j=1}^k\log(1+aV(y_j))
+       =\sqrt k\,a Z_k-\tfrac12 k a^2+o_{\mathbb P}(1).
+\]
+Both $V,W$ are centred. The variance cost of the linear replacement is $ka^2\|V-W\|_2^2$. The quadratic averages differ by $o(1)$ in mean by Cauchy--Schwarz. Also $\max_j |aV(y_j)|\to0$ in probability by the fourth moment of $W$ and the squared replacement error. These facts control the Taylor remainder by the maximum times the sum of squares. Therefore
+\[
+   \TV(\Pe^{\otimes k},U^{\otimes k})
+   =\E_{U^{\otimes k}}(1-L)_+\to\E(1-\e^{bZ-b^2/2})_+=2\Phi(b/2)-1 .
+\]
+If $ka^2\to\infty$, the one-shot distance is $a(1/\e+o(1))$. The affinity $\sum_y\sqrt{P(y)Q(y)}$ is at most $\sqrt{1-\TV^2}$ and multiplies across copies, so the distance tends to one.
+
+For $\lambda\gg\log m$, factor the depolarizing channel at each gate into a weaker one with total rate $C\log m$ over all pairs and a residual channel. This is possible by multiplying Pauli eigenvalues. Fix the residual Pauli pattern and commute it to the end. This changes angle signs and translates the record. The signs preserve the uniform program ensemble modulo eight, and Pauli conjugation preserves the weak channels. By convexity the expected one-shot chi-squared distance to uniform is at most that of the weak experiment, $O(m^{-2C})$ by Theorem 4. Choose $C$ large compared with the polynomial batch size and use the product KL bound.
+
+\head{Necessity in Theorem 2}
+Consistent means that the expected batch TV error tends to zero for every fixed $u$ in the interval. If $t/k$ does not tend to infinity, then $t/k\to s<\infty$ along some subsequence of $m$, on which we may also assume that $t$ is bounded or $t\to\infty$. If $t/\log m$ does not tend to infinity, it is bounded along a subsequence. A consistent learner stays consistent along any subsequence, so it suffices to derive a contradiction there. All limits below are along such a subsequence.
+
+For two offsets $u,u'$ and $t/k\to s<\infty$, both log likelihoods use the same normal variable. Their second moments under uniform are bounded on typical programs since $\E L^2=(1+a^2\|V\|_2^2)^t$. Taking the difference of the likelihoods gives limiting TV
+\[
+  2\Phi\big(\sqrt s\,|\e^{-u}-\e^{-u'}|/2\big)-1 .
+\]
+For bounded $t$ the distance vanishes directly. Thus along this subsequence the TV between the training laws stays bounded below one, while the two target laws remain a fixed distance apart. A consistent generator would distinguish the offsets by proximity of its conditional output law to these two targets, impossible even with unlimited computation. In echo mode, even observing all effective faults gives KL at most $O(t(u-u')^2/\log m)$ by the Bernoulli formula. Along a subsequence on which $t/\log m$ is bounded, choose distinct sufficiently close offsets and apply the same argument. For the fixed-accuracy statement take $u=\frac12$ and $u'=-\frac12$, where the target laws have limiting distance $0.398$. If $t/k\to s$, the larger of the two expected errors is asymptotically at least half the difference between $0.398$ and the limiting training distance, which tends to zero as $s\to0$. \hfill$\square$

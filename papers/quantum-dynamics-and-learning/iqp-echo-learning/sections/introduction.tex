@@ -1,0 +1,24 @@
+\head{Two uses of the same experiment}
+Suppose an experimenter has a short calibration window on a processor. Later a client supplies a circuit and asks for a virtual run of 128 shots on that device. The client knows every gate. What has to be learned is how the hardware changes the joint law of the records. A small error on each shot may change what the client can infer from the whole run.
+
+We study this problem for instantaneous quantum polynomial-time (IQP) circuits [1]. In an ideal circuit all phase gates commute. Faults during those gates need not commute with them. We give the experimenter a choice between observing the usual output and changing the sign of the second half of every rotation. This familiar echo operation turns out to change the number of observations needed to learn the device.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \y/\s/\lab/\out in {1.26/{+}/{Ordinary run}/{Measure the noisy IQP output},0/{-}/{Echo}/{Count residual bit flips}}{
+\node[anchor=east] at (2.18,\y) {\lab};
+\draw[thick,-{Latex[length=2mm]}] (2.42,\y)--(9.25,\y);
+\foreach \x/\tx in {3.5/{+\alpha},6.6/{\s\alpha}}
+{\draw[fill=white] (\x-.74,\y-.35) rectangle (\x+.74,\y+.35);
+\node at (\x,\y) {$\tx$};}
+\foreach \x in {4.99,8.09}
+{\node[draw,circle,fill=white,inner sep=2pt] at (\x,\y) {$\mathcal N$};}
+\node[anchor=west] at (9.42,\y) {\out};}
+\end{tikzpicture}
+\end{center}
+\captext{\textbf{Figure 1.} Each pair rotation uses two equal pulses. The second sign is the only control that changes. Both pulses are noisy in both settings. A model that replaces each rotation by a random Pauli fault with the same flip probability makes identical predictions for the two settings.}
+
+\head{Where interference matters}
+In the echo, amplitudes from the two pulses cancel. A recorded flip can expose an error that would be buried in the ordinary output. In generation, a small coherent contribution survives among nearly uniform records. We prove that the combination of these two effects gives a learnable model for a noisy device. The distinction between learning the error rate and generating the data will be essential throughout.
+
+Our setting is deliberately narrow. The hardware has one unknown error rate. The desired output is a full record from a quantum processor. The classical comparison includes unrestricted computation for the calibration lower bound and a specified family of probability models for the finite generation bound. Neither argument establishes an unconditional speedup for arbitrary classical computation.

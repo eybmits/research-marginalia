@@ -1,0 +1,29 @@
+\newpagehead{4 \quad The effect of faults inside the circuit}
+White-noise approximations for random universal circuits [3] motivate the following estimate. The gates here are diagonal and commute. Their axes never change. The proof uses orthogonality of Pauli paths [4] and the structure of the complete interaction graph.
+
+\textbf{Theorem 4.} Use any fixed order of the single and pair rotations, independent of the labels. After each net gate $g$, allow an independent stochastic Pauli on its support with total nonidentity probability $r_g\le C\log m/m^2$. The full error law is independent of $K$. Allow also independent reporting flips at rates at most $C\log m/m$. In this section $a=\prod_g(1-r_g)$ includes the reporting factors, and $H$ is the resulting density. Then
+\begin{equation}
+  \E_K\|(H-1)/a-W\|_2^2=O_C\big((\log m)^2/m\big).
+  \label{eq:wn}
+\end{equation}
+This includes the ordinary mode of Section~1 when $\lambda=O(\log m)$. Eq.~\eqref{eq:wn} is not claimed for larger $\lambda$, and it fails at $p=15/16$, where $H=1$. For $\lambda\gg\log m$, Section~7 shows only that the output approaches the uniform law. In particular the error in the approximation is small \emph{relative} to the surviving signal. We do not assume that a phase flip can represent every fault.
+
+\head{An exact second-moment identity}
+Use the Walsh characters $\chi_u(y)=(-1)^{u\cdot y}$. The observed moment for mask $u$ is the final expectation of $X_u$. Propagate it backwards. Up to phases, each term is $X_u Z_z$. Start at $z=0$. Reversing a rotation of mask $s$ and angle $\theta_s$ does nothing if $s\cdot u=0$. If $s\cdot u=1$ it branches, retaining $z$ with coefficient $\cos(2\theta_s)$ or adding $s$ with coefficient $i\sin(2\theta_s)$ in the $X_u Z_z$ convention. The initial plus state retains precisely paths returning to $z=0$.
+
+At the noise channel after gate $g$, the mask $z_g$ includes only toggles at later rotations. For a Pauli $P=X_cZ_b$ with probability $r_{gP}$, its commutation sign is $\sigma_{gP}=(-1)^{u\cdot b+z_g\cdot c}$. The attenuation on a path is
+\[
+  \Gamma=\prod_g\gamma_g,\qquad
+  \gamma_g=1-r_g+\sum_{P\ne I}r_{gP}\sigma_{gP}.
+\]
+A reporting flip acts as a final $Z$. Two different paths are orthogonal on averaging over the independent labels, since $\E\sin(2\theta_s)\cos(2\theta_s)=0$. Both squared coefficients average to $1/2$.
+
+For $u\ne0$, all masks with $s\cdot u=1$ span the binary space. They contain each singleton in $u$ and one link from any outside vertex into $u$. Independent fair toggle choices thus close with probability $2^{-m}$. Parseval gives, for any scalar $b_0$,
+\begin{equation}
+ \boxed{\displaystyle
+ \E_K\|H-1-b_0W\|_2^2
+  =\E_{u\ {\rm uniform}}\1_{\{u\ne0\}}\,
+    \E_{\rm closed\mid u}(\Gamma-b_0)^2.}
+ \label{eq:path}
+\end{equation}
+The inner average is uniform over closing choices. For each vertex outside $u$, choose an independent uniform even subset of its links into $u$. The singleton at each inside vertex is then forced. This gives an efficient way to evaluate a mean squared simulation error. It gives no corresponding shortcut for drawing the output string.

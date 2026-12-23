@@ -1,0 +1,26 @@
+\newpagehead{8 \quad What a general classical sampler would imply}
+The finite comparison with low-order models requires no hardness assumption. A statement about arbitrary efficient classical algorithms is different. We state precisely the implication for estimating a normalized probability of an \emph{ideal} circuit.
+
+\textbf{Estimation hypothesis.} No randomized polynomial-time algorithm with an NP oracle can, for all sufficiently large $m$, estimate $T_L(0)=D p_L(0)$ to additive error $0.01$ with success probability at least $2/3$ for each of at least $99\%$ of uniform dense labels $L$. This is an open average-case assumption. The high success requirement excludes fixed guesses that occasionally land close to the answer. We do not derive it from a worst-case lower bound or from the moment calculations.
+
+The hypothesis follows from Conjecture~2 of Bremner, Montanaro and Shepherd [1] if the polynomial hierarchy does not collapse. Their conjecture says that approximating $T_L(0)$ to relative error $1/4+o(1)$ is \#P-hard on any $1/24$ fraction of the labels. Additive error $0.01$ is relative error at most $1/4$ whenever $T_L(0)\ge0.04$. Since $\E T=1$ and $\E T^2\le3$ [1], the Paley--Zygmund inequality gives this for at least $0.96^2/3>0.30$ of the labels. After removing the $1\%$ of labels on which the algorithm may fail, more than the fraction $1/24$ remains. The conjecture itself is open.
+
+\textbf{Theorem 5.} Under this hypothesis there is no polynomial-time classical learner and generator achieving vanishing mean batch TV error in Theorem 2, even with known $u=0$, polynomially many echo records and the public program. Here take $k=m$ for definiteness. The model may correlate all outputs and use hidden variables. The theorem covers classical algorithms whose only device data are echo records, which can be synthesized classically at known rate. Learners that also receive ordinary records of a noisy IQP program are not covered, since the proof gives no classical way to synthesize those records.
+
+\textbf{Proof.} With known rate one can synthesize the training data by independent pair flips in classical polynomial time. Probabilities can be rounded with arbitrarily small inverse-polynomial joint error. Average the trained generator over training and internal randomness. By convexity it gives a classical sampler of a law $Q_K$ with $\ep=\E_K\TV(P,Q_K)=o(1)$ for $P=\Pe^{\otimes k}$.
+
+For prefix $s$ before shot $i$, denote the sampler's conditional next-shot law by $q_{i,s}$. Use the subprobability
+\[
+  w_K(i,s)=\min(P_{<i}(s),Q_{K,<i}(s))/k .
+\]
+Its mean mass is at least $1-\ep$. For affinity $F$, telescoping successive prefix affinities gives
+\[
+ \sum_{i,s}\sqrt{P_{<i}(s)Q_{K,<i}(s)}(1-F(\Pe,q_{i,s}))=1-F(P,Q_K).
+\]
+Since $\TV^2\le2(1-F)$, the mean $w$-weighted squared one-shot TV is at most $2\ep/k$.
+
+Given $L$, draw $y$ uniformly and subtract $4y$ from its singleton labels modulo eight to get $K$. For uniform $L$ the pair $(K,y)$ is independent uniform, and $T_L(0)=T_K(y)$. Sample $i$ uniformly and a prefix using $Q_K$. This sampling law dominates $w_K$. The putative estimate $1+(Dq_{i,s}(y)-1)/a$ has integrated absolute error under $w$ at most
+\[
+   2\sqrt{2\ep/(ka^2)}+\E_K\|(H-1)/a-W\|_2=o(1).
+\]
+The two prefix probabilities $Q_K(s,y)$ and $Q_K(s)$ are fractions of random seeds. Stockmeyer's theorem [5] gives relative precision $m^{-3}$ with an NP oracle and failure $o(1)$. Zero numerators can be recognized, and the sampled denominator is positive. Taking the ratio adds at most $4m^{-3}/a$ in integrated error on success, since $\E_y Dq_{i,s}(y)=1$. Missing prefix mass is $o(1)$. Markov's inequality first over all randomness and then over labels contradicts the hypothesis. \hfill$\square$

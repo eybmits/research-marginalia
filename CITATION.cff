@@ -43,6 +43,17 @@ references:
     url: "https://github.com/eybmits/research-marginalia/releases/tag/noisy-quantum-memory-v1.0"
     notes: "Not peer reviewed"
   - type: generic
+    title: "Learning a noisy quantum circuit by reversing pulse signs"
+    authors:
+      - family-names: Baumann
+        given-names: Markus
+    collection-title: "Research Marginalia"
+    version: "1.0"
+    date-published: 2026-12-23
+    year: 2026
+    url: "https://github.com/eybmits/research-marginalia/releases/tag/iqp-echo-learning-v1.0"
+    notes: "Not peer reviewed"
+  - type: generic
     title: "Exponential suppression of logical errors by changing surface-code stabilizer signs"
     authors:
       - family-names: Baumann

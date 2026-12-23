@@ -1,0 +1,29 @@
+\newpagehead{10 \quad Proof of the finite separation}
+\head{The learned generator}
+The probability generating function of one echo weight is
+\[
+  G(z)=\sum_{w=0}^m\binom mw
+    \left(\frac{1+z}{2}\right)^{m-w}\left(\frac{1-z}{2}\right)^w
+    \eta^{N-\binom{m-w}{2}} .
+\]
+Expand $z^{|y|}$ into characters. Each pair touching the character support attenuates it by $\eta$. For $z=1-15/(16t)$ the uncapped estimate $b=z^B$ has moments $b_j=G(z^j)^t$. These are independent of program and order. The mean square residual in Eq.~\eqref{eq:path} is quadratic in the mixture weight. Its minimizer is at most $\sqrt{M/(1-1/D)}<2/\sqrt{k}$. Clipping at this cap can only reduce the average residual. Since the cap is below $1/4$ here, the expected batch relative entropy is at most
+\[
+     \frac{4k}{3}\left[M-2\mu b_1+(1-1/D)b_2\right]<0.008054.
+\]
+Also $kb_1<11.736$. Pinsker's inequality gives the TV assertion.
+
+\head{What a degree-14 log probability can fit}
+Let $h$ be the sum of squared nonconstant Walsh moments of $\Pe$ through weight 14. The fixed-$u$ path calculation bounds each expected square by $1/D$, since $|\Gamma|\le1$. Set $\sigma_0=2^{-21}$. Except on a set of probability
+\[
+   \delta\le\frac{32k}{D\sigma_0^2}\sum_{j=1}^{14}\binom mj<0.000105,
+\]
+we have $h\le\sigma_0^2/(32k)$. The corresponding squared projection of the batch density is then at most $(1+h)^k-1\le\sigma_0^2/16$.
+
+Write the model's log density relative to uniform as $F-\log\E\exp F$, with $F$ centred under uniform and $\|F\|_2=\sigma$. Boolean hypercontractivity [6] gives $\E|F|^3\le2^{21}\sigma^3$. For $\sigma\le\sigma_0$, the cubic Taylor lower bound on the exponential gives $\log\E\exp F\ge\sigma^2/4$. For larger $\sigma$, convexity along rays gives at least $\sigma\sigma_0/4$. The linear contribution under the target is at most $\sigma\sigma_0/4$ on good programs. Thus the improvement over uniform in expected log score is at most $\sigma_0^2/16$ there.
+
+Finally use $\KL(\Pe\|U)\ge\E_{\Pe}\log(1+aW)$. The cubic Taylor lower bound on $(1+x)\log(1+x)$ and $|\log(1+aW)|\le a|W|/(1-a)$ yield
+\[
+ \KL(\Pe\|U)\ge a^2 v/2-a^3g/6-
+       \frac{a\sqrt v}{1-a}\|H-1-aW\|_2 .
+\]
+On averaging with the good-set indicator, the retained $v$ is at least $1-1/D-\sqrt{\delta\E v^2}$ and the retained $g$ at most $2+\delta$ since $g\ge-1$. Bound the last term by Cauchy--Schwarz and Eq.~\eqref{eq:path}. Multiplying by $k$, subtracting the possible improvement and using nonnegativity on the excluded set gives a lower bound above $0.4129$ nats. The integer interval calculation is in \code{dense/certificate.py}. \hfill$\square$

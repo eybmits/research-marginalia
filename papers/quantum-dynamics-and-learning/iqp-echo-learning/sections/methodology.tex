@@ -1,0 +1,32 @@
+\newpagehead{2 \quad From calibration to fresh samples}
+Take $k=\lceil m^{2c}\rceil$ for fixed $c>0$ and let $\lambda=\tfrac12\log k+u$, $|u|\le1/2$. An unknown $u$ is common to the device. Training gives $t$ records from a fixed public random program. A new public program, drawn independently from the same ensemble, specifies the requested batch. At generation time the learner has no access to the original device. We evaluate the law of the whole new batch conditional on training, averaging its distance over the training data and programs. Allowing the same random program again gives the same conclusions.
+
+\head{The echo learner}
+In each echo the net rotations vanish. If a pair fault occurs, its reported flip mask is $00,01,10,11$ with respective probabilities $3,4,4,4$ divided by 15. The final string is the binary sum of these masks. Let $B$ be the sum of the $t$ recorded Hamming weights. Set
+\begin{equation}
+ \widehat a=\min\left\{1,\frac{2}{\sqrt{k}},
+                \left(1-\frac{15}{16t}\right)^B\right\}.
+ \label{eq:rule}
+\end{equation}
+On each requested shot independently, run the ideal IQP circuit with probability $\widehat a$. Otherwise return fair bits. Denote the one-shot generator by $J_{\widehat a}=(1-\widehat a)U+\widehat a\,p_K$.
+
+\textbf{Theorem 2.} The expected batch TV error tends to zero when $t/\log m\to\infty$. The mean number of ideal circuit calls is $(\e^{-u}+o(1))\sqrt k$. Consistent learning over the interval of $u$ requires $t/\log m\to\infty$ even in echo mode. With ordinary training records alone it requires $t/k\to\infty$, even with unlimited computation. These are sample bounds for the stated measurements.
+
+At fixed accuracy the same estimates give the following. For every $\epsilon>0$ there is $C(\epsilon)=O(\epsilon^{-2})$ such that $t\ge C(\epsilon)\log m$ echo shots give expected batch TV error at most $\epsilon$ for all large $m$. For every fixed $\epsilon<0.198$, ordinary records require $t\ge c(\epsilon)k$ with $c(\epsilon)>0$, which is polynomial in $m$.
+
+\textbf{Proof of sufficiency.} Before XOR cancellations the number of flipped endpoints per echo has mean $16\lambda/15$ and variance at most $24\lambda/15$. The lost weight is at most twice the number of pairs of flips at common endpoints. Its expectation is $O(m^3r^2)=O(\lambda^2/m)$. Hence
+\[
+ \E\left|\frac{15 B}{16t}-\lambda\right|=O\left(\sqrt{\lambda/t}+\lambda^2/m\right).
+\]
+Expanding the logarithm in Eq.~\eqref{eq:rule} adds $O_{\mathbb P}(\lambda/t)$, and $\log a=-\lambda+o(1)$. The cap is above the true scale. Thus $\widehat a/a\to1$ in probability. Boundedness of $\sqrt{k}\,\widehat a$ gives the call count.
+
+Use densities relative to $U$, and set $W=Dp_K-1$, $H=D\Pe$. Sections 4--6 prove
+\[
+    \|H-1-a W\|_2=o_{\mathbb P}(a),\qquad \|W\|_2=1+o_{\mathbb P}(1).
+\]
+Here and below $\|\cdot\|_2$ averages over uniform strings. Since $DJ_{\widehat a}\ge1-\widehat a$,
+\[
+ \KL(\Pe^{\otimes k}\|J_{\widehat a}^{\otimes k})
+ \le \frac{k}{1-\widehat a}\|H-1-\widehat a W\|_2^2=o_{\mathbb P}(1).
+\]
+We used additivity and the upper bound by chi-squared divergence. Pinsker's inequality and bounded TV finish the proof. If $t=C\log m$, then $\log(\widehat a/a)=O_{\mathbb P}(C^{-1/2})$ and the divergence bound becomes $O(1/C)+o_{\mathbb P}(1)$. Section~7 gives the matching necessity statements.

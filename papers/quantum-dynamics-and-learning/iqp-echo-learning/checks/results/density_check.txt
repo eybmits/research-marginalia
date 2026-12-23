@@ -1,0 +1,20 @@
+m=2 512 angle programs, mixed noise
+  ideal variance, scaled cross moment, scaled variance, scaled squared residual
+  path       0.75 0.688009133526 0.63569661492 0.00967834786852
+  density    0.75 0.688009133526 0.63569661492 0.00967834786852
+  max error 2.22e-16
+m=2 512 angle programs, depolarizing noise
+  ideal variance, scaled cross moment, scaled variance, scaled squared residual
+  path       0.75 0.723480289048 0.697898304855 0.000937726758617
+  density    0.75 0.723480289048 0.697898304855 0.000937726758617
+  max error 3.33e-16
+m=3 262,144 angle programs, mixed noise
+  ideal variance, scaled cross moment, scaled variance, scaled squared residual
+  path       0.875 0.830712460107 0.867841263721 0.0814163435074
+  density    0.875 0.830712460107 0.867841263721 0.0814163435074
+  max error 3.33e-16
+m=3 262,144 angle programs, depolarizing noise
+  ideal variance, scaled cross moment, scaled variance, scaled squared residual
+  path       0.875 0.923355961007 0.985917392017 0.0142054700032
+  density    0.875 0.923355961007 0.985917392017 0.0142054700032
+  max error 7.77e-16
