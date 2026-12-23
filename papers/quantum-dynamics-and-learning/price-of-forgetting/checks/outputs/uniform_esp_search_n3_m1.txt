@@ -1,0 +1,4 @@
+n=3 m=1 u=2: 60000 random reservoirs, 59308 with T*=inf, 692 with finite T*
+ T*   count  max #pure sign-free states   log2  window bound 2^T*
+  2     320                           4   2.00                  4
+  3     372                           5   2.32                  8

@@ -1,0 +1,7 @@
+u=2 k=2: 200 random cuts, 0 failures
+u=3 k=2: 200 random cuts, 0 failures
+u=3 k=3: 200 random cuts, 0 failures
+u=4 k=2: 200 random cuts, 0 failures
+u=4 k=3: 200 random cuts, 0 failures
+u=5 k=2: 200 random cuts, 0 failures
+total: 1200 cuts, 0 failures

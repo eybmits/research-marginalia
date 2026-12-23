@@ -1,0 +1,612 @@
+% Compile with: pdflatex paper && bibtex paper && pdflatex paper && pdflatex paper   (needs revtex4-2)
+\documentclass[aps,pra,reprint,superscriptaddress,amsmath,amssymb,longbibliography]{revtex4-2}
+\usepackage{amsthm}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{pdftitle={The price of forgetting: quantum memory advantage in reservoirs with fading memory},pdfauthor={Markus Baumann}}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-}% allow URL breaks at hyphens
+\Urlmuskip=0mu plus 1mu
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\Tstar}{T^{\ast}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Lam}{\Lambda^{2}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\renewcommand{\labelitemi}{$\bullet$}% math bullet avoids a bitmap text-companion glyph
+
+\begin{document}
+
+\title{The price of forgetting: quantum memory advantage in reservoirs with fading memory}
+
+\author{Markus Baumann}
+\affiliation{Quantum Applications and Research Laboratory (QAR-Lab), Ludwig-Maximilians-Universit\"at M\"unchen, Oettingenstra{\ss}e 67, 80538 M\"unchen, Germany}
+
+\date{19 December 2026}
+
+\begin{abstract}
+Quantum reservoir computing requires a fading memory: the reservoir must forget its initial state. Quantum memory advantages rely on information being kept coherently. We ask how much advantage survives forgetting when the reservoir is read out shot by shot. If every input word of length $\Tstar$ and every measurement record leave the reservoir in a state that does not depend on its initial state, then the last $\Tstar$ inputs and outcomes determine its state, so its memory advantage is at most $(b+m)\Tstar$ bits for $b$ input and $m$ output bits per step; at fixed dimension $d$, such forgetting takes at most $d(d-1)/2$ steps. Stabilizer reservoirs with $u$ memory qubits that forget in this sense never need more than $u(u+3)/2+1.26$ classical bits. A conjugate-coding delay line forgets after $u$ steps, the minimum, yet every exact classical simulator needs $2u$ bits, and simulators with deterministic updates need $u\log_2 6$ bits even approximately, because stabilizer statistics differ in total variation by $0$ or at least $1/2$. Scrambling stabilizer dynamics, by contrast, purifies the memory only after a time exponential in $u$. A non-stabilizer reservoir built from the streaming algorithm for Boolean hidden matching does exponentially better: with $2l+3$ memory qubits it forgets after $2^{l+1}+l$ steps, and for each partial-matching instance in its input one measured bit reports the answer with probability $1/2$. Every classical machine that reproduces the law of that bit to within total variation $1/4-\delta$ needs $\Omega(2^{l/2})$ bits for fixed $\delta>0$. Whether uniform forgetting caps every stabilizer reservoir with a fixed alphabet at a constant-factor advantage remains open; we recast the question in terms of subsystem codes and give evidence for up to five memory qubits.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+Reservoir computing processes time series with a fixed dynamical system driven by the inputs and a trained readout~\cite{Jaeger2001,Jaeger2004}. The reservoir is useful only if its state is eventually determined by the inputs rather than by its initial condition. This echo state or fading memory property~\cite{Jaeger2001,Boyd1985,Grigoryeva2018} is what makes a reservoir a well-defined function of its input history. Quantum reservoir computing (QRC) replaces the classical system by interacting qubits~\cite{Fujii2017,Mujal2021,MartinezPena2023}, and online implementations read the reservoir out by measurements at every time step~\cite{Mujal2023,Yasuda2023,Hu2024,MorguiSancho2026}. In the single-shot setting each step produces one measurement record rather than an expectation value~\cite{RecioArmengol2025}.
+
+Quantum systems can store sequential information more compactly than classical ones. Quantum models of stochastic processes need less memory than the best classical models, with unbounded separations for suitable processes~\cite{Garner2017,Elliott2020}; quantum sequence models have provable memory separations from classical recurrent models~\cite{Anschuetz2023,Anschuetz2026}; and quantum agents classify streams online with bounded memory where classical agents need unbounded memory~\cite{Ng2026}. Related separations are known for quantum finite automata and streaming algorithms~\cite{Ambainis1998,Nayak1999,BarYossef2004,LeGall2006,GKKRW2008,Kallaugher2023,Prakash2026}, and the memory cost of simulating contextual measurement sequences has been quantified~\cite{Kleinmann2011,Budroni2019,Trandafir2025}. In all of these the quantum memory is designed for the task and keeps information coherently. In Ref.~\cite{Ng2026}, for instance, the agent evolves unitarily and is reset only when a delimiter symbol arrives.
+
+The two requirements pull in opposite directions. A reservoir must forget, while a memory advantage needs coherence that is retained. This raises a basic question that, to our knowledge, has not been settled: \emph{how large can the memory advantage of a reservoir be if the reservoir forgets its initial state on every input sequence?} With single-shot readout, what has to be forgotten is the state conditioned on the measurement record, and the natural yardstick is the memory that a classical device needs to reproduce the reservoir's input--output process.
+
+Our results are as follows. A reservoir that forgets within $\Tstar$ steps on every input word and every record can be simulated exactly by storing its last $\Tstar$ inputs and outcomes, and its whole history during the first $\Tstar$ steps, so its advantage is bounded by the forgetting window (Theorem~\ref{thm:window}). A reservoir of fixed dimension $d$ with this property forgets within $d(d-1)/2$ steps, so its advantage at fixed size is bounded (Proposition~\ref{prop:finite}, Corollary~\ref{cor:fixed}). For stabilizer reservoirs the window bound sharpens to $u+b\Tstar$ bits, where $u$ is the number of unmeasured qubits (Theorem~\ref{thm:stabwindow}). Random stabilizer reservoirs fare poorly. Periodic inputs give a simple necessary condition for uniform forgetting (Proposition~\ref{prop:periodic}, essentially due to Ha and Huse~\cite{HaHuse2026}), which more than $97\%$ of the small random circuits we sampled violate, and scrambling dynamics with a fresh random Clifford unitary at every step purifies the memory only after a time of order $2^u$ (Proposition~\ref{prop:scrambling}, known up to constants~\cite{Fidkowski2021}). Our stabilizer construction is a conjugate-coding delay line in which the input acts only on the reinitialized qubit, where it selects both the prepared state and the measurement basis. It forgets after exactly $u$ steps, the minimum for one measured qubit per step, and every exact classical simulator needs $2u$ bits of memory for its $u$ memory qubits (Theorem~\ref{thm:delay}). Stabilizer statistics are rigid: two record distributions differ in total variation by $0$ or by at least $1/2$. Simulators with deterministic memory updates therefore need $u\log_2 6$ bits even if they may err slightly (Lemma~\ref{lem:rigid}, Corollary~\ref{cor:approx}). A non-stabilizer counter reservoir shows that this robustness is special. Its exact memory cost is exponential in $n$, but an approximate simulator needs only $O(n)$ bits (Proposition~\ref{prop:counter}). Non-stabilizer reservoirs can do exponentially better. We cast the streaming algorithm of Gavinsky \emph{et al.} for a variant of Boolean hidden matching~\cite{GKKRW2008} as a reservoir with $2l+3$ memory qubits that forgets uniformly after $2^{l+1}+l$ steps. For each instance in its input stream, one measured bit reports the answer with probability $1/2$ and is $0$ otherwise. Every classical machine that reproduces the law of that bit to within total variation $1/4-\delta$ needs at least $2\gamma\delta\,2^{l/2}-\log_2(2/\delta)$ bits, with a universal constant $\gamma$, that is, $\Omega(2^{l/2})$ bits for fixed $\delta$ (Theorem~\ref{thm:hm}). Its classical cost thus grows like the square root of the forgetting time and exponentially in its size, whereas that of stabilizer reservoirs that forget uniformly grows at most quadratically in their size (Corollary~\ref{cor:magic}). Finally, we formulate the question whether uniform forgetting limits every stabilizer reservoir with a fixed alphabet to a constant-factor advantage (Conjecture~\ref{conj:A}), recast it in terms of subsystem codes, and report exhaustive and search evidence for up to five unmeasured qubits.
+
+The scope is narrow by design. For stabilizer reservoirs the process to be reproduced is the reservoir's own input--output process; this is the emulation question that also underlies the comparison of reservoirs with window-based models~\cite{BaumannQELM2026}. The hidden-matching reservoir answers a task defined independently of the device, but it is designed for that task; we do not show that an untrained reservoir has a memory advantage. We treat noiseless reservoirs, and our forgetting notion conditions on the measurement record; Secs.~\ref{sec:delay} and~\ref{sec:magic} discuss how it relates to forgetting of the unconditioned state.
+
+The paper is organized as follows. Section~\ref{sec:setting} defines reservoirs with single-shot readout, uniform forgetting and memory. Section~\ref{sec:window} proves the window bound and its fixed-size consequence. Section~\ref{sec:stabilizer} treats stabilizer reservoirs, Sec.~\ref{sec:delay} the delay line, Sec.~\ref{sec:approx} approximate simulation, and Sec.~\ref{sec:magic} the hidden-matching reservoir. Section~\ref{sec:open} formulates the open problem and Sec.~\ref{sec:discussion} discusses the results.
+
+%=====================================================================
+\section{Setting}\label{sec:setting}
+%=====================================================================
+
+\subsection{Reservoirs read out shot by shot}
+
+\begin{definition}[Reservoir with single-shot readout]\label{def:reservoir}
+A reservoir acts on a memory system of dimension $d$. It has a finite input alphabet $A$ with $k=|A|$ letters, $b=\log_2 k$, and outcomes $o\in\{0,1\}^m$. For each letter $a$ it applies an instrument with one Kraus operator $K_{a,o}$ per outcome, $\sum_o K_{a,o}^\dagger K_{a,o}=\mathbb{1}$. Given the state $\rho$, the letter $a$ produces outcome $o$ with probability $\tr(K_{a,o}\rho K_{a,o}^\dagger)$, and the state becomes $K_{a,o}\rho K_{a,o}^\dagger$ up to normalization.
+\end{definition}
+
+For a word $w=a_1\cdots a_T$ and a record $r=o_1\cdots o_T$ we write $K_{w,r}=K_{a_T,o_T}\cdots K_{a_1,o_1}$. The standard qubit realization reinitializes $m$ input and readout qubits $Q$ at every step~\cite{Fujii2017,Mujal2023,Yasuda2023,Hu2024}. The reservoir has $n$ qubits; at each step the qubits in $Q$ are reset to $\ket{0}$, a unitary $U_a$ acts on all $n$ qubits, and $Q$ is measured in the computational basis. Preparing input-dependent states on $Q$ is included, since it can be absorbed into $U_a$. The memory consists of the $u=n-m$ qubits outside $Q$, so $d=2^u$ and
+\begin{equation}\label{eq:kraus}
+K_{a,o}=\big(\bra{o}_Q\otimes\mathbb{1}\big)\,U_a\,\big(\ket{0\cdots0}_Q\otimes\mathbb{1}\big).
+\end{equation}
+We call this the \emph{reset form}. In the \emph{closed form} the qubits in $Q$ are not reset; they keep their measured value $\ket{o}$ into the next step, so $d=2^n$ and $K_{a,o}=(\ket{o}\!\bra{o}_Q\otimes\mathbb{1})U_a$.
+
+\subsection{Uniform forgetting}
+
+\begin{definition}[Forgetting time]\label{def:forget}
+A word $w$ is \emph{synchronizing} if $\rk K_{w,r}\le 1$ for every record $r$. The \emph{forgetting time} $\Tstar$ is the least $T$ such that every word of length $T$ is synchronizing, and $\Tstar=\infty$ if there is no such $T$.
+\end{definition}
+
+A rank-one Kraus operator $K=\ket{\psi}\!\bra{\phi}$ maps every initial state with $\bra{\phi}\rho\ket{\phi}>0$ to $\ket{\psi}$. Conversely, if $\rk K\ge 2$, two initial states lead to different conditional states. Hence $w$ is synchronizing if and only if, for every record of positive probability, the conditional state after $w$ does not depend on the initial state. A word that contains a synchronizing factor is synchronizing, so every word longer than $\Tstar$ synchronizes. We call $\Tstar<\infty$ the \emph{uniform echo state property}: whatever the input sequence and whatever the record, the reservoir has forgotten its initial state after $\Tstar$ steps.
+
+Two remarks place this definition. First, forgetting cannot be faster than the readout allows. Since $\sum_r K_{w,r}^\dagger K_{w,r}=\mathbb{1}$, the ranks of the $2^{m|w|}$ Kraus operators of a word sum to at least $d$, so
+\begin{equation}\label{eq:lowerT}
+\Tstar\ \ge\ \frac{\log_2 d}{m},
+\end{equation}
+that is, $\Tstar\ge u/m$ in the reset form. Second, the definition conditions on the record. It implies that the conditional law of future outcomes, given the whole past, depends only on the last $\Tstar$ inputs and outcomes. It does not imply that the \emph{unconditioned} state forgets, because the record can carry information forward; Remark~\ref{rem:closed} gives an example. Echo state criteria for monitored QRC based on contractivity of the averaged dynamics~\cite{MorguiSancho2026,MartinezPena2023} concern this unconditioned state. The delay line of Sec.~\ref{sec:delay} satisfies both notions, the hidden-matching reservoir of Sec.~\ref{sec:magic} only the conditioned one (Remark~\ref{rem:clock}).
+
+\subsection{Memory of the input--output process}
+
+A reservoir with $\Tstar<\infty$ defines, for every past of length at least $\Tstar$, a law of future outcomes given future inputs that does not depend on the initial state.
+
+\begin{definition}[Causal states and memory]\label{def:memory}
+Call an input word $w$ with a record $r$ such that $K_{w,r}\neq0$ a \emph{history}. Two histories of length at least $\Tstar$ are \emph{equivalent} if they induce the same conditional law of future records for every future input word. The equivalence classes are the \emph{causal states}~\cite{Crutchfield1989,Shalizi2001,Barnett2015}. The \emph{memory} is $M=\log_2(\text{number of causal states})$.
+\end{definition}
+
+A \emph{classical simulator} has a finite memory set $\mathcal{M}$. On input $a$ in memory state $\mu$, it emits $o$ and moves to $\mu'$ with probability $P(o,\mu'|\mu,a)$. It is \emph{exact for} an initial state $\rho_0$ of the reservoir if it reproduces the joint law of records for every input word when the reservoir starts in $\rho_0$. It has \emph{deterministic updates} if it starts in a fixed state and $\mu'$ is a function of $(\mu,a,o)$.
+
+\begin{lemma}[Standard]\label{lem:unifilar}
+A classical simulator with deterministic updates that is exact for an initial state of full rank has at least $2^M$ memory states.
+\end{lemma}
+
+\begin{proof}
+From a state of full rank every history of Definition~\ref{def:memory} has positive probability. After such a history $h$ the simulator is in a state $\mu(h)$ that is a function of $h$, and its conditional law of the future depends only on $\mu(h)$. Exactness makes this law equal to the reservoir's. Histories in different causal states must therefore reach different memory states.
+\end{proof}
+
+The rank condition matters. A reservoir with one memory qubit that copies it into the readout at every step has $\Tstar=1$ and two causal states, but from the initial state $\ket{0}$ it always outputs $0$, which a simulator with a single memory state reproduces. Simulators with randomized updates can need fewer states, and Sec.~\ref{sec:delay} gives an example. For them we bound the entropy of the memory instead. The reservoir itself carries its past in $\log_2 d$ qubits, which is $u$ qubits in the reset form. The \emph{excess} $M-u$ measures how much more memory a deterministic-update simulator needs than the reservoir has qubits.
+
+%=====================================================================
+\section{The forgetting window bounds the advantage}\label{sec:window}
+%=====================================================================
+
+\begin{theorem}[Window bound]\label{thm:window}
+A reservoir with forgetting time $\Tstar<\infty$ has at most $(k2^m)^{\Tstar}$ causal states, so $M\le(b+m)\Tstar$. A classical simulator that stores the whole history during the first $\Tstar$ steps and the last $\Tstar$ inputs and outcomes afterwards updates deterministically, is exact for every initial state, and has fewer than $2(k2^m)^{\Tstar}$ memory states.
+\end{theorem}
+
+\begin{proof}
+Let $h$ be a history whose last $\Tstar$ steps are $(v,s)$. Then $K_{h}=K_{v,s}K'$ with $K_{v,s}=\ket{\psi_{v,s}}\!\bra{\phi_{v,s}}$ of rank one. The conditional state after $h$ is $\ket{\psi_{v,s}}$, whatever the earlier history and the initial state. The law of the future depends only on this state, hence only on $(v,s)$, which takes at most $(k2^m)^{\Tstar}$ values. A simulator that stores $(v,s)$ can compute $\ket{\psi_{v,s}}$, sample the next outcome from it, and update $(v,s)$. During the first $\Tstar$ steps it stores the history $h$ instead and samples from the conditional state $K_h\rho_0K_h^\dagger/\tr(K_h\rho_0K_h^\dagger)$. Together there are $\sum_{j=0}^{\Tstar}(k2^m)^j<2(k2^m)^{\Tstar}$ memory states.
+\end{proof}
+
+A memory advantage of $\Delta$ bits over the reservoir's $\log_2 d$ qubits thus requires $\Tstar\ge(\Delta+\log_2 d)/(b+m)$. The theorem is the single-shot counterpart of the observation that a window of recent inputs can replace a reservoir whose dependence on older inputs fades uniformly~\cite{BaumannQELM2026}. Here the window must contain the outcomes too, because the conditional state depends on them.
+
+How long can uniform forgetting take? For a fixed dimension the answer is finite.
+
+\begin{proposition}[Forgetting time at fixed dimension]\label{prop:finite}
+If a reservoir on a $d$-dimensional memory has $\Tstar<\infty$, then $\Tstar\le d(d-1)/2$.
+\end{proposition}
+
+\begin{proof}
+A matrix $K$ has rank at most one if and only if its second exterior power $\Lam K$ vanishes, and $\Lam(KL)=\Lam K\,\Lam L$. If every word of length $\Tstar$ synchronizes, every product of $\Tstar$ matrices from $\mathcal{S}=\{\Lam K_{a,o}\}$ vanishes. The semigroup generated by $\mathcal{S}$ therefore consists of nilpotent matrices. By Levitzki's theorem~\cite{Radjavi2000} it is simultaneously triangularizable with zero diagonal. Every product of $\dim\Lam\mathbb{C}^d=d(d-1)/2$ of its elements then vanishes.
+\end{proof}
+
+\begin{corollary}[Bounded advantage at fixed size]\label{cor:fixed}
+A reservoir on a $d$-dimensional memory with $\Tstar<\infty$ has $M\le(b+m)\,d(d-1)/2$.
+\end{corollary}
+
+At fixed dimension and alphabet the classical cost of a uniformly forgetting reservoir is therefore bounded. A process with infinitely many causal states cannot be produced by such a reservoir. The unbounded separations at fixed quantum dimension~\cite{Garner2017,Elliott2020,Ng2026}, and the qubit that replaces arbitrarily many classical bits in a sequential protocol~\cite{Galvao2003}, all use memories that keep some information forever on some input sequence. A memory advantage that grows with the system size under the uniform echo state property needs a forgetting time that grows with the size, by Theorem~\ref{thm:window} at least linearly in the advantage. The bound of Proposition~\ref{prop:finite} grows like $4^u/2$, which is too weak to constrain this growth; the question is how $M$ scales with $u$ when $\Tstar$ is polynomial in $u$.
+
+
+%=====================================================================
+\section{Stabilizer reservoirs}\label{sec:stabilizer}
+%=====================================================================
+
+A \emph{stabilizer reservoir} is a reservoir in reset form whose unitaries $U_a=C_a$ are Clifford unitaries. From a stabilizer initial state all its conditional states are stabilizer states, and the part of the dynamics that decides forgetting does not involve signs.
+
+\subsection{Sign-free dynamics}
+
+Let $W=\F^{2u}$ be the space of Pauli operators on the memory up to phase, with the symplectic form $\omega$ that records commutation. A stabilizer state on the memory is described, up to the signs of its stabilizers, by an isotropic subspace $H\subseteq W$, its \emph{sign-free stabilizer group}. It has rank $2^{u-\dim H}$ and is pure if and only if $\dim H=u$, that is, if $H$ is Lagrangian. Let $Z_Q$ be the span of the $Z$ operators on $Q$. A step with letter $a$ resets $Q$, which gives the group $Z_Q\oplus H$, applies $C_a$, and measures $Z$ on $Q$. The update rule for Pauli measurements~\cite{Gottesman1997,Aaronson2004} replaces $C_a(Z_Q\oplus H)$ by its elements that commute with $Z_Q$, plus $Z_Q$. The result is $Z_Q\oplus R_a(H)$, where $R_a(H)=\{y:(x,y)\in R_a\text{ for some }x\in H\}$ and
+\begin{equation}\label{eq:relation}
+R_a=\big\{(x,y)\in W\oplus W:\ C_a(Z_Q\oplus x)\cap(Z_Q\oplus y)\neq\emptyset\big\}.
+\end{equation}
+Here $Z_Q\oplus x$ denotes the coset $\{z\oplus x:z\in Z_Q\}$ in $\F^{2n}$. The set $R_a$ is a Lagrangian subspace of $W\oplus W$ with the form $\omega\oplus\omega$ (Appendix~\ref{app:relations}); such Lagrangian relations are the sign-free content of stabilizer operations~\cite{Comfort2021}. For a word $w=a_1\cdots a_T$ the sign-free state after $w$ is $R_w(H)$ with the composed relation $R_w=R_{a_T}\circ\cdots\circ R_{a_1}$. We write
+\begin{equation}
+\begin{gathered}
+\mathcal{K}_w=\{x:(x,0)\in R_w\},\\
+I_w=R_w(0)=\{y:(0,y)\in R_w\}.
+\end{gathered}
+\end{equation}
+Both are isotropic and $\dim \mathcal{K}_w=\dim I_w$ (Appendix~\ref{app:relations}). The subspace $I_w$ is the sign-free state that $w$ produces from the maximally mixed state.
+
+\begin{lemma}\label{lem:sync}
+For every word $w$ and every record $r$ with $K_{w,r}\neq0$, $\rk K_{w,r}=2^{u-\dim I_w}$. Hence $w$ is synchronizing if and only if $\dim I_w=u$, and then $R_w=\mathcal{K}_w\times I_w$, so $R_w(H)=I_w$ for every isotropic $H$.
+\end{lemma}
+
+\begin{proof}
+$K_{w,r}K_{w,r}^\dagger$ is proportional to the conditional state reached from the maximally mixed state, whose sign-free group is $R_w(0)=I_w$. Its rank is $2^{u-\dim I_w}$, and $\rk K_{w,r}=\rk K_{w,r}K_{w,r}^\dagger$. If $\dim I_w=u$, then $\mathcal{K}_w\times I_w\subseteq R_w$ has dimension $2u=\dim R_w$.
+\end{proof}
+
+\begin{lemma}[Monotonicity, cf.~\cite{HaHuse2026}]\label{lem:monotone}
+If $H\subseteq H'$, then $R_w(H)\subseteq R_w(H')$. In particular $I_v\subseteq I_{xv}$ for all words $x,v$: earlier inputs can only add stabilizers.
+\end{lemma}
+
+\begin{proof}
+The first claim is immediate from the definition. For the second, $I_{xv}=R_v(I_x)\supseteq R_v(0)=I_v$.
+\end{proof}
+
+\begin{theorem}[Stabilizer window bound]\label{thm:stabwindow}
+Let a stabilizer reservoir have $\Tstar<\infty$, and let $N$ be the number of distinct subspaces $I_v$ for words $v$ of length $\Tstar$. After every history of length at least $\Tstar$ the memory is in a pure stabilizer state with sign-free group $I_v$, where $v$ consists of the last $\Tstar$ letters. The number of causal states is at most $2^uN$, so
+\begin{equation}\label{eq:stabwindow}
+\begin{gathered}
+M\le u+\log_2N,\qquad N\le\min\big(k^{\Tstar},\lambda_u\big),\\
+\lambda_u=\prod_{i=1}^{u}(2^i+1).
+\end{gathered}
+\end{equation}
+In particular $M\le u+b\Tstar$ and $M\le u+u(u+1)/2+1.26$.
+\end{theorem}
+
+\begin{proof}
+Write the history as $xv$ with $\abs{v}=\Tstar$. By Lemma~\ref{lem:monotone} its sign-free state contains $I_v$, and by Lemma~\ref{lem:sync} $\dim I_v=u$, the largest possible dimension, so the two are equal. A pure stabilizer state is fixed by its sign-free group and $u$ signs, and the conditional law of the future depends only on the conditional state. This gives at most $2^uN$ causal states. Clearly $N\le k^{\Tstar}$, and $\lambda_u$ is the number of Lagrangian subspaces of $W$~\cite{Aaronson2004}. Finally $\log_2\lambda_u=u(u+1)/2+\sum_{i\le u}\log_2(1+2^{-i})<u(u+1)/2+1.26$.
+\end{proof}
+
+Unlike Theorem~\ref{thm:window}, the outcomes do not enter the count, because they only fix signs. The excess is at most $\log_2 N$, the logarithm of the number of sign-free states that the reservoir actually visits; Conjecture~\ref{conj:A} concerns this number. Whatever its forgetting time, a uniformly forgetting stabilizer reservoir has an excess at most quadratic in $u$.
+
+\subsection{Periodic inputs: forget quickly or never}
+
+\begin{proposition}[Periodic inputs, essentially Ref.~\cite{HaHuse2026}]\label{prop:periodic}
+Let $x$ be a nonempty word. If $\dim I_x=0$, then $R_x$ is the graph of a symplectic map and no power of $x$ is synchronizing. If $\dim I_x\ge1$, then
+\begin{equation}
+I_x\subseteq I_{x^2}\subseteq\cdots\subseteq I_{x^u}=I_{x^{u+1}}=\cdots .
+\end{equation}
+Hence either $x^u$ is synchronizing or no power of $x$ is. If $\Tstar<\infty$, then $\dim I_x\ge1$ for every nonempty $x$, and every word that contains a factor $x^u$ is synchronizing.
+\end{proposition}
+
+\begin{proof}
+If $\dim I_x=0$, then $\dim \mathcal{K}_x=0$, so the $2u$-dimensional space $R_x$ meets $W\oplus0$ and $0\oplus W$ trivially. It is the graph of a linear bijection $S$, which is symplectic because $R_x$ is isotropic, and $I_{x^j}=S^j(0)=0$ for all $j$. Otherwise Lemma~\ref{lem:monotone} gives $I_{x^j}\subseteq I_{x^{j+1}}$. If $I_{x^j}=I_{x^{j+1}}$, then $I_{x^{j+2}}=R_x(I_{x^{j+1}})=R_x(I_{x^j})=I_{x^{j+1}}$, so the chain is constant from then on. Since dimensions run from at least $1$ to at most $u$, the chain is constant from $j=u$ on. If $\Tstar<\infty$, some power of $x$ synchronizes, which excludes the first case and forces $\dim I_{x^u}=u$.
+\end{proof}
+
+A periodic input word is a Floquet monitored Clifford circuit. Ha and Huse showed that the stabilizer groups of such circuits are nested and reach a plateau within $n$ periods, and that the state stays mixed forever if the plateau is not full~\cite{HaHuse2026}. For reservoirs this means that uniform forgetting is a strong condition: every letter and every word must purify the memory on its own when repeated $u$ times. Random circuits mostly violate it. Among $60\,000$ reservoirs with two letters, each a random circuit of $3$ to $40$ gates from $\{H,S,\mathrm{CNOT}\}$, the fraction with $\Tstar=\infty$ was $98.9\%$ for $(u,m)=(2,1)$, $99.95\%$ for $(3,1)$ and $97.6\%$ for $(2,2)$. For each of them some periodic input keeps part of the initial state forever. The sign-free states reachable from the maximally mixed state form a finite graph, so $\Tstar=\infty$ gives a cycle through mixed states, traversed by some word $x$, and by Lemma~\ref{lem:monotone} no power of $x$ synchronizes.
+
+\subsection{Scrambling reservoirs forget slowly}
+
+\begin{proposition}[Scrambling, cf.~\cite{Fidkowski2021}]\label{prop:scrambling}
+Consider the annealed model in which every step applies an independent, uniformly random Clifford unitary to all $n$ qubits. If the memory state is not pure, it is pure after the next step with probability at most $3.8\cdot2^{-u}$. Hence, from a mixed initial state, the memory is pure after $t$ steps with probability at most $3.8\,t\,2^{-u}$, and its purification time $\tau$, the number of steps until it is pure, has median at least $2^u/7.6$.
+\end{proposition}
+
+The proof is in Appendix~\ref{app:scrambling}. Fidkowski, Haah and Hastings showed that random Clifford circuits interleaved with measurements of a fixed Pauli purify in a time exponential in the number of qubits~\cite{Fidkowski2021}; Proposition~\ref{prop:scrambling} is the reservoir version with explicit constants. Reservoirs with a finite alphabet are not covered, since a repeated letter repeats its unitary. For them $\Tstar\ge\tau$ along every input sequence, because every word of length $\Tstar$ purifies the memory. We simulated reservoirs with two fixed, uniformly random Clifford unitaries under uniformly random inputs, $24$ per size, for $m\in\{1,u,2u\}$ and $u=2,\dots,10$ ($u\le8$ for $m=2u$). Between $58\%$ and $96\%$ of them purified within $30\cdot2^u$ steps along their input sequence, and among those the median of $\tau$ was between $0.6\cdot2^u$ and $2.8\cdot2^u$. A fit of $\log_2$ of the median against $u$ has slope $1.09$.
+
+For scrambling dynamics, the quadratic excess $u(u+1)/2+1.26$ that Theorem~\ref{thm:stabwindow} allows thus comes with a purification time of order $2^u$, in the annealed model and in these simulations. Since $\Tstar\ge\tau$, it is then at most of order $\tfrac12\log_2^2\Tstar$.
+
+%=====================================================================
+\section{A delay line that forgets as fast as possible}\label{sec:delay}
+%=====================================================================
+
+\subsection{Construction}
+
+\begin{definition}[Conjugate-coding delay line]\label{def:delay}
+Place $n=L+1$ qubits on a ring with positions $0,\dots,L$, and let $Q=\{0\}$, so $m=1$ and $u=L$. The alphabet is $A=\{Z,X,Y\}\times\{0,1\}$, so $k=6$. With $V_Z=\mathbb{1}$, $V_X=H$ and $V_Y=SH$, the letter $a=(\beta,s)$ applies
+\begin{equation}\label{eq:delay}
+U_a=V_\beta^\dagger(0)\;\Sigma\;V_\beta(0)\,X^s(0),
+\end{equation}
+where $\Sigma$ is the cyclic shift $j\mapsto j+1 \bmod (L+1)$ and the argument $(0)$ indicates action on position $0$.
+\end{definition}
+
+After the reset, $V_\beta X^s\ket{0}=\ket{\beta,s}$ is the eigenstate of the Pauli operator $P_\beta$ ($P_Z=Z$, $P_X=X$, $P_Y=Y$) with eigenvalue $(-1)^s$. The shift moves it into the memory and moves the qubit at position $L$, which was written $L$ steps earlier, to position $0$. There $V_\beta^\dagger$ followed by a $Z$ measurement measures $P_\beta$. The letter $a_t=(\beta_t,s_t)$ at step $t$ therefore writes $\ket{\beta_t,s_t}$ into the memory and reads the qubit written at step $t-L$ in the basis $\beta_t$:
+\begin{equation}\label{eq:delayout}
+o_t=\begin{cases}s_{t-L}, & \beta_t=\beta_{t-L},\\ \text{uniformly random}, & \beta_t\neq\beta_{t-L},\end{cases}
+\end{equation}
+with the random outcomes independent of each other and of everything else. This is conjugate coding~\cite{Wiesner1983} with the six states of the six-state protocol~\cite{Bruss1998}, arranged as a delay line. The coupling dynamics, the shift, is fixed. The input enters through single-qubit Clifford rotations at the reinitialized site, before the shift to encode the letter and after it to choose the readout basis.
+
+\begin{theorem}[Delay line]\label{thm:delay}
+The conjugate-coding delay line with $u=L$ memory qubits has the following properties.
+\begin{enumerate}
+\item[(i)] $\Tstar=L$, the minimum allowed by Eq.~\eqref{eq:lowerT}. After $L$ steps the memory is in the same pure product state for every initial state and every record, so the unconditioned state forgets too.
+\item[(ii)] There are exactly $6^L$ causal states, so $M=L\log_2 6\approx2.585\,L$. Moreover $N=3^L$, so the first inequality of Eq.~\eqref{eq:stabwindow} is an equality.
+\item[(iii)] Under independent, uniformly distributed inputs, the memory $\mu$ of every classical simulator that is exact for some initial state, with any internal randomness, has entropy $H(\mu)\ge2L$ at every time $t\ge L$. In particular it has at least $4^L$ memory states.
+\item[(iv)] A classical simulator with $2L$ bits of memory that is exact for the maximally mixed initial state exists.
+\end{enumerate}
+\end{theorem}
+
+Every exact classical simulator thus needs twice as many bits as the reservoir has memory qubits, and simulators with deterministic updates need $\log_2 6\approx2.585$ times as many, by the proof of Lemma~\ref{lem:unifilar}, since from every initial state all $6^L$ causal states occur. The reservoir achieves this with the fastest possible forgetting.
+
+\begin{proof}
+(i) The qubit written at step $t$ is read, and then reset, at step $t+L$. After the first $L$ steps the memory holds exactly the qubits written at steps $1,\dots,L$, so its state is $\bigotimes_{t=1}^{L}\ket{\beta_t,s_t}$ for every initial state and every record. After $L-1$ steps the qubit that started at position $1$ is still in the memory and has not been touched, so $\rk K_{w,r}=2$ for words of length $L-1$.
+
+(ii) After a history of length at least $L$ the memory holds the states $\ket{\beta_j,s_j}$ written by the last $L$ letters. Two different contents differ at some stored qubit. Read it in the basis it has in the first content. If the bases differ, the outcome is deterministic for the first content and uniform for the second; if only the signs differ, the two outcomes are opposite and deterministic. Hence all $6^L$ contents, each of which occurs, are pairwise inequivalent. The sign-free state is fixed by the bases alone, so $N=3^L$ and $M=u+\log_2N$.
+
+(iii) Fix $t\ge L$. Let $X=(\beta_j,s_j)_{j=1}^{L}$ be the letters at steps $t-L+1,\dots,t$, so that stored qubit $j$ is read at step $t+j$, and let $\mu$ be the simulator's memory after step $t$. Under uniform inputs $X$ is uniform on $6^L$ values, so $H(X)=L\log_2 6$. For a memory value $\mu$ let $D_j(\mu)$ be the set of bases $\beta$ for which there is a bit $\sigma$ such that, started in $\mu$, the simulator outputs $\sigma$ at step $t+j$ with probability one for every future input word whose letter at step $t+j$ has basis $\beta$. Let $t_j(\mu)=\abs{D_j(\mu)}$.
+
+First, if $P(\mu\,|\,X)>0$ then $\beta_j\in D_j(\mu)$ with answer $s_j$ for every $j$. Indeed, given any history, the simulator's prediction is the mixture over its memory of the predictions from each memory value. By exactness this mixture is the reservoir's law, which outputs $s_j$ with certainty when qubit $j$ is read in basis $\beta_j$. A mixture is a point mass only if each of its components is. Given $\mu$, at most $\prod_jt_j(\mu)$ contents are therefore possible, and
+\begin{equation}
+H(X\,|\,\mu)\le\mathbb{E}\sum_{j}\log_2 t_j(\mu).
+\end{equation}
+
+Second, fix a value $x$ of $X$ and a future word $c$ of length $L$ whose basis $c_j$ at step $t+j$ differs from $\beta_j$ for every $j$. Given $X=x$, the reservoir's outputs $O=(O_1,\dots,O_L)$ at steps $t+1,\dots,t+L$ are $L$ independent uniform bits. Given $\mu$, the simulator's future does not depend on $X$, and $O_j$ is deterministic whenever $c_j\in D_j(\mu)$. Hence
+\begin{equation}
+\begin{aligned}
+L&=H(O\,|\,X=x)\le H(\mu\,|\,X=x)+H(O\,|\,\mu,X=x)\\
+&\le H(\mu\,|\,X=x)+\sum_{\mu}P(\mu\,|\,x)\,\#\{j:c_j\notin D_j(\mu)\}.
+\end{aligned}
+\end{equation}
+Average over the $2^L$ choices of $c$ and then over $x$. Since $\beta_j\in D_j(\mu)$ whenever $P(\mu\,|\,x)>0$, the average of $\#\{j:c_j\notin D_j(\mu)\}$ over $c$ is $\sum_j(3-t_j(\mu))/2$, so $L\le H(\mu\,|\,X)+\mathbb{E}\sum_j(3-t_j(\mu))/2$.
+
+Combining both with $H(\mu)=H(X)-H(X|\mu)+H(\mu|X)$ gives
+\begin{equation}
+H(\mu)\ge\mathbb{E}\sum_{j=1}^{L}\Big[\log_2 6+1-\log_2 t_j(\mu)-\frac{3-t_j(\mu)}{2}\Big].
+\end{equation}
+The bracket equals $2.585$, $2.085$ and $2.000$ for $t_j=1,2,3$, so $H(\mu)\ge2L$.
+
+(iv) Give every stored qubit a hidden value in $\{000,011,101,110\}$, read as the answers to $Z$, $X$ and $Y$. Writing $(\beta,s)$ chooses uniformly between the two values whose $\beta$-answer is $s$; reading in basis $\gamma$ returns the $\gamma$-answer; the initial hidden values are uniform. A matched read is deterministic, a mismatched read is uniform and independent of all other outputs, and every qubit is read once, as in the reservoir started in the maximally mixed state.
+\end{proof}
+
+We checked (i), (ii) and (iv) numerically for $L=1,2,3$. For three random mixed initial states, the conditional states after every word of length $L$ and every record agree to within $2\times10^{-16}$, whereas after words of length $L-1$ they differ; the laws of all outputs after step $L$ agree to within $5\times10^{-16}$. Exploring the reachable states and refining them by future laws gives $6$, $36$ and $216$ causal states. The $2L$-bit model reproduces the record distributions of all input words of length $4$ ($L=1$) and $5$ ($L=2,3$) to within $9\times10^{-16}$, both for the maximally mixed initial state and for $\ket{0\cdots0}$.
+
+\begin{remark}[Closed form]\label{rem:closed}
+In the closed form three letters suffice: the letter $\beta$ applies $V_\beta^\dagger(0)\Sigma V_\beta(0)$, so the last outcome is rewritten as the sign of the new memory qubit. This reservoir has $\Tstar=n=L+1$, $2\cdot6^L$ causal states, $M=1+L\log_2 6$, a $(2L+1)$-bit classical model that is exact for the maximally mixed initial state, and the bound $H(\mu)\ge2L$ by the same proof. Theorem~\ref{thm:window} gives $M\le(b+m)\Tstar=\log_2 6\,(L+1)$, which is tight up to an additive constant. However, under the constant input $Z\,Z\,Z\cdots$ the outputs satisfy $o_t=o_{t-L-1}$ forever, so the law of the outputs remembers the initial $Z$ values of all qubits. The record-conditioned state forgets after $L+1$ steps, but the unconditioned state never does; the record itself carries the information. The reset form of Definition~\ref{def:delay} avoids this.
+\end{remark}
+
+\subsection{Relation to known results}
+
+The $2L$-bit model is Spekkens' toy bit~\cite{Spekkens2007}, and Budroni, Fagundes and Kleinmann note that the toy theory can be simulated with two classical bits per toy bit~\cite{Budroni2019}. The memory cost of simulating sequences of Pauli measurements has been bounded for deterministic finite-state machines~\cite{Kleinmann2011,Trandafir2025}. We have not found the entropy bound (iii) against simulators with internal randomness in the literature, nor a reservoir that combines such a gap with forgetting in the minimal time. The construction also shows that Theorem~\ref{thm:stabwindow} cannot be improved in general, since $M=u+\log_2 N$ here.
+
+%=====================================================================
+\section{Approximate simulation and non-stabilizer reservoirs}\label{sec:approx}
+%=====================================================================
+
+Exact simulation is a demanding standard: a simulator that errs slightly may need much less memory~\cite{Prakash2026}. We call a classical simulator with deterministic updates \emph{$\varepsilon$-accurate} if, after every history $h$ of length at least $\Tstar$ with $K_h\neq0$, and for every next input, the law of the next outcome that it predicts from its memory state is within total variation distance $\varepsilon$ of the reservoir's conditional law. For stabilizer reservoirs this relaxation costs nothing.
+
+\begin{lemma}[Rigidity of stabilizer statistics]\label{lem:rigid}
+For a stabilizer reservoir that starts in a stabilizer state, the conditional law of the record of any input word $w$, given any history of positive probability, is uniform on an affine subspace of $\F^{m\abs{w}}$. If $\Tstar<\infty$, the same holds for every initial state after histories of length at least $\Tstar$. Two such laws are equal or at total variation distance at least $1/2$.
+\end{lemma}
+
+\begin{proof}
+In a stabilizer circuit with resets every measurement outcome is either uniformly random and independent of the past or an affine function of earlier outcomes and of the stabilizer signs of the state~\cite{Gottesman1997,Aaronson2004}; signs that a mixed stabilizer state leaves unfixed are uniform. The record is therefore an affine image of independent uniform bits, that is, uniform on an affine subspace. After a history of length at least $\Tstar$ the conditional state does not depend on the initial state, which gives the second claim. For uniform laws on affine subspaces $A\neq B$ with $\abs{A}\ge\abs{B}$, the total variation distance is $1-\abs{A\cap B}/\abs{A}$, and $A\cap B$ is empty or an affine subspace strictly smaller than $A$, so the distance is at least $1/2$.
+\end{proof}
+
+\begin{corollary}[Approximate simulation of stabilizer reservoirs]\label{cor:approx}
+For a stabilizer reservoir and $\varepsilon<1/4$, every $\varepsilon$-accurate classical simulator with deterministic updates has at least $2^M$ memory states. In particular the delay line of Theorem~\ref{thm:delay} requires $6^L$ memory states, that is, $u\log_2 6$ bits, even from simulators that may err by $\varepsilon<1/4$ at every step.
+\end{corollary}
+
+\begin{proof}
+Let $h$ and $h'$ be histories in different causal states, and let $w$ be an input word whose record laws differ. Take the first step $j$ at which the marginal laws of the first $j$ outcomes differ. Then some record prefix $p$ of length $j-1$ has positive probability after both histories, and the conditional laws of the $j$-th outcome after $hp$ and $h'p$ differ, by at least $1/2$ by Lemma~\ref{lem:rigid}. If $h$ and $h'$ led to the same memory state, so would $hp$ and $h'p$, since updates are deterministic. The simulator would then make the same prediction for two laws that are $1/2$ apart, and one of its errors would be at least $1/4$.
+\end{proof}
+
+We checked Lemma~\ref{lem:rigid} on eight random three-qubit Clifford reservoirs with between $18$ and $126$ reachable states and all input words of length $4$. Every nonzero total variation distance between record laws was at least $0.5000$. Replacing one gate by a $T$ gate produced minimum nonzero distances between $0.014$ and $0.35$.
+
+Without the stabilizer structure, exact memory counts can be misleading. The following reservoir has an exponential exact memory but only a linear approximate one.
+
+\begin{proposition}[Counter reservoir]\label{prop:counter}
+Consider the closed-form reservoir with a counter register $C$ of $c$ qubits, $P=2^c$, a data qubit $D$, and measured qubits $Q=\{Q_1,Q_2\}$, so $n=c+3$ and $m=2$. Its two letters $a\in\{0,1\}$ apply a single-qubit unitary $R_a$ to $D$ and increment $C$ modulo $P$; if $C$ has wrapped to $0$, they flip $Q_1$ and swap $D$ with $Q_2$. Then $Q_1$ and $Q_2$ are measured.
+\begin{enumerate}
+\item[(i)] $\Tstar=P+1$ for all $R_0,R_1$.
+\item[(ii)] For generic $R_a$ the reservoir has $8(2^P-1)$ causal states, so $M\approx P+3=2^{n-3}+3$, whereas Theorem~\ref{thm:window} allows $3(P+1)$. If $R_0,R_1$ are Clifford, then $M\le\log_2(24P)=n+1.58$.
+\item[(iii)] For every $\varepsilon>0$ there is an $\varepsilon$-accurate simulator with deterministic updates and $3n+2\log_2(1/\varepsilon)+O(1)$ bits of memory.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+(i) A change of $Q_1$ between consecutive outcomes marks a wrap of the counter. Steps $2,\dots,P+1$ contain exactly one wrap. It loads $D$ with the value of $Q_2$ measured one step earlier, after which the record determines every register. If instead the counter wraps at step $1$, $D$ receives the unmeasured initial state of $Q_2$, and it stays mixed until the next wrap at step $P+1$.
+(ii) After the first observed wrap the conditional state is fixed by the counter value $\kappa$, the two measured bits and the pure state $R_v\ket{q}$ of $D$. Here $q$ is the bit loaded at the last wrap and $v$ is the word of $\kappa$ letters since then. The future depends on $D$ only through the outcome of $Q_2$ at the next wrap, that is, through the values $\bra{q}R_v^\dagger R_{w}^\dagger ZR_{w}R_v\ket{q}$ for the $2^{P-\kappa}$ words $w$ that complete the cycle. For generic rotations all $2^{\kappa+1}$ states $R_v\ket{q}$ give distinct values, and summing $4\cdot2^{\kappa+1}$ over $\kappa=0,\dots,P-1$ gives $8(2^P-1)$. Clifford rotations reach only the six stabilizer states, which gives at most $4\cdot6P$ causal states.
+(iii) Store $\kappa$, the two measured bits and the Bloch vector of $D$ rounded to a $\delta$-net of the sphere after every rotation. Rounding errors add up over at most $P$ rotations, so $\delta=2\varepsilon/P$ keeps the predicted probability at the next wrap within $\varepsilon$; every other outcome is predicted exactly. The net has $O(P^2/\varepsilon^2)$ points, and the memory is $3\log_2P+2\log_2(1/\varepsilon)+O(1)$ bits.
+\end{proof}
+
+\begin{table}[t]
+\caption{Counter reservoir of Proposition~\ref{prop:counter} with $R_0=R_y(1)$, $R_1=R_x(1)$ (``magic'') or Clifford rotations. $M$ is the exact memory and $3(P+1)$ the window bound. $M_\varepsilon$ is $\log_2$ of the number of causal states found that are pairwise more than $\varepsilon$ apart in the law of some single future outcome (greedy packing). All outcomes before it are deterministic, so this law is a conditional next-outcome law, and an $\varepsilon/2$-accurate simulator with deterministic updates needs at least $2^{M_\varepsilon}$ memory states.}\label{tab:counter}
+\begin{ruledtabular}
+\begin{tabular}{rrlrrrrr}
+$P$ & $n$ & rotations & $M$ & $3(P+1)$ & $M_{0.05}$ & $M_{0.1}$ & $M_{0.2}$\\
+\hline
+4 & 5 & Clifford & 5.81 & 15 & 5.81 & 5.81 & 5.81\\
+4 & 5 & magic & 6.91 & 15 & 6.91 & 6.58 & 6.17\\
+8 & 6 & Clifford & 7.25 & 27 & 7.25 & 7.25 & 7.25\\
+8 & 6 & magic & 10.99 & 27 & 10.32 & 9.71 & 8.75\\
+16 & 7 & Clifford & 8.43 & 51 & 8.43 & 8.43 & 8.43\\
+16 & 7 & magic & 19.00 & 51 & 14.08 & 12.48 & 10.89\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:counter} shows both effects. The exact memory with magic rotations doubles its number of bits with every added counter qubit, while the separated counts grow by only $2.1$ to $3.8$ bits per added qubit, against $3$ bits per qubit in the upper bound (iii). With Clifford rotations all counts coincide: $D$ then holds one of the six stabilizer states, so the law of $Q_2$ at the next wrap has probabilities in $\{0,\tfrac12,1\}$, and different laws are at least $1/2$ apart. We confirmed $\Tstar=P+1$ from Kraus-operator ranks for $P=4,8$, and the causal-state counts at $P=4$ ($120$ and $56$) by brute-force simulation up to horizon $2P$. Exact memory counts are thus meaningful for stabilizer reservoirs and fragile in general. A separation between stabilizer and non-stabilizer reservoirs therefore has to be stated for robust memory, as we do next.
+
+%=====================================================================
+\section{An exponential separation that survives forgetting}\label{sec:magic}
+%=====================================================================
+
+Bounded-error exponential separations between quantum and classical one-way communication and streaming algorithms are known~\cite{BarYossef2004,LeGall2006,GKKRW2008,Kallaugher2023}. We cast one of them as a reservoir that forgets uniformly. In the $\alpha$-partial matching problem on $s$ bits~\cite{GKKRW2008}, Alice holds $x\in\{0,1\}^s$, indexed from $0$, and Bob holds an $\alpha$-matching $\Gamma$, that is, $\alpha s$ disjoint pairs $(i_e,j_e)$ of indices, together with $w\in\{0,1\}^{\alpha s}$. The promise is that $w_e=x_{i_e}\oplus x_{j_e}\oplus b$ for all $e$ and some bit $b$, which Bob must output. For $\alpha\le1/4$, every classical one-way protocol that succeeds with probability bounded away from $1/2$ communicates $\Omega(\sqrt{s/\alpha})$ bits, whereas a streaming algorithm with $\log_2s$ qubits succeeds with probability $1/2+\alpha$~\cite{GKKRW2008}. It prepares $s^{-1/2}\sum_i(-1)^{x_i}\ket i$ while the bits $x_i$ arrive. For each arriving edge it measures whether the index lies on the edge and, if it does, in which of the states $(\ket{i_e}\pm\ket{j_e})/\sqrt2$. We run this algorithm once per period of a clock and defer its measurements to a single readout step.
+
+\begin{definition}[Hidden-matching reservoir]\label{def:hm}
+Let $l\ge2$, $P=2^{l+1}$ and $E=2^{l-2}$. The memory consists of a clock register $C$ of $l+1$ qubits with value $t\in\mathbb{Z}_P$, an index register $I$ of $l$ qubits, whose $t$-th qubit carries bit $t-1$ of the index, least significant first, a flag qubit $F$ and an answer qubit $A$, so $u=2l+3$. Four qubits $q_1,\dots,q_4$ are reinitialized and measured at every step, $m=4$, and the alphabet is $\{0,\dots,2^l-1\}^2\times\{0,1\}$. At clock value $t$ the letter $(i,j,w)$ acts as follows, after which $t$ advances to $t+1\bmod P$.
+\begin{itemize}
+\item $t=0$, readout: swap $F$ with $q_1$ and $A$ with $q_2$, and flip $q_4$.
+\item $1\le t\le l$, refresh: swap the $t$-th qubit of $I$ with $q_3$ and apply a Hadamard gate to it.
+\item $l<t\le l+2^l$, Alice: apply the phase $(-1)^w$ to $\ket{t-l-1}_I$; the letter carries $x_{t-l-1}=w$.
+\item $l+2^l<t\le l+2^l+E$, Bob: if $i\neq j$, flip $F$ if $I\in\{i,j\}$; apply on $\mathrm{span}\{\ket i,\ket j\}$ the unitary $V$ with $V(\ket i+(-1)^w\ket j)/\sqrt2=\ket i$ and $V(\ket i-(-1)^w\ket j)/\sqrt2=\ket j$; and flip $A$ if $I=j$.
+\item Other values of $t$: nothing.
+\end{itemize}
+A \emph{block} is a word of length $P+1$ that starts at clock value $0$. It \emph{encodes} the instance $(x,\Gamma,w)$ of $\tfrac14$-partial matching on $2^l$ bits if its letters are $(0,0,0)$ except at clock values $l+1,\dots,l+2^l$, where they are $(0,0,x_0),\dots,(0,0,x_{2^l-1})$, and at clock values $l+2^l+1,\dots,l+2^l+E$, where they are the edges $(i_e,j_e,w_e)$ of $\Gamma$ with $i_e<j_e$, in increasing order of $i_e$.
+\end{definition}
+
+Each $U_a$ is a fixed unitary controlled by the clock. The phases and two-level rotations are multiply controlled, so $\mathrm{HM}_l$ is not a stabilizer reservoir. Figure~\ref{fig:hm} shows one period.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.42cm,y=0.5cm,font=\scriptsize]
+\fill[gray!25] (0,0) rectangle (1,1);
+\fill[blue!12] (1,0) rectangle (3.6,1);
+\fill[orange!22] (3.6,0) rectangle (11,1);
+\fill[green!18] (11,0) rectangle (13.6,1);
+\fill[gray!25] (17,0) rectangle (18,1);
+\draw (0,0) rectangle (18,1);
+\foreach \x in {1,3.6,11,13.6,17} \draw (\x,0) -- (\x,1);
+\node at (0.5,0.5) {R};
+\node at (2.3,0.5) {refresh};
+\node at (7.3,0.5) {Alice: $x_0,\dots,x_{2^l-1}$};
+\node at (12.3,0.5) {Bob};
+\node at (15.3,0.5) {idle};
+\node at (17.5,0.5) {R};
+\node[below] at (0.5,0) {$1$};
+\node[below] at (2.3,0) {$l$};
+\node[below] at (7.3,0) {$2^l$};
+\node[below] at (12.3,0) {$2^{l-2}$};
+\node[below] at (17.5,0) {$1$};
+\draw[->] (3.6,1) -- (3.6,1.7) node[above] {$\ket{+}^{\otimes l}$};
+\draw[->] (11,1) -- (11,1.7) node[above] {$\sum_i(-1)^{x_i}\ket i$};
+\draw[->] (13.6,1) -- (13.6,2.9) node[above] {$F=1$, $A=b$ w.p.\ $\tfrac12$};
+\draw[->] (17.5,1) -- (17.5,1.7) node[above] {$q_1q_2=FA$};
+\end{tikzpicture}
+\caption{One period of the hidden-matching reservoir $\mathrm{HM}_l$, not to scale; numbers below the bar are durations in steps, and the idle phase lasts $3\cdot2^{l-2}-l-1$ steps. At the readout step R the flag and answer qubits are measured and reset. The refresh measures the index register qubit by qubit and prepares $\ket{+}^{\otimes l}$. Alice's letters write the phases $(-1)^{x_i}$. Each of Bob's letters tests whether the index lies on its edge and, if so, rotates it so that the answer qubit receives $b$. The next readout reports $(q_1,q_2)=(1,b)$ with probability $1/2$ and $(0,0)$ otherwise.}\label{fig:hm}
+\end{figure}
+
+\begin{theorem}[Hidden-matching reservoir]\label{thm:hm}
+\begin{enumerate}
+\item[(i)] $\Tstar=2^{l+1}+l$.
+\item[(ii)] A block that encodes an instance of $\tfrac14$-partial matching with answer $b$ gives at its last step $(q_1,q_2)=(1,b)$ with probability $1/2$ and $(0,0)$ with probability $1/2$, whatever the history before the block.
+\item[(iii)] Let $x$, the $\tfrac14$-matching $\Gamma$ and $b$ be uniformly random, and $w_e=x_{i_e}\oplus x_{j_e}\oplus b$. Let a classical simulator, with any initial distribution on its memory set $\mathcal{M}$, reproduce the law of the outcome $q_2$ at the last step of the block that encodes $(x,\Gamma,w)$ to within total variation distance $\varepsilon<1/4$ on average, compared with $\mathrm{HM}_l$ started in $\ket{0\cdots0}$. Then
+\begin{equation}\label{eq:hmbound}
+\log_2\abs{\mathcal M}\ \ge\ 2\gamma\delta\,2^{l/2}-\log_2\frac{2}{\delta},\qquad\delta=\frac14-\varepsilon,
+\end{equation}
+where $\gamma>0$ is the universal constant of Theorem~1 of Ref.~\cite{GKKRW2008}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Take a word of length $P+l$, with steps numbered $1,\dots,P+l$, and an initial clock value $t_1$. Exactly one of the first $P$ steps, say step $t_0$, has clock value $0$, and $q_4=1$ exactly at such steps. A record therefore determines $t_1$, and $K_{w,r}$ vanishes on all other clock values. At step $t_0$ the instrument acts on $(F,A)$ as $\ket{00}\!\bra{q_1q_2}$, and at steps $t_0+1,\dots,t_0+l\le P+l$ on the qubits of $I$ as $\ket{+}\!\bra{q_3}$, one qubit per step; the steps in between act on other registers. After step $t_0+l$ the state of $(I,F,A)$ is therefore $\ket{+}^{\otimes l}\ket{00}$ times a scalar that depends linearly on the initial state, so $\rk K_{w,r}\le1$. Conversely, start at clock value $1$ and take the word of length $P+l-1$ whose letters are all $(0,0,0)$ except the first Bob letter $(0,1,0)$, with the record that is $0$ except $q_4=1$ at step $P$. The first refresh prepares $\ket{+}^{\otimes l}$; the Bob letter maps $(\ket0+\ket1)/\sqrt2$ to $\ket0$ and flips $F$ there; the readout projects $(F,A)$ onto $\ket{00}$; and the truncated second refresh projects all qubits of $I$ except the $l$-th onto $\ket0$. The $l$-th qubit, which carries the most significant bit, is left in $2^{(1-l)/2}\alpha_{10}\ket0+2^{-l/2}\alpha_{00}\ket1$, where $\alpha$ is the initial state of $(F,A)$, so $\rk K_{w,r}=2$.
+
+(ii) At clock value $l+1$ the state of $(I,F,A)$ is $\ket{+}^{\otimes l}\ket{00}$ whatever happened before, and Alice's letters turn it into $2^{-l/2}\sum_i(-1)^{x_i}\ket i\ket{00}$. On an edge $(i,j)$ we have $x_i\oplus x_j=w\oplus b$, so the component on $\ket i,\ket j$ is proportional to $\ket i+(-1)^{w\oplus b}\ket j$. The letter of that edge sets $F=1$ on it and maps it to $\ket i$ if $b=0$ and to $\ket j$ if $b=1$, so that $A=b$. The edges are disjoint, and their components carry total weight $2E/2^l=1/2$; on the rest $F=A=0$.
+
+(iii) The simulator yields a one-way protocol. Alice runs it on the letters of the block before Bob's phase, which depend only on $x$, and sends its memory state. Bob continues on the remaining letters, which depend only on $(\Gamma,w)$, and outputs $q_2$. With the reservoir's law, $q_2=b$ with probability $1$ if $b=0$ and $1/2$ if $b=1$. With the simulator's law Bob is therefore right with probability at least $3/4-\varepsilon=1/2+\delta$ on average. Fixing the random choices gives a deterministic protocol that does as well, with messages of $B=\log_2\abs{\mathcal M}$ bits. The messages partition $\{0,1\}^{2^l}$ into at most $2^B$ sets, and $x$ lies in a set with fewer than $2^{2^l-B-\lambda}$ elements with probability at most $2^{-\lambda}$. Suppose the message has a set $S$ with at least $2^{2^l-c}$ elements, $c=B+\lambda$. Given the message and $\Gamma$, Bob must decide whether $w$ was drawn from the law of the parity vector $Z=(X_{i_e}\oplus X_{j_e})_e$, with $X$ uniform on $S$, or from that of its complement $Z\oplus(1,\dots,1)$. He succeeds with probability at most $1/2+\|Z-U\|$, where $\|\cdot\|$ is the total variation distance and $U$ is the uniform law, which complementation leaves invariant. By Theorem~1 of Ref.~\cite{GKKRW2008}, whose distance is twice ours, $\mathbb{E}_\Gamma\|Z-U\|\le\varepsilon'/2$ whenever $1\le c\le\gamma\varepsilon'\sqrt{2^l/\alpha}=2\gamma\varepsilon'2^{l/2}$. Hence $1/2+\delta\le1/2+2^{-\lambda-1}+\varepsilon'/2$ whenever $B+\lambda\le2\gamma\varepsilon'2^{l/2}$. For $\lambda=\log_2(2/\delta)\ge3$ and $\varepsilon'=\delta$ the right-hand side is $1/2+3\delta/4$, so $B+\lambda>2\gamma\delta\,2^{l/2}$.
+\end{proof}
+
+\begin{remark}[What the bound covers]\label{rem:hmcover}
+The simulator in Theorem~\ref{thm:hm}(iii) only has to reproduce the law of one outcome bit, at one step, on average over random instances. It may randomize, and it need not reproduce correlations between steps. The bound therefore applies to every classical model whose step-wise output statistics approximate those of the reservoir, including models of expectation-value features. For fixed $\delta$ the bound is tight up to a constant factor. A classical machine that stores the bits of $x$ on a fixed set of $C\,2^{l/2}$ indices finds an edge with both ends in the set with a probability that tends to one as $C$ grows, by the birthday paradox~\cite{GKKRW2008}, and can then output $q_2$ with the reservoir's law. The exact memory of $\mathrm{HM}_l$ is larger, at least $2^l-1$ bits: after Alice's phase the phases determine $x$ up to complementation, and any two such states give different readout laws for a block with a suitable single edge.
+\end{remark}
+
+\begin{remark}[Alphabet and unconditioned forgetting]\label{rem:clock}
+The alphabet can be made binary by feeding each letter bit by bit into a buffer of $2l+1$ qubits that is overwritten at every letter. This multiplies $\Tstar$ by about $2l+1$, adds $O(l)$ memory qubits, and should leave the proof of (iii) unchanged; we have not written out the details. Like the closed-form delay line of Remark~\ref{rem:closed}, $\mathrm{HM}_l$ forgets only in the record-conditioned sense. Its clock is permuted but never reset, so the unconditioned state keeps the initial clock value, which the record reveals at the first readout. A reservoir that has to locate the blocks of an input stream that does not mark them needs such a phase memory.
+\end{remark}
+
+\begin{corollary}[Magic versus stabilizer]\label{cor:magic}
+\begin{enumerate}
+\item[(a)] A stabilizer reservoir with $u$ memory qubits that starts in a pure stabilizer state has a classical simulator with deterministic updates and at most $u(u+3)/2+1.26$ bits of memory that is exact for that state. If $\Tstar<\infty$, its memory is $M\le u(u+3)/2+1.26$.
+\item[(b)] The reservoir $\mathrm{HM}_l$ has $u=2l+3$ memory qubits and $\Tstar=2^{l+1}+l$, and every simulator as in Theorem~\ref{thm:hm}(iii) with fixed $\varepsilon<1/4$ needs $\Omega(2^{l/2})$ bits, that is, $\Omega(2^{u/4})$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) From a pure stabilizer state all conditional states are pure stabilizer states, of which there are $2^u\lambda_u$~\cite{Aaronson2004}. A simulator that stores the current one and samples each outcome from it is exact for that state. The bound on $M$ is Theorem~\ref{thm:stabwindow}. (b) restates Theorem~\ref{thm:hm}.
+\end{proof}
+
+At equal memory size, the classical cost of a stabilizer reservoir that forgets uniformly, or starts in a pure stabilizer state, grows at most quadratically in $u$, while a non-stabilizer reservoir can make it grow exponentially, robustly and under uniform forgetting. The price is the forgetting time. $\mathrm{HM}_l$ needs $\Omega(\sqrt{\Tstar})$ classical bits from $O(\log\Tstar)$ qubits, against the upper bound $(b+m)\Tstar=O(\Tstar\log\Tstar)$ of Theorem~\ref{thm:window}. That bound also rules out a super-polynomial advantage at polynomial forgetting time whenever $b+m$ is polynomial in $u$. A polynomial advantage of any degree is compatible with polynomial forgetting time. A reservoir on $n$ qubits that runs $\mathrm{HM}_l$ with $2^l$ of order $n^{2c}$ on $O(\log n)$ of them, and reinitializes all other qubits at every step, forgets within $O(n^{2c})$ steps and needs $\Omega(n^c)$ classical bits. For $c>2$ this exceeds the bound of Corollary~\ref{cor:magic}(a) for every stabilizer reservoir on $n$ qubits. If Conjecture~\ref{conj:A} holds, stabilizer reservoirs with a fixed alphabet that forget uniformly are limited to $O(n)$ bits, and the binary version sketched in Remark~\ref{rem:clock}, with $\Tstar=O(n^{2c}\log n)$, would exceed them for every $c>1$.
+
+\paragraph*{Relation to known results.} The streaming algorithm and the lower bound are due to Gavinsky \emph{et al.}, who also derived the streaming separation~\cite{GKKRW2008}. Earlier separations of this kind concern the relational Hidden Matching problem~\cite{BarYossef2004} and a total function~\cite{LeGall2006}, and approximating maximum directed cuts is a natural streaming problem with a quantum space advantage~\cite{Kallaugher2023}. What we add is the reservoir form: a fixed instrument per letter, read out at every step, with uniform forgetting and an exact forgetting time; a lower bound that involves only one-step output statistics; and the comparison with stabilizer reservoirs in Corollary~\ref{cor:magic}. Exponential separations for exact simulation can collapse to linear ones when the classical model may err~\cite{Prakash2026}. This one does not, because it rests on a lower bound for protocols with bounded error.
+
+%=====================================================================
+\section{Does forgetting cap every stabilizer reservoir?}\label{sec:open}
+%=====================================================================
+
+The delay line has excess $\log_2N=u\log_2 3$, while Theorem~\ref{thm:stabwindow} allows an excess of order $u^2/2$. Whether the gap can be closed is the main open question of this work. It also decides how sharp Corollary~\ref{cor:magic} is: whether stabilizer reservoirs that forget uniformly grow linearly or quadratically against the exponential growth of non-stabilizer ones.
+
+\begin{conjecture}[Linear excess under uniform forgetting]\label{conj:A}
+For every $k$ there is a constant $c_k$ such that every stabilizer reservoir with $k$ letters and $\Tstar<\infty$ visits at most $2^{c_ku}$ sign-free pure states, $N\le2^{c_ku}$. By Theorem~\ref{thm:stabwindow} its memory is then $M\le(1+c_k)\,u$.
+\end{conjecture}
+
+If true, uniform forgetting limits stabilizer reservoirs to a constant-factor memory advantage, which the delay line attains. If false, a stabilizer reservoir could forget on every input and still keep an advantage that grows faster than its size.
+
+\subsection{Reformulation}
+
+For a word $w$ let $r(w)=u-\dim I_w$, so that $2^{r(w)}$ is the rank of its Kraus operators (Lemma~\ref{lem:sync}). For a subspace $V\subseteq W$ let $\nu(V)=\big(\dim V+\dim(V\cap V^\perp)\big)/2$, the largest dimension of an isotropic subspace of $V$.
+
+\begin{proposition}[Rank at a cut]\label{prop:cut}
+For all words $x,y$,
+\begin{equation}\label{eq:cut}
+r(xy)=u-\nu(I_x+\mathcal{K}_y).
+\end{equation}
+\end{proposition}
+
+The proof is in Appendix~\ref{app:relations}. The right-hand side has a coding interpretation~\cite{Poulin2005}. Take $I_x+\mathcal{K}_y$ as the gauge group of a subsystem code on the memory. Its stabilizer group is $(I_x+\mathcal{K}_y)\cap(I_x+\mathcal{K}_y)^\perp$, and $u-\nu(I_x+\mathcal{K}_y)$ is its number of logical qubits. Here $I_x$ contains the stabilizers that the past $x$ has fixed and $\mathcal{K}_y$ the Pauli operators that the future $y$ reads out. A word synchronizes if and only if, at a cut, no logical qubit of this code survives, and the logical qubits are exactly the information about the initial state that is carried across the cut. We checked Eq.~\eqref{eq:cut} on $1200$ random cuts of random reservoirs (Appendix~\ref{app:numerics}).
+
+Proposition~\ref{prop:periodic} restricts long non-synchronizing words: they contain no factor of the form $x^u$. For $u=2$ and two letters every word of length $4$ contains a square~\cite{Lothaire1997}, so $\Tstar\le4$. For $u\ge3$ with two letters, or $u\ge2$ with three, infinite words without $u$-th powers exist~\cite{Lothaire1997}, and this restriction alone does not bound $\Tstar$.
+
+Two sufficient conditions follow from Theorem~\ref{thm:stabwindow}. First, $\Tstar=O(u)$ implies Conjecture~\ref{conj:A}, because $\log_2N\le b\Tstar$. Second, let the radius $\rho$ be the largest number of letters needed to reach a sign-free pure state from the maximally mixed state; then $N\le\sum_{j\le\rho}k^j$, so $\rho=O(u)$ also implies Conjecture~\ref{conj:A}. Since every reachable pure state is reached by a word of length $\Tstar$, $\rho\le\Tstar$.
+
+\subsection{Evidence}
+
+The step relations of stabilizer reservoirs with $m$ measured qubits are exactly the Lagrangian relations with $\dim\mathcal{K}\le m$ (Appendix~\ref{app:relations}). We can therefore search over relations instead of circuits. For $u=2$ and two letters we enumerated all $2\,634\,660$ unordered pairs, with repetition, of the $2295$ Lagrangian relations; this covers every stabilizer reservoir with two memory qubits and two letters, for every $m$. For three letters we sampled $3\times10^6$ triples. For larger $u$ we used hill climbing over relations, maximizing $N$, $\Tstar$ or $\rho$ subject to $\Tstar<\infty$, with $\Tstar$ computed exactly from the graph of reachable sign-free states. Table~\ref{tab:evidence} summarizes the results.
+
+\begin{table}[t]
+\caption{Stabilizer reservoirs with $\Tstar<\infty$: the largest number $N$ of sign-free pure states, the longest forgetting time and the largest radius found, for $u$ memory qubits and $k$ letters. The row $u=2$, $k=2$ is exhaustive; the others are lower bounds from searches. For comparison, the delay line restricted to $k$ bases has $N=k^u$, and $\lambda_u=15,135,2295,75735$ for $u=2,\dots,5$.}\label{tab:evidence}
+\begin{ruledtabular}
+\begin{tabular}{rrrrrr}
+$u$ & $k$ & best $N$ & $\log_2N/u$ & longest $\Tstar$ & largest $\rho$\\
+\hline
+2 & 2 & 5 & 1.16 & 3 & --\\
+2 & 3 & 9 & 1.58 & 4 & --\\
+3 & 2 & 15 & 1.30 & 7 & 7\\
+3 & 3 & 37 & 1.74 & 12 & 9\\
+4 & 2 & 46 & 1.38 & 16 & 11\\
+4 & 3 & 101 & 1.66 & 20 & 11\\
+5 & 2 & 63 & 1.20 & 17 & --\\
+5 & 3 & 279 & 1.62 & 19 & --\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Three observations stand out. First, $\log_2N$ grows roughly linearly in $u$, with $\log_2N/u$ between $1.16$ and $1.74$ in every row, while $\log_2\lambda_u$ grows quadratically. Second, the longest forgetting times do not come with the most states. For $u=4$ with three letters and for $u=5$, the reservoir with the longest forgetting time has fewer states than the one with the most: $N=64$ at $\Tstar=20$ against $N=101$ at $\Tstar=13$, and $N=48$ at $\Tstar=17$ and $N=181$ at $\Tstar=19$ against $N=63$ and $N=279$. In the other rows it has as many. The reservoirs with the largest radii also have fewer states than the best ones: $N=12$, $22$, $22$ and $36$ in the rows with $u=3,4$, against $15$, $37$, $46$ and $101$. Third, neither sufficient condition is visibly easier than the conjecture. For $u\ge4$ the longest forgetting times found exceed $3u$, and the radius can be as large as the forgetting time: the searches found $\rho=\Tstar=7$ and $9$ at $u=3$ and $\rho=\Tstar=11$ at $u=4$. These sizes cannot decide whether $\Tstar$ and $\rho$ grow linearly or faster.
+
+\subsection{Where the difficulty lies}
+
+Along a longest non-synchronizing word of each reservoir with the longest $\Tstar$ in Table~\ref{tab:evidence}, $r$ drops to $1$, a Kraus rank of $2$, within at most $u+1$ letters and then stays there until the word ends: the last $11$ of its $16$ mixed states have $r=1$ for $u=4$ with two letters, $16$ of $20$ with three letters, and $13$ of $17$ and $15$ of $19$ for $u=5$. During these stretches one logical qubit survives while the code $I_x+\mathcal{K}_y$ moves through distinct, entangled codes without gaining stabilizers. Uniform forgetting forbids cycles among such codes, but not long acyclic walks among the roughly $2^{u^2/2}$ of them. For matrices the analogous question is settled by Levitzki's theorem, which bounds the nilpotency index of a nil semigroup by the dimension. Relations are not linear maps, and the bound of Proposition~\ref{prop:finite}, $2^{u-1}(2^u-1)$, is exponential. A proof of Conjecture~\ref{conj:A} has to show that walks at constant rank are short, can be shortcut, or revisit few final states.
+
+%=====================================================================
+\section{Discussion}\label{sec:discussion}
+%=====================================================================
+
+\begin{table*}[t]
+\caption{Summary of results. ``Elementary'' marks short arguments that we state for completeness; the last column gives the closest prior work we found.}\label{tab:summary}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+Result & Statement & Relation to prior work\\
+\hline
+Theorem~\ref{thm:window} & $M\le(b+m)\Tstar$ for every reservoir & elementary; single-shot form of~\cite{BaumannQELM2026}\\
+Proposition~\ref{prop:finite}, Corollary~\ref{cor:fixed} & $\Tstar\le d(d-1)/2$, so $M$ is bounded at fixed $d$ & not found\\
+Theorem~\ref{thm:stabwindow} & $M\le u+\log_2N\le u+\min(b\Tstar,\,u(u+1)/2+1.26)$ & elementary\\
+Proposition~\ref{prop:periodic} & periodic input: forget within $u$ periods or never & essentially~\cite{HaHuse2026}\\
+Proposition~\ref{prop:scrambling} & annealed scrambling: purification takes order $2^u$ steps & known up to constants~\cite{Fidkowski2021}\\
+Theorem~\ref{thm:delay} & $\Tstar=u$, exact simulators need $2u$ bits ($u\log_2 6$ deterministic) & (iv) known~\cite{Spekkens2007,Budroni2019}; (iii) not found\\
+Lemma~\ref{lem:rigid}, Corollary~\ref{cor:approx} & stabilizer memory counts survive $\varepsilon<1/4$ & elementary\\
+Proposition~\ref{prop:counter} & exact memory $2^{n-3}$, approximate memory $O(n)$ & not found\\
+Theorem~\ref{thm:hm} & $u=2l+3$, $\Tstar=2^{l+1}+l$, robust cost $\Omega(2^{l/2})$ bits & bound~\cite{GKKRW2008}; reservoir not found\\
+Corollary~\ref{cor:magic} & $O(u^2)$ bits for stabilizer reservoirs, $\Omega(2^{u/4})$ for $\mathrm{HM}_l$ & follows\\
+Proposition~\ref{prop:cut} & rank at a cut $=$ logical qubits of a subsystem code & not found\\
+Conjecture~\ref{conj:A} & stabilizer, fixed $k$: uniform forgetting $\Rightarrow$ $M=O(u)$ & open\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Table~\ref{tab:summary} collects the results. Taken together they describe a trade-off between fading memory and quantum memory advantage. A reservoir that forgets uniformly within $\Tstar$ steps has an advantage of at most $(b+m)\Tstar$ bits, and at fixed size its advantage is bounded. For stabilizer reservoirs, fast forgetting and a constant-factor advantage are compatible, as the delay line shows, while for scrambling dynamics the quadratic bound of Theorem~\ref{thm:stabwindow} comes with a purification time of order $2^u$. Whether anything between these regimes is possible for stabilizer reservoirs is Conjecture~\ref{conj:A}. Non-stabilizer reservoirs can turn slow forgetting into a robust advantage: the hidden-matching reservoir converts a forgetting time $\Tstar$ into a classical cost of order $\sqrt{\Tstar}$ on $O(\log\Tstar)$ qubits, exponentially beyond any stabilizer reservoir of the same size.
+
+\paragraph*{Scope.} Three restrictions limit what the results say about quantum reservoir computing in practice. First, the reservoirs are designed. For stabilizer reservoirs the process to be reproduced is the reservoir's own input--output process; a classical readout trained on the outcomes can only post-process the record, so these results concern the memory a classical device needs to replace the reservoir, as in the comparison of reservoirs with window-based models~\cite{BaumannQELM2026}. The hidden-matching reservoir answers a task defined independently of the device with a fixed one-bit readout, but its dynamics is built for that task, like the quantum agents of Ref.~\cite{Ng2026}, whose memory is reset only by a delimiter. Whether an untrained reservoir, such as random or physically motivated dynamics with a trained readout, has a memory advantage of this kind is open~\cite{Ng2026}. We expect the single-step outcome laws of scrambling dynamics to be close to uniform, which a memoryless simulator reproduces approximately, so such an advantage would more likely come from structured dynamics. Second, the reservoirs are noiseless. Under noise no conditional state is pure, and forgetting has to be defined approximately. Under depolarizing noise, Clifford circuits with resets forget their input within a number of layers polylogarithmic in the number of qubits, so non-Clifford gates are needed for long-term memory~\cite{Nelson2026}. Since a reservoir's outcomes are not fed back, this applies to the unconditioned state of a noisy stabilizer reservoir with steps of bounded depth; for reservoirs with a fixed number of reinitialized qubits per step, the memory depth under depolarizing noise is bounded independently of the size~\cite{BaumannCeiling2026}. The delay line is favorable here, since an error on a stored qubit affects one readout and is then overwritten, so errors do not accumulate beyond the window; but the rigidity argument of Lemma~\ref{lem:rigid} no longer applies, and we have not analyzed the classical memory of the noisy process. The hidden-matching reservoir has to keep its index register coherent for about $2^l$ steps. Fault tolerance needs neither measurements nor classical control if fresh qubits are supplied~\cite{AharonovBenOr2008}, which reinitialized qubits provide, so a noisy version with polylogarithmic overhead in $2^l$ should exist; the memory-depth bound of Ref.~\cite{BaumannCeiling2026} indicates that it needs $\Omega(l)$ reinitialized qubits per step. We have not worked this out: it requires a noisy notion of forgetting and a clock that stays synchronized over unbounded times. Third, our forgetting notion conditions on the record. It is the relevant notion for shot-by-shot readout, and the delay line satisfies the unconditioned notion as well, but Remarks~\ref{rem:closed} and~\ref{rem:clock} show that the two can differ.
+
+\paragraph*{Magic and forgetting.} Corollary~\ref{cor:magic} answers the question raised in Sec.~\ref{sec:approx} in one direction: non-stabilizer reservoirs can have robust memory advantages that stabilizer reservoirs cannot, and uniform forgetting does not prevent them. The price is slow forgetting, a time exponential in $u$, which Theorem~\ref{thm:window} makes unavoidable for any exponential advantage when $b+m$ is polynomial in $u$. Whether stabilizer reservoirs are limited to a constant factor under uniform forgetting is Conjecture~\ref{conj:A}. If it holds, non-stabilizer dynamics is necessary for an advantage that grows faster than the size at a fixed alphabet, and $\mathrm{HM}_l$, with the binary alphabet sketched in Remark~\ref{rem:clock}, indicates that it suffices.
+
+\paragraph*{Outlook.} Four extensions would bring the theory closer to practice: an approximate, noise-tolerant version of the window bound; a noise-tolerant hidden-matching reservoir; a proof or refutation of Conjecture~\ref{conj:A}; and, most importantly, a memory separation for a reservoir that is not designed for its task, on which a trained readout provably needs less memory than any classical model of comparable forgetting time.
+
+\begin{acknowledgments}
+This work was carried out with Claude (Anthropic), an AI system, which developed the constructions, proofs, numerical checks and text in sessions directed by the author. The proofs were checked in a separate AI-assisted review.
+\end{acknowledgments}
+
+\paragraph*{Data availability.} The scripts that produce all numerical results are listed in Appendix~\ref{app:numerics}. They, their outputs and the reservoirs found by the searches are available at \url{https://github.com/eybmits/research-marginalia/tree/main/papers/quantum-dynamics-and-learning/price-of-forgetting}.
+
+\appendix
+
+%=====================================================================
+\section{Proof of Proposition~\ref{prop:scrambling}}\label{app:scrambling}
+%=====================================================================
+
+Here $Z_Q$ denotes the span of the measured $Z$ operators inside $\F^{2n}$, so $Z_Q^\perp=Z_Q\oplus W$. Let the memory have sign-free group $H$ with $\dim H=u-\ell $, $1\le \ell \le u$. After the reset the full group $S=Z_Q\oplus H$ has dimension $n-\ell $. The symplectic group acts transitively on isotropic subspaces of a given dimension (Witt's theorem), so a uniformly random Clifford unitary maps $S$ to a uniformly random isotropic subspace $\tilde G$ of dimension $n-\ell $. After the measurement the group is $(\tilde G\cap Z_Q^\perp)+Z_Q$. Let $p$ be the rank of the pairing between $\tilde G$ and $Z_Q$, and $c=\dim(\tilde G\cap Z_Q)$. Then $\dim(\tilde G\cap Z_Q^\perp)=n-\ell -p$, and the new group has dimension $n-\ell -p+m-c$. The memory is pure if and only if this equals $n$, that is, $m-p=\ell +c$. Since $m-p=\dim(Z_Q\cap\tilde G^\perp)$, purity requires a $\ell $-dimensional subspace $A\subseteq Z_Q$ with $A\subseteq\tilde G^\perp$. By the union bound over the $\binom{m}{\ell }_2$ such subspaces,
+\begin{equation}
+P(\text{pure})\le\binom{m}{\ell }_{\!2}\max_{A}P\big(A\subseteq\tilde G^\perp\big).
+\end{equation}
+The Gaussian binomial coefficient satisfies
+\begin{equation}
+\begin{aligned}
+\binom{m}{\ell }_{\!2}&=\prod_{i=0}^{\ell -1}\frac{2^{m-i}-1}{2^{\ell -i}-1}\le2^{\ell (m-\ell )}\prod_{j\ge1}\frac{1}{1-2^{-j}}\\
+&<3.47\cdot2^{\ell (m-\ell )}.
+\end{aligned}
+\end{equation}
+Next, $A\subseteq\tilde G^\perp$ if and only if $\tilde G\subseteq A^\perp$. By transitivity and double counting, this probability equals the fraction of isotropic $\ell $-dimensional subspaces of $\F^{2n}$ that lie in a fixed subspace $U$ of dimension $n+\ell $. We count ordered bases $(v_1,\dots,v_\ell )$ of isotropic subspaces. Given $v_1,\dots,v_i$, there are $2^{2n-i}-2^i$ choices for $v_{i+1}\in\mathrm{span}(v_1,\dots,v_i)^\perp\setminus\mathrm{span}(v_1,\dots,v_i)$ in $\F^{2n}$, and at most $2^{n+\ell }-2^i$ in $U$. Hence
+\begin{equation}
+\begin{aligned}
+P\big(A\subseteq\tilde G^\perp\big)&\le\prod_{i=0}^{\ell -1}\frac{2^{n+\ell }-2^i}{2^{2n-i}-2^i}\le\prod_{i=0}^{\ell -1}\frac{2^{\ell -n+i}}{1-4^{-(n-i)}}\\
+&\le1.09\cdot2^{\ell (\ell -n)+\ell (\ell -1)/2},
+\end{aligned}
+\end{equation}
+where we used $n-i\ge2$, which holds because $i\le \ell -1\le u-1$ and $m\ge1$. Multiplying the two bounds gives
+\begin{equation}
+P(\text{pure})\le3.8\cdot2^{-\ell u+\ell (\ell -1)/2}\le3.8\cdot2^{-u},
+\end{equation}
+since $-\ell u+\ell (\ell -1)/2+u=-(\ell -1)(u-\ell /2)\le0$ for $1\le \ell \le u$. The union bound over the first $t$ steps gives the probability $3.8\,t\,2^{-u}$, and the median bound follows. For $m=\ell=1$ the exact value is known: purity then means $Z_q\in\tilde G^\perp\setminus\tilde G$ for the measured operator $Z_q$, which by symmetry has probability $3\cdot2^{n-1}/(4^n-1)\approx0.75\cdot2^{-u}$. Sampling the annealed model with $\ell=1$ gave $2^u$ times the purification probability between $0.72$ and $0.83$ for $m=1$ and $u=2,\dots,7$, and between $1.06$ and $1.47$ for $m=u$ and $u=2,\dots,6$.
+
+%=====================================================================
+\section{Lagrangian relations}\label{app:relations}
+%=====================================================================
+
+\paragraph*{The step relation is Lagrangian.} Let $S=\{v\in Z_Q\oplus W:\ C_av\in Z_Q\oplus W\}$ and $\varphi(v)=(\pi_Wv,\pi_WC_av)$, where $\pi_W$ drops the component in $Z_Q$. By definition $R_a=\varphi(S)$, and $\ker\varphi=\{v\in Z_Q: C_av\in Z_Q\}$. For $v,v'\in S$ we have $\omega(v,v')=\omega(\pi_Wv,\pi_Wv')$ because $Z_Q$ is isotropic, and the same holds for $C_av,C_av'$. Since $C_a$ is symplectic, $R_a$ is isotropic for $\omega\oplus\omega$. Moreover $S=(Z_Q+C_a^{-1}Z_Q)^\perp$ has dimension $2n-2m+\dim\ker\varphi$, so $\dim R_a=2u$, half of $\dim(W\oplus W)$. A word $w$ acts like one step of a larger stabilizer reservoir with a fresh register for every letter and all measurements deferred to the end. Its relation $R_w$ is therefore of the same form and also Lagrangian; equivalently, Lagrangian relations are closed under composition~\cite{Comfort2021}.
+
+\paragraph*{Kernel and image.} Let $R\subseteq W\oplus W$ be Lagrangian, $\mathcal{K}=\{x:(x,0)\in R\}$, $I=\{y:(0,y)\in R\}$, $\mathrm{dom}\,R=\{x:\exists y,(x,y)\in R\}$ and $\mathrm{im}\,R$ likewise. If $(x,y)\in R$ and $x'\in \mathcal{K}$, isotropy gives $\omega(x,x')=0$, so $\mathrm{dom}\,R\subseteq \mathcal{K}^\perp$, and similarly $\mathrm{im}\,R\subseteq I^\perp$. Since $\dim\mathrm{dom}\,R=2u-\dim I$ and $\dim\mathrm{im}\,R=2u-\dim \mathcal{K}$, these inclusions force $\dim \mathcal{K}=\dim I$, $\mathrm{dom}\,R=\mathcal{K}^\perp$ and $\mathrm{im}\,R=I^\perp$. For any subspace $V$, the space $R\cap(V\oplus W)$ projects onto $V\cap \mathcal{K}^\perp$ with fibers $0\oplus I$, and its projection to the second factor has kernel $(V\cap \mathcal{K})\oplus0$. Hence
+\begin{equation}\label{eq:dimR}
+\dim R(V)=\dim I+\dim(V\cap \mathcal{K}^\perp)-\dim(V\cap \mathcal{K}).
+\end{equation}
+
+\paragraph*{Proof of Proposition~\ref{prop:cut}.} Let $A=I_x$ and $B=\mathcal{K}_y$; both are isotropic and $\dim I_y=\dim B$. Let $p$ be the rank of the pairing $A\times B\to\F$, so $\dim(A\cap B^\perp)=\dim A-p$. By Eq.~\eqref{eq:dimR},
+\begin{equation}
+\dim I_{xy}=\dim R_y(A)=\dim A+\dim B-p-\dim(A\cap B).
+\end{equation}
+The form pulled back to $A\oplus B$ has the block structure $\big(\begin{smallmatrix}0&G\\G^{T}&0\end{smallmatrix}\big)$ with $\rk G=p$, and the kernel of $A\oplus B\to A+B$ lies in its radical. So $\omega$ restricted to $A+B$ has rank $2p$, $\dim\big((A+B)\cap(A+B)^\perp\big)=\dim(A+B)-2p$, and $\nu(A+B)=\dim(A+B)-p=\dim I_{xy}$. Hence $r(xy)=u-\nu(I_x+\mathcal{K}_y)$. For a gauge group $V$ with stabilizer group $V\cap V^\perp$ and $(\dim V-\dim V\cap V^\perp)/2$ gauge qubits, the number of logical qubits is $u-\nu(V)$~\cite{Poulin2005}.
+
+\paragraph*{Realizing relations by Clifford unitaries.} Let $R$ be Lagrangian with $\dim \mathcal{K}=\dim I=\ell\le m$. Choose symplectic bases $\{k_i,k_i'\}_{i\le\ell}\cup B_{\mathrm{in}}$ of $W$ with $k_i\in \mathcal{K}$ and $B_{\mathrm{in}}$ spanning a symplectic complement $W_{\mathrm{in}}\cong \mathcal{K}^\perp/\mathcal{K}$, and likewise $\{\iota_i,\iota_i'\}_{i\le\ell}\cup B_{\mathrm{out}}$ with $\iota_i\in I$. For $x\in W_{\mathrm{in}}\subseteq\mathrm{dom}\,R$ let $\tilde S x$ be the component in $W_{\mathrm{out}}$ of any $y$ with $(x,y)\in R$; it is well defined because $y$ is unique modulo $I$ and $\mathrm{im}\,R=I\oplus W_{\mathrm{out}}$. Then $\tilde S:W_{\mathrm{in}}\to W_{\mathrm{out}}$ is a symplectic bijection and $R=\mathcal{K}\times I+\mathrm{graph}(\tilde S)$. Define the symplectic map $C$ on $\F^{2n}$ by $k_i\mapsto Z_{q_i}$, $k_i'\mapsto X_{q_i}$, $Z_{q_i}\mapsto\iota_i$, $X_{q_i}\mapsto\iota_i'$ for the first $\ell$ qubits $q_i$ of $Q$, by $\tilde S$ on $W_{\mathrm{in}}$, and by the identity on the other qubits of $Q$. A direct check shows that Eq.~\eqref{eq:relation} with this $C$ gives $\mathcal{K}\times I+\mathrm{graph}(\tilde S)=R$. Every Clifford unitary with this symplectic action realizes $R$, and every symplectic map is the action of some Clifford unitary~\cite{Gottesman1997}. Conversely, the relation of a step has $\dim I_a\le m$, because $I_a$ is the projection onto $W$ of $C_a(Z_Q)\cap(Z_Q\oplus W)$. The step relations of stabilizer reservoirs with $m$ measured qubits are therefore exactly the Lagrangian relations with $\dim\mathcal{K}\le m$.
+
+%=====================================================================
+\section{Numerical methods}\label{app:numerics}
+%=====================================================================
+
+All computations are exact or use double-precision linear algebra. Stabilizer computations use the sign-free binary representation; the delay line and the counter reservoir are simulated with density matrices and Kraus operators. The scripts are:
+\begin{itemize}
+\item \nolinkurl{reset_shift_register.py}: delay line, Theorem~\ref{thm:delay}(i), (ii), (iv), for $L=1,2,3$.
+\item \nolinkurl{shift_register.py}: closed-form delay line, Remark~\ref{rem:closed}, for $L=1,\dots,4$.
+\item \nolinkurl{uniform_esp_search.py}: random reservoirs with $\Tstar=\infty$, Proposition~\ref{prop:periodic}, $60\,000$ samples for each of $(u,m)=(2,1),(3,1),(2,2)$.
+\item \nolinkurl{tradeoff_checks.py}: one-step purification probability in the annealed model of Proposition~\ref{prop:scrambling}; \nolinkurl{tradeoff_scaling.py}: reservoirs with two fixed random Clifford unitaries, discussed after Proposition~\ref{prop:scrambling}.
+\item \nolinkurl{magic_dichotomy.py}: rigidity check, Lemma~\ref{lem:rigid}; counter reservoir, Proposition~\ref{prop:counter} and Table~\ref{tab:counter}.
+\item \nolinkurl{relations.py}: Lagrangian-relation picture; its mode \texttt{exhaust2} gives the rows $u=2$ of Table~\ref{tab:evidence}, by enumerating all reservoirs with two letters and sampling $3\times10^6$ with three.
+\item \nolinkurl{relsearch.py}, \nolinkurl{tstar_search.py}, \nolinkurl{radius_test.py}: deterministic hill-climbing searches that maximize $N$, $\Tstar$ and $\rho$; \nolinkurl{run_searches.sh} repeats all of them. Each saves the reservoirs that attain its largest values, and \nolinkurl{verify_evidence.py} recomputes $\Tstar$, $N$ and $\rho$ for all of them and prints the rows $u\ge3$ of Table~\ref{tab:evidence} and the record holders and rank profiles quoted in Sec.~\ref{sec:open}.
+\item \nolinkurl{hm_reservoir.py}: hidden-matching reservoir, Theorem~\ref{thm:hm}(i), (ii), for $l=2,3,4$: readout law on $40$ random instances each (deviation below $10^{-15}$), Kraus ranks of $30$, $30$ and $8$ random words of length $\Tstar$ with sampled records (all $1$), and the word of length $\Tstar-1$ from the proof (rank $2$).
+\item \nolinkurl{cut_formula_check.py}: Eq.~\eqref{eq:cut} on $1200$ random cuts with $u=2,\dots,5$, all ranks from $0$ to $u$ represented, no failures.
+\end{itemize}
+
+\bibliography{refs}
+
+\end{document}

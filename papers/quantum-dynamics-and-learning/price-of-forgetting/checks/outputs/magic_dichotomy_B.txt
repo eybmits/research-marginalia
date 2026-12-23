@@ -1,0 +1,8 @@
+trial 0: Clifford: 50 states, min nonzero TV 0.5000 | with a T gate: 90 states, min nonzero TV 0.0732
+trial 2: Clifford: 126 states, min nonzero TV 0.5000 | with a T gate: 78 states, min nonzero TV 0.0518
+trial 3: Clifford: 46 states, min nonzero TV none | with a T gate: 178 states, min nonzero TV 0.0732
+trial 5: Clifford: 70 states, min nonzero TV 0.5000 | with a T gate: 78 states, min nonzero TV 0.0366
+trial 6: Clifford: 42 states, min nonzero TV 0.5000 | with a T gate: 114 states, min nonzero TV 0.1464
+trial 7: Clifford: 34 states, min nonzero TV 0.5000 | with a T gate: 34 states, min nonzero TV 0.3536
+trial 9: Clifford: 66 states, min nonzero TV 0.5000 | with a T gate: 386 states, min nonzero TV 0.0143
+trial 10: Clifford: 18 states, min nonzero TV 0.5000 | with a T gate: 26 states, min nonzero TV 0.0214

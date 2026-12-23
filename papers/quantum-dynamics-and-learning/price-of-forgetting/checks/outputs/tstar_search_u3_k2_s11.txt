@@ -1,0 +1,4 @@
+u=3 k=2 seed=11: shift-register seed T*=3 N=8
+  [       1] new best T*=6 (N=11)
+  [     362] new best T*=7 (N=15)
+done: 3625968 candidates; best T*=7 (N=15); largest N=15 (T*=7); max N by T*: 1:2, 2:4, 3:8, 4:10, 5:13, 6:15, 7:15

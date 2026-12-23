@@ -1,0 +1,8 @@
+u=5 k=2 seed=11: shift-register seed T*=5 N=32
+  [      76] new best T*=10 (N=35)
+  [     160] new best T*=12 (N=50)
+  [     271] new best T*=13 (N=61)
+  [    1770] new best T*=14 (N=59)
+  [    2094] new best T*=15 (N=57)
+  [    3627] new best T*=16 (N=54)
+done: 7753 candidates; best T*=16 (N=54); largest N=63 (T*=13); max N by T*: 6:20, 7:40, 8:52, 9:33, 10:36, 11:55, 12:58, 13:63, 14:59, 15:63, 16:54

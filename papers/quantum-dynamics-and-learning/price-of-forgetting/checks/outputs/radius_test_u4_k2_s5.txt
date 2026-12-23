@@ -1,0 +1,1 @@
+u=4 k=2 seed=5: 90166 candidates, 3843 forget uniformly; max radius 11 (T*=11, N=22); longest T*=15, largest N=45; max T* seen at each radius: {2: 3, 3: 5, 4: 8, 5: 8, 6: 10, 7: 15, 8: 14, 9: 15, 10: 14, 11: 14}

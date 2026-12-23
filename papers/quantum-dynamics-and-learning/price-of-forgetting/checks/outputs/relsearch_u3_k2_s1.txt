@@ -1,0 +1,12 @@
+u=3 k=2 seed=1: shift-register seed N=8 T*=3; max possible 135
+  [      45] new best N=10 (log2 3.32) at T*=5
+  [      78] new best N=11 (log2 3.46) at T*=6
+  [     668] new best N=12 (log2 3.58) at T*=6
+  [     742] new best N=13 (log2 3.70) at T*=6
+  [    1349] new best N=15 (log2 3.91) at T*=6
+  [  639609] max N by T*: 2:4, 3:8, 4:10, 5:13, 6:15, 7:15
+  [ 1279218] max N by T*: 2:4, 3:8, 4:10, 5:13, 6:15, 7:15
+  [ 1918827] max N by T*: 2:4, 3:8, 4:10, 5:13, 6:15, 7:15
+  [ 2558436] max N by T*: 2:4, 3:8, 4:10, 5:13, 6:15, 7:15
+  [ 3198045] max N by T*: 2:4, 3:8, 4:10, 5:13, 6:15, 7:15
+done: 3198048 candidates; best N=15 (log2 3.91) at T*=6; longest T*=7 (N=8); max N by T*: 2:4, 3:8, 4:10, 5:13, 6:15, 7:15
