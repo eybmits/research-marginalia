@@ -79,4 +79,22 @@ python3 verify_evidence.py               # Table II, rows u >= 3, from the saved
 
 The paper was developed with Claude (Anthropic), an AI system, in sessions directed by Markus Baumann. Claude developed the constructions, proofs, numerical checks and text, and a separate AI-assisted review checked the proofs. Corrections, counterexamples and progress on Conjecture A are welcome as issues or pull requests.
 
+## Cite this paper
+
+Markus Baumann. *The price of forgetting: quantum memory advantage in reservoirs with fading memory*. Research Marginalia, version 1.0, 19 December 2026. [Release price-of-forgetting-v1.0](https://github.com/eybmits/research-marginalia/releases/tag/price-of-forgetting-v1.0)
+
+```bibtex
+@misc{baumann2026priceofforgetting,
+  author       = {Baumann, Markus},
+  title        = {{The price of forgetting: quantum memory advantage in reservoirs with fading memory}},
+  year         = {2026},
+  month        = dec,
+  howpublished = {Research Marginalia, GitHub},
+  url          = {https://github.com/eybmits/research-marginalia/releases/tag/price-of-forgetting-v1.0},
+  note         = {Version 1.0, 19 December 2026. Not peer reviewed}
+}
+```
+
+The release keeps this version and its PDF fixed. The entry is also in [CITATION.bib](CITATION.bib).
+
 [← Paper catalog](../../)
