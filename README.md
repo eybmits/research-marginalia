@@ -1,4 +1,4 @@
-# <img src="assets/exploratory-research.png" alt="Exploratory Research" width="100%">
+# <a name="exploratory-research"></a><picture><source media="(max-width: 575px)" srcset="assets/cover-mobile.svg"><img src="assets/cover.svg" alt="Exploratory Research" width="100%"></picture>
 
 I collect short papers on questions that arise during larger research projects. Each paper explains what I tried, what the evidence shows and where the result applies.
 
