@@ -1,0 +1,631 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=26mm,vmargin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[tt=false,type1]{libertine}
+\usepackage{amsmath,amsthm}
+\usepackage[libertine]{newtxmath}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+
+% Keep repeated builds of the same source stable under pdfLaTeX.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfgentounicode=1
+\hypersetup{pdfcreator={},pdfproducer={},allbordercolors={0 0 0}}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\theoremstyle{definition}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\hypersetup{pdftitle={Classical memory for quantum streams with independent inputs},pdfauthor={Markus Baumann}}
+
+\begin{document}
+\pdfbookmark[1]{Classical memory for quantum streams with independent inputs}{title}
+\begin{center}
+{\LARGE\bfseries Classical memory for quantum streams\\[3pt]with independent inputs\par}
+\vspace{9pt}
+{\large Markus Baumann\par}
+\vspace{3pt}
+{26 December 2026}
+\end{center}
+\begin{abstract}
+Consider a device with $n$ qubits that reads independent inputs and
+reports the expectation of a bounded observable. We ask how many bits a
+classical machine must retain to predict these expectations as the inputs
+arrive. For unital channels mixed with resets of the whole register,
+$O(n \varepsilon^{-2}\log(2H))$ bits suffice on a horizon of $H$ steps
+at normalized root mean square error $\varepsilon$. A family of controlled
+phase rotations gives a matching lower bound in a specified range of
+$n$ and $\varepsilon$. The upper bound is independent of input precision.
+We give a separate bound for channels with controlled entropy loss.
+The conjecture for arbitrary channels remains open.
+\end{abstract}
+
+\newcommand{\stE}{\mathbb E}
+\newcommand{\stP}{\mathbb P}
+\newcommand{\sttr}{\operatorname{tr}}
+\newcommand{\stosc}{\operatorname{osc}}
+\newcommand{\stId}{\mathbf 1}
+
+\section{Model and bounds}
+
+Let \(n,H\ge1\) be integers, \(w\ge1\), \(0<\delta<1\) and
+\(\varepsilon=\delta/w\). A known density matrix \(\rho_0\) on
+\(d=2^n\) dimensions evolves by
+\[
+ \rho_t=\mathcal E_{t,X_t}(\rho_{t-1}),\qquad f_t=\sttr(O_t\rho_t).
+\]
+The inputs are independent with known laws. Each channel is completely
+positive and trace preserving, and depends measurably on the input. All
+persistent quantum and classical records are included in the dimension
+bound. The known Hermitian observables satisfy \(\|O_t\|\le w\) in
+operator norm. A simulator knows these data, reads each input once, and
+has a clock, shared randomness independent of the inputs, and unlimited
+computation within a step. Only the retained state counts toward
+memory. With \(B\) bits there are at most \(2^B\) states. The results
+are existence statements for measurable update rules in this model.
+They impose no bound on input precision.
+
+The question in the independent-input section of~\cite{stream-source}
+asks for logarithmic dependence on the memory time. We give bounds for
+a class allowing arbitrary probabilistic replacement of the whole
+state. The proof uses a measurement on tensor powers to obtain a local
+covering estimate. Related uses of the pretty-good measurement in
+state recovery and one-way communication appear
+in~\cite{stream-bk,stream-bjl}. Here the measurement is a tool for
+proving existence of a finite classical partition.
+
+\begin{thm}\label{st-main}
+Suppose that, on density matrices, every channel has the form
+\begin{equation}\label{st-replace}
+ \mathcal E_{t,x}(s)=(1-p_{t,x})\mathcal U_{t,x}(s)
+                           +p_{t,x}\sigma_{t,x},
+\end{equation}
+where \(\mathcal U_{t,x}\) is unital, \(\sigma_{t,x}\) is a state,
+and \(p_{t,x}\in[0,1]\), all measurable in the input.
+There is one simulator for the whole interval with
+\[
+ \max_{1\le t\le H}\stE|f_t-\widehat f_t|^2\le\delta^2
+ \quad\text{using}\quad O\bigl(n\varepsilon^{-2}\log_2(2H)\bigr)
+ \quad\text{bits}.
+\]
+For arbitrary channels \(O(nH\varepsilon^{-2})\) bits suffice.
+All constants are numerical.
+\end{thm}
+
+For a more general statement, let \(S(r)=-\sttr(r\ln r)\) and let
+\(h_t\ge0\) satisfy
+\begin{equation}\label{st-entropy}
+ S(s)-\stE S(\mathcal E_{t,X_t}(s))\le h_t
+ \quad\text{for every fixed state }s.
+\end{equation}
+For \(0\le t\le u\) put
+\[
+ A_{t,u}=\mathcal E_{t+1,X_{t+1}}^*\cdots
+           \mathcal E_{u,X_u}^*(O_u/w),\qquad
+ b_{t,u}=\stE\,\stosc(A_{t,u})^2,
+\]
+where the empty product is the identity and
+\(\stosc(A)=(\lambda_{\max}(A)-\lambda_{\min}(A))/2\).
+A positive unital map preserves each order interval between scalar
+matrices. Consequently \(0\le b_{t-1,u}\le b_{t,u}\le1\).
+
+\begin{thm}\label{st-weighted}
+Under~\eqref{st-entropy}, put
+\(J=\max_{1\le u\le H}\sum_{t=1}^u b_{t,u}h_t\).
+The pointwise conclusion of Theorem~\ref{st-main} holds with
+\(O((n+J)\varepsilon^{-2}\log_2(2H))\) bits.
+\end{thm}
+
+A lower bound in Section~\ref{st-lower} matches the first part of
+Theorem~\ref{st-main} up to constants when
+\(0<\varepsilon\le1/4\) and
+\(n\ge 2\lfloor\log_2(1/(8\varepsilon^2))\rfloor\).
+
+\section{A local covering estimate}
+
+For a probability law of Hermitian tests \(A\) of operator norm at most
+one, write
+\[
+ \|D\|_{\mathcal T}^2=\stE_A|\sttr(AD)|^2.
+\]
+This is the square of a Hilbert seminorm. We use the quantum relative
+entropy
+\[
+ D(r\|s)=\sttr(r(\ln r-\ln s))
+\]
+when \(\operatorname{supp}r\subseteq\operatorname{supp}s\), and
+\(+\infty\) otherwise. All entropies use natural logarithms. We use
+the data processing inequality~\cite{stream-lindblad,stream-ruskai},
+which says that \(D(\mathcal E r\|\mathcal E s)\le D(r\|s)\) for
+a quantum channel \(\mathcal E\), including a measurement with its
+outcome recorded classically. In particular \(D\ge0\) by using a
+constant channel. For any law of states with mean \(s\), the states
+are supported on \(\operatorname{supp}s\) almost surely, by positivity
+and the trace against the complementary projection. Expansion gives
+\begin{equation}\label{st-centroid}
+ \stE D(r\|s)=S(s)-\stE S(r)\le n\ln2 .
+\end{equation}
+Here \(0\le S(s)\le\ln d\), the upper bound following also from
+\(D(s\|\stId/d)\ge0\).
+
+\begin{lem}\label{st-pgm}
+Let \(r_i\) be a finite ensemble with probabilities \(p_i>0\). There
+is a measurement on \(k\ge1\) copies with output \(j\) in the same
+index set for which \(j\) has the original marginal law and
+\[
+ \stE\|r_i-r_j\|_{\mathcal T}^2\le 2/k.
+\]
+The measurement is independent of the test law.
+\end{lem}
+
+\begin{proof}
+Put \(u_i=r_i^{\otimes k}\) and \(\Omega=\sum_i p_i u_i\), and use
+the measurement \(M_j=p_j\Omega^{-1/2}u_j\Omega^{-1/2}\).
+Inverse powers vanish off the support. These effects sum to the support
+projection, so one may assign its complement to any outcome. The
+joint probabilities \(p_i\sttr(u_i M_j)\) are symmetric in \(i,j\),
+giving the marginal assertion.
+
+Fix a test \(A\) and put \(v_i=\sttr(A r_i)\). Let \(C=\sum_i p_i v_i u_i\)
+and \(B=k^{-1}\sum_{a=1}^k A_a\), where \(A_a\) acts on factor \(a\).
+For \(s_2=\sum_i p_i v_i^2\) and \(q_2=\stE[v_i v_j]\), direct
+multiplication gives
+\[
+ s_2=\sttr(CB),\quad
+ q_2=\|\Omega^{-1/4}C\Omega^{-1/4}\|_2^2,\quad
+ \sttr(\Omega B^2)=s_2+k^{-1}\sum_i p_i(\sttr(A^2r_i)-v_i^2)
+                     \le s_2+1/k .
+\]
+The norm here is Hilbert--Schmidt. Since \(C\) is supported on the
+support of \(\Omega\), the inner-product inequality
+\(2\langle X,Y\rangle\le\|X\|_2^2+\|Y\|_2^2\) for Hermitian matrices
+gives
+\[
+ 2s_2\le q_2+\sttr(\sqrt\Omega B\sqrt\Omega B)
+        \le q_2+\sttr(\Omega B^2).
+\]
+The last comparison follows term by term in an eigenbasis of \(\Omega\)
+using \(2\sqrt{ab}\le a+b\). Thus
+\(\stE(v_i-v_j)^2=2(s_2-q_2)\le2/k\). Average over the tests.
+\end{proof}
+
+\begin{lem}\label{st-net}
+For any reference state \(s\), \(L>0\) and \(0<\eta<1\), the set
+\(\{r:D(r\|s)\le L\}\) has an \(\eta\sqrt L\)-net in
+\(\|\cdot\|_{\mathcal T}\) of size at most \(2^{26/\eta^2}\).
+\end{lem}
+
+\begin{proof}
+When \(\eta^2 L\ge4\) one point suffices. Otherwise take any finite
+packing of \(N\) members at pairwise distances strictly greater than
+\(\eta\sqrt L\), with uniform index \(i\). Use
+\(k=\lceil4/(\eta^2 L)\rceil\) in Lemma~\ref{st-pgm}. The measurement
+makes an index error with probability at most \(2/(k\eta^2 L)\le1/2\).
+The conditional entropy of \(i\) given \(j\) is bounded by the entropy
+of the error indicator plus the probability of an error times \(\ln N\).
+Thus the mutual information is at least \(\tfrac12\ln N-\ln2\).
+
+Let \(P_i\) be the output law on \(u_i\), \(\bar P\) the average law
+and \(Q\) the output law on \(s^{\otimes k}\). By expanding the
+classical relative entropies, using data processing, and expanding the
+logarithm of tensor products on their supports, we obtain
+\[
+ \begin{aligned}
+ I(i;j)+D(\bar P\|Q)
+    &=N^{-1}\sum_i D(P_i\|Q)\\
+    &\le N^{-1}\sum_i D(r_i^{\otimes k}\|s^{\otimes k})
+      \le kL\le8/\eta^2 .
+ \end{aligned}
+\]
+It follows that \(\ln N\le16/\eta^2+2\ln2\), which implies the stated
+bound in bits. Greedily adding separated members must therefore
+terminate and gives a net.
+\end{proof}
+
+\section{Compression relative to the entropy actually lost}
+
+\begin{lem}\label{st-part}
+For any law of states \(r\), any test law, \(0<a<1\), and integer
+\(H\ge1\), there is a deterministic Borel partition with label \(m\)
+and centroids \(s_m=\stE[r\mid m]\) such that
+\begin{equation}\label{st-partbound}
+ \stE\|r-s_m\|_{\mathcal T}^2
+       \le a^2\stE D(r\|s_m)+2a^2 n/H.
+\end{equation}
+One can use at most \(C(M+1)+M\) bits, where
+\[
+  C=\lceil\log_2(8H^{5/4})\rceil,\qquad
+  M=\lceil26\cdot 2^{24}/a^2\rceil .
+\]
+\end{lem}
+
+\begin{proof}
+At a node of a partition tree work with the conditional law there.
+Write \(s\) for its mean, \(\chi=\stE D(r\|s)\) for its entropy
+difference, and \(V=\max\{\chi,n/H\}\). By~\eqref{st-centroid},
+\(n/H\le V\le n\). Declare the node terminal if
+\(\stE\|r-s\|_{\mathcal T}^2\le a^2 V\). We call the other nodes
+continuing nodes.
+
+In the untruncated construction, split each continuing node into
+shells by the least integer \(j\ge0\) satisfying
+\(D(r\|s)\le4^j V\). The conditional shell mass is at most \(4^{1-j}\)
+when \(j\ge1\) by Markov's inequality. Within shell \(j\), subdivide
+according to a nearest point of the net of Lemma~\ref{st-net} for
+\(L=4^j V\) and \(\eta=2^{-12}a\). Break ties by a fixed ordering.
+On every resulting child of positive probability, the conditional
+prediction variance is at most \(2^{-24}a^2 4^j V\). Indeed, prediction
+by the child's mean minimizes the squared Hilbert distance in
+expectation and the selected net point already has this bound.
+Therefore any child still continuing satisfies
+\[
+  V_{\rm child}\le2^{-24}4^j V.
+\]
+
+Give the split in shell \(j\) a cost \(j+1\), and denote the cumulative
+cost along a path by \(c_*\). For a continuing node give the path
+weight \(2^{c_*}(V/n)^{1/4}\), and give terminal nodes weight zero.
+The expected weight of continuing children, conditional on their
+parent, is at most the parent weight times
+\[
+ 2^{-5}\left(1+4\sum_{j\ge1}2^{-j/2}\right)<\tfrac12 .
+\]
+In fact the ratio of weights in a continuing child is at most
+\(2^{-5}2^{3j/2}\), and the displayed bound uses the shell masses.
+The root weight is at most one. At depth \(\ell\) the expected weight
+is consequently at most \(2^{-\ell}\), also when some children are
+removed.
+
+Now impose the budget \(C\) in the statement. At a continuing node
+with remaining budget \(b=C-c_*\), keep shells \(j<b\) and combine
+all \(j\ge b\) into an overflow event, including the whole node when
+\(b=0\). Its conditional probability is at most \(4\cdot2^{-b}\), by
+the tail bound on \(D(r\|s)\). Because \(V/n\ge1/H\), this is bounded
+by \(4H^{1/4}2^{-C}\) times the current path weight. Summing over
+depths, the total probability of overflow is at most
+\(8H^{1/4}2^{-C}\le1/H\).
+
+On overflow use one final subdivision by a global net from
+Lemma~\ref{st-net} with \(s=\stId/d,\ L=n,\ \eta=a\).
+It covers all states and bounds the conditional prediction variance
+in each resulting cell by \(a^2 n\). Thus overflow contributes at
+most \(a^2 n/H\). On ordinary terminal cells the stopping rule and
+\(V\le\chi+n/H\) give the first term of~\eqref{st-partbound} plus at
+most another \(a^2 n/H\). The nonnegative entropy differences of
+overflow cells may be included in that first term.
+
+Encode each ordinary split by \(j\) ones and a zero followed by a
+fixed \(M\)-bit net index. At a node with budget \(b\), a run of \(b\)
+ones without a zero denotes overflow and is followed by a final net
+index. At \(b=0\) only that final index is needed if the node is
+continuing. The tree determines all stopping decisions from the path.
+Padding gives the stated bit count. The truncated tree is finite.
+Shell and nearest-point tests are Borel, and null events, including
+support exceptions, may be assigned arbitrary valid outputs.
+\end{proof}
+
+\section{Online decoding and the entropy sum}
+
+Fix a probability vector \(q\) on the \(H\) output times. We first
+construct a deterministic simulator for the weighted mean squared error
+with weights \(q\), always using the normalized observables \(O_t/w\).
+At step \(t\), form
+\[
+ r_t=\mathcal E_{t,X_t}(s_{t-1}),\qquad s_0=\rho_0,
+\]
+and retain the cell of \(r_t\) in a prescribed partition. Decode to
+its centroid \(s_t=\stE[r_t\mid m_t]\). The output before restoring
+the factor \(w\) is \(\sttr((O_t/w)s_t)\). Each partition is based on
+the unconditional law of \(r_t\), determined inductively by the
+preceding partitions and the input laws. Only the current cell index
+persists. The centroids and the partitions are part of the specified
+time-dependent rules.
+
+Put \(D_t=r_t-s_t\). For each output \(u\),
+\[
+ \sttr((O_u/w)(\rho_u-s_u))
+    =\sum_{t=1}^u \sttr(A_{t,u}D_t).
+\]
+The term from time \(t\) has conditional mean zero given \(m_t\)
+and the inputs at times \(t+1,\ldots,u\), by centroid decoding and
+independence. Every later term is measurable given the same information.
+Thus distinct terms are orthogonal in expectation. Define
+\[
+ W_t=\sum_{u=t}^H q_u b_{t,u},\qquad
+ \mathcal L_t(D)=\sum_{u=t}^H q_u\stE|\sttr(A_{t,u}D)|^2
+\]
+for fixed traceless Hermitian \(D\), with fresh suffixes in this
+definition. Independence shows that the total normalized weighted risk
+is exactly \(\sum_t\stE\mathcal L_t(D_t)\).
+
+When \(W_t>0\), the form \(\mathcal L_t(D)\) equals
+\(W_t\|D\|_{\mathcal T_t}^2\) for a probability law of norm-one tests.
+Indeed, weight each test in the mixture by its squared oscillation,
+normalize by \(W_t\), and subtract the spectral midpoint times the
+identity from the test before dividing it by its oscillation. The
+subtracted scalar vanishes against \(D\), and zero oscillations have
+zero weight. If \(W_t=0\), the form vanishes and a single cell suffices.
+
+Use Lemma~\ref{st-part} for these laws and let
+\(G_t=\stE D(r_t\|s_t)=\stE[S(s_t)-S(r_t)]\).
+We obtain
+\begin{equation}\label{st-risk}
+ \sum_t\stE\mathcal L_t(D_t)
+  \le a^2\sum_t W_t G_t+2a^2 n,
+\end{equation}
+since \(W_t\le1\). To estimate the first sum put
+\(P_t=n\ln 2-\stE S(s_t)\), so \(0\le P_t\le n\ln2\).
+By independence of the fresh input,~\eqref{st-entropy} implies
+\(G_t\le P_{t-1}-P_t+h_t\).
+For a fixed output \(u\), summation by parts gives
+\[
+ \begin{aligned}
+ \sum_{t=1}^u b_{t,u}(P_{t-1}-P_t)
+   &=b_{1,u}P_0+\sum_{t=1}^{u-1}(b_{t+1,u}-b_{t,u})P_t-b_{u,u}P_u\\
+   &\le b_{u,u}n\ln2\le n\ln2 .
+ \end{aligned}
+\]
+Averaging with \(q_u\) yields \(\sum_t W_t G_t\le n\ln2+J\).
+Take
+\[
+ a^2=\frac{\varepsilon^2}{2(2n+n\ln2+J)}.
+\]
+Then~\eqref{st-risk} is at most \(\varepsilon^2/2\), with the memory
+in Theorem~\ref{st-weighted}.
+
+To obtain one machine for all output times, take the convex hull of
+the normalized risk vectors of deterministic machines at this bit
+bound. If it missed the open set
+\(\{z\in\mathbb R^H:z_u<\varepsilon^2\text{ for all }u\}\),
+finite-dimensional convex separation would give a nonzero normal
+whose value on the hull is at least its supremum on that set. All
+coordinates of the normal must be nonnegative because the set is
+unbounded downwards. Normalization gives a probability vector \(q\)
+for which the weighted risk is at least \(\varepsilon^2\), a
+contradiction. A point of the hull inside the set is a finite mixture,
+implemented by the shared random tape. Restoring \(w\) proves
+Theorem~\ref{st-weighted}.
+
+\begin{proof}[Proof of Theorem~\ref{st-main}]
+A unital channel does not decrease entropy, by data processing from
+\(\stId/d\). By entropy concavity, which also follows from
+\eqref{st-centroid},~\eqref{st-replace} admits
+\(h_t=n\ln2\,\stE p_{t,X_t}\). The replacement part of the adjoint
+is scalar. Thus by independence of \(X_t\) from \(A_{t,u}\),
+\[
+ b_{t-1,u}\le \stE(1-p_{t,X_t})^2\, b_{t,u}.
+\]
+It follows from \(p\le1-(1-p)^2\) that
+\(b_{t,u}h_t\le n\ln2\,(b_{t,u}-b_{t-1,u})\).
+This telescopes to \(J\le n\ln2\), giving the first bound.
+
+For arbitrary channels, use just one global net at each step with
+\(s=\stId/d,\ L=n,\ \eta=\varepsilon/\sqrt{2nH}\)
+in Lemma~\ref{st-net} for the current test law. Decode each nearest
+cell by its centroid. The squared prediction loss is at most
+\(\varepsilon^2/(2H)\) per step by least squares. The same
+orthogonality calculation and convex separation give the result
+using at most \(\lceil52 n H/\varepsilon^2\rceil\) bits.
+\end{proof}
+
+\section{Forgetting and a single simulator for all times}
+
+Assume that for each start time, every fixed traceless Hermitian \(D\)
+and every \(\ell\ge1\), the root mean square trace norm after the
+next \(\ell\) channels is at most \(c e^{-\ell/\tau}\|D\|_1\),
+where \(c,\tau\ge1\). Set
+\(L=\lceil\tau\ln(4c/\varepsilon)\rceil\).
+Start a simulator of length \(2L\) just after times \(0,L,2L,\ldots\),
+each with normalized accuracy \(\varepsilon/2\). The first starts
+from the actual state and the others from a fixed state. Use the first
+for steps \(1,\ldots,2L\), and each subsequent simulator for its last
+\(L\) outputs. At most two are needed at once.
+
+At a restart the difference between the true and chosen initial states
+has trace norm at most two and is independent of the following inputs.
+Conditioning on it, the resulting normalized output error after at
+least \(L\) steps has root mean square at most
+\(2ce^{-L/\tau}\le\varepsilon/2\). The triangle inequality and
+Theorem~\ref{st-main} give a single simulator with squared error at most
+\(\delta^2\) at each time. This implies the same bound after averaging
+over every prefix. Its memory is \(O(n\varepsilon^{-2}\log_2(2L))\)
+under~\eqref{st-replace}, or \(O(nL\varepsilon^{-2})\) in general.
+With \(c\le(n+1)^b\) for fixed \(b\ge1\), the former bound is at most
+a polynomial in \(n\varepsilon^{-2}\), depending only on \(b\), times
+\(\log_2(2+\tau)\).
+
+\section{A lower bound from independent phase rotations}\label{st-lower}
+
+\begin{thm}\label{st-hard}
+Suppose \(0<\varepsilon\le1/4\), set
+\(k=\lfloor\log_2(1/(8\varepsilon^2))\rfloor\), and take \(n\ge2k\).
+For every \(H\ge1\) there is a device of the form~\eqref{st-replace},
+unital during its first \(2H\) steps and permanently reset thereafter,
+with \(c=2,\ \tau=3H\). Every simulator satisfying
+\[
+  \frac1{2H}\sum_{t=1}^{2H}\stE|f_t-\widehat f_t|^2\le\delta^2
+\]
+requires \(\Omega(n\varepsilon^{-2}\log_2(2H))\) retained bits.
+\end{thm}
+
+\begin{proof}
+Write \(m=2^k\), \(r=n-k\) and \(N=mr\). Use \(k\) qubits for a
+uniform classical label \(j\in\{1,\ldots,m\}\) and put the other
+\(r\) qubits in
+\((|0\rangle+|1\rangle)/\sqrt2\) each. At each of the first \(H\)
+steps supply \(N\) independent uniform angles \(\theta_{t,j,l}\)
+on the circle, fresh at each step. Conditional on the register value
+\(j\), apply \(\operatorname{diag}(1,e^{i\theta_{t,j,l}})\) to each
+data qubit \(l=1,\ldots,r\). Write
+\(\Phi_{t,j,l}=\sum_{s=1}^t\theta_{s,j,l}\) modulo \(2\pi\).
+The density matrix is block diagonal, with each label having weight
+\(1/m\). The normalized readout through time \(H\) is zero.
+
+The next independent input chooses a uniform \(l\) and, independently,
+fair signs \(\xi_j\) and equiprobable quadratures
+\(q_j\in\{\cos,\sin\}\), all independent across \(j\).
+Swap data qubit \(l\) into the first data position. Controlled by the
+label, conjugate the fixed Pauli \(X\) readout to \(\xi_j X\) for
+cosine or to \(\xi_j Y\) for sine. These are unitary changes since
+each indicated matrix has eigenvalues \(1,-1\). The physical
+observable is \(wX\) on the first data position. Identity channels and
+fixed inputs on the remaining steps through \(2H\) keep the same
+normalized signal
+\[
+ F=\frac1m\sum_{j=1}^m \xi_j q_j(\Phi_{H,j,l}).
+\]
+The query acts at time \(H+1\), so there are \(H\) copies of this
+readout in the error criterion. From time \(2H+1\) on, always replace
+the whole register by a fixed state. Any segment missing these resets
+has length at most \(2H\) and \(2e^{-2/3}>1\). A segment including a
+reset sends traceless matrices to zero. This proves the claimed
+contraction.
+
+Condition on the entire independent random tape \(R\) of a simulator
+with \(B\) retained bits and write \(M_t\) for its retained state.
+Index phase coordinates by \(a=(j,l)\). Put
+\[
+ z_{t,a}=\stE[e^{i\Phi_{t,a}}\mid M_t,R],\qquad
+ Q_t=\stE\sum_a |z_{t,a}|^2,\qquad Q_0=N .
+\]
+After the query all predictions are functions of \(M_H,R\) and the
+query. Their normalized mean squared errors are at least the squared
+error of the conditional mean of \(F\) given this information. On
+averaging over the query, distinct coordinates with different labels
+have vanishing cross terms by independence of the signs. Averaging the
+two quadratures gives half the squared complex error, and averaging
+over \(l\) gives the bound
+\[
+ \frac{1}{2m^2 r}\sum_a\stE|e^{i\Phi_{H,a}}-z_{H,a}|^2
+       =\frac{1}{2m}(1-Q_H/N).
+\]
+This cannot exceed \(2\varepsilon^2\), so \(Q_H\ge N/2\)
+by \(m\le1/(8\varepsilon^2)\).
+
+Just before compression at step \(t\le H\), the conditional mean
+vector given the old state, tape and new angles is
+\(u_a=z_{t-1,a}e^{i\theta_{t,a}}\), by independence. Since \(M_t\)
+is a function of precisely that information, iterated conditioning
+and orthogonal projection give
+\begin{equation}\label{st-qdrop}
+ Q_{t-1}-Q_t=\stE\sum_a|u_a-z_{t,a}|^2\ge0.
+\end{equation}
+Thus \(Q_{t-1}\ge N/2\) throughout. The old vector has squared norm
+at least \(N/3\) with probability at least \(1/4\), since that norm
+squared is bounded by \(N\). On this event at least \(G\ge N/9\)
+coordinates have magnitude at least \(1/2\), because the squared norm
+is at most \(G+(N-G)/4\) if there are \(G\) such coordinates.
+
+Fix the tape and old state in that event. For each of these \(G\)
+coordinates, \(u_a\) is uniform on a circle of radius at least \(1/2\),
+independently over coordinates. For any fixed center in the plane,
+the chance of lying within
+\[
+ y=2^{-5-18B/N}
+\]
+of it is at most \(2y\). Indeed, if the intersection is nonempty,
+fix one point in it. All others lie within chord length \(2y\) of
+that point. The shortest angular distance is at most \(2\pi y\)
+since a chord of angle \(\alpha\in[0,\pi]\) on such a circle has
+length at least \(\alpha/\pi\).
+
+For the fixed tape there are at most \(2^B\) possible vectors
+\(z_t\). For any one of these, squared distance below \(Gy^2/2\)
+requires at least half the good coordinates to lie within \(y\).
+A union bound over subsets and vectors gives probability at most
+\[
+ 2^B 2^G (2y)^{G/2}=2^{B-G-9BG/N}\le2^{-G}\le1/2.
+\]
+Consequently~\eqref{st-qdrop} is at least \(Ny^2/144\), accounting
+also for the probability of the old-state event. Summation gives
+\(HNy^2/144\le N/2\), hence
+\[
+ B\ge (N/36)\log_2\bigl(H/(72\cdot2^{10})\bigr).
+\]
+
+For a bound also at small \(H\), fix the tape. The terminal phases
+are independent uniform angles. For any fixed vector \(z\) with
+entries of magnitude at most one, the real inner product
+\(U_z=\operatorname{Re}\sum_a\overline{z_a}e^{i\Phi_{H,a}}\)
+is a sum of independent, symmetric variables bounded by one in
+absolute value. Each variable has exponential moment at argument
+\(\lambda\) at most \(\cosh\lambda\le e^{\lambda^2/2}\), the latter
+inequality following from the power series. The exponential of the
+maximum over the codebook is bounded by the sum of the exponentials.
+Averaging also over the tape, Jensen's inequality at \(\lambda=1/2\)
+therefore gives
+\[
+ Q_H/2=\stE U_{z_H}/2\le B\ln2+N/8,
+\]
+where the equality uses the defining conditional mean. Thus
+\(B\ge N/(8\ln2)\). Combined with the preceding logarithmic bound
+this gives \(B=\Omega(N\log_2(2H))\) for all integers \(H\ge1\).
+Finally \(m>1/(16\varepsilon^2)\) and \(r\ge n/2\), as required.
+\end{proof}
+
+\section{Scope}
+
+Repeated replacement of a proper subsystem can reduce entropy while
+leaving observables of a different subsystem unchanged. For example,
+resetting one maximally mixed qubit to a pure state costs \(\ln 2\)
+in~\eqref{st-entropy}, even if a readout on a second qubit has
+oscillation one at every earlier cut. Appending a permanent reset after
+a long finite run gives the memory hypothesis as in
+Theorem~\ref{st-hard}. This shows why the weighted entropy estimate
+alone does not give a logarithmic theorem for all channels.
+The unrestricted independent-input conjecture remains open here.
+
+\paragraph{Acknowledgment.}
+The proof, checks and exposition were developed with OpenAI Codex
+in a research session directed by Markus Baumann.
+\small
+\raggedright
+\begin{thebibliography}{9}
+\bibitem{stream-source}
+\emph{How much classical memory is a noisy quantum memory worth?}
+23 December 2026, independent-input section, Theorem 10 and its
+supplementary proof.
+\href{https://github.com/eybmits/research-marginalia/blob/45b5a35ca9c978751006e9e1d4c9fea8561394e7/papers/quantum-dynamics-and-learning/noisy-quantum-memory/paper.tex#L129-L165}{Versioned statement}.
+
+\bibitem{stream-bk}
+H. Barnum and E. Knill.
+\emph{Reversing quantum dynamics with near-optimal quantum and
+classical fidelity}.
+\href{https://arxiv.org/abs/quant-ph/0004088}{arXiv:quant-ph/0004088}.
+
+\bibitem{stream-bjl}
+N. G. Boddu, R. Jain and H.-H. Lin.
+\emph{On relating one-way classical and quantum communication
+complexities}. Quantum 7 (2023), 1010.
+\href{https://arxiv.org/abs/2107.11623v5}{arXiv:2107.11623v5}.
+
+\bibitem{stream-lindblad}
+G. Lindblad.
+\emph{Completely positive maps and entropy inequalities}.
+Communications in Mathematical Physics 40 (1975), 147--151.
+\href{https://doi.org/10.1007/BF01609396}{doi:10.1007/BF01609396}.
+
+\bibitem{stream-ruskai}
+M. B. Ruskai.
+\emph{Inequalities for quantum entropy: a review with conditions for
+equality}. Sections 5--7.
+\href{https://arxiv.org/abs/quant-ph/0205064}{arXiv:quant-ph/0205064}.
+\end{thebibliography}
+
+\end{document}

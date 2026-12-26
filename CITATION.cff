@@ -6,7 +6,7 @@ authors:
   - family-names: Baumann
     given-names: Markus
     affiliation: "Ludwig-Maximilians-Universität München"
-date-released: 2026-12-23
+date-released: 2026-12-26
 url: "https://github.com/eybmits/research-marginalia"
 repository-code: "https://github.com/eybmits/research-marginalia"
 abstract: "Short research papers, pilot studies, benchmarks, and negative results with evidence and reproducibility materials."
@@ -20,6 +20,17 @@ preferred-citation:
   year: 2026
   url: "https://github.com/eybmits/research-marginalia"
 references:
+  - type: generic
+    title: "Classical memory for quantum streams with independent inputs"
+    authors:
+      - family-names: Baumann
+        given-names: Markus
+    collection-title: "Research Marginalia"
+    version: "1.0"
+    date-published: 2026-12-26
+    year: 2026
+    url: "https://github.com/eybmits/research-marginalia/releases/tag/independent-stream-memory-v1.0"
+    notes: "Not peer reviewed"
   - type: generic
     title: "One T gate per step makes a quantum memory exponentially costly to replace"
     authors:
