@@ -1,0 +1,7 @@
+theta=0.50: count at S=1e2,1e4,1e6,1e8,1e10: 5.33 14.23 27.43 42.55 57.08 | ln^2 S/(2 pi^2 theta): 2.15 8.60 19.34 34.38 53.72
+   slope of sqrt(count) per ln S: 0.2241, predicted 0.3183
+theta=0.33: count at S=1e2,1e4,1e6,1e8,1e10: 7.43 20.41 35.50 50.01 64.29 | ln^2 S/(2 pi^2 theta): 3.22 12.89 29.01 51.57 80.58
+   slope of sqrt(count) per ln S: 0.2055, predicted 0.3898
+theta=1.00: count at S=1e2,1e4,1e6,1e8,1e10: 3.17 7.88 14.75 23.77 34.94 | ln^2 S/(2 pi^2 theta): 1.07 4.30 9.67 17.19 26.86
+   slope of sqrt(count) per ln S: 0.2249, predicted 0.2251
+finite cutoff tau, theta=1/2, S=1e4 (count | formula): 6e+01: 6.33|3.40 1e+03: 8.76|5.24 1e+04: 10.44|6.45 1e+06: 12.91|8.06 1e+08: 14.10|8.60

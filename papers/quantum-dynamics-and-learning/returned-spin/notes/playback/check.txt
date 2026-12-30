@@ -1,0 +1,15 @@
+U(1) chain, strong inputs                    Thm1 9e-16 | Thm2 2e-15 | mean kernel=1: 7e-16 | ordered spectra, each sign: True | K-1 max 1.74, playback-1 max 1.15, steady purity x D 1.00
+Ising chain, strong inputs                   Thm1 4e-16 | Thm2 1e-15 | mean kernel=1: 2e-15 | ordered spectra, each sign: True | K-1 max 0.52, playback-1 max 0.30, steady purity x D 1.00
+Haar random (no symmetry): own playback      Thm1 4e-16 | Thm2 2e-01 | mean kernel=1: 8e-16 | ordered spectra, each sign: True | K-1 max 0.53, playback-1 max 0.10, steady purity x D 1.00
+Haar random: playback by U^T                 Thm1 4e-16 | Thm2 1e-15 | mean kernel=1: 8e-16 | ordered spectra, each sign: True | K-1 max 0.53, playback-1 max 0.11, steady purity x D 1.00
+U(1) chain, biased background .6             Thm1 7e-14 | Thm2 9e-15 | mean kernel=1: 7e-14 | ordered spectra, each sign: True | K-1 max 14.30, playback-1 max 8.75, steady purity x D 3.42
+same, coherent (X) inputs                    Thm1 9e-16 | Thm2 1e-15 | mean kernel=1: 7e-14 | ordered spectra, each sign: True | K-1 max 1.25, playback-1 max 0.32, steady purity x D 3.42
+Ising chain, biased background .6            Thm1 4e-15 | Thm2 1e+01 | mean kernel=1: 6e-14 | ordered spectra, each sign: False | K-1 max 1.30, playback-1 max 14.52, steady purity x D 1.63
+Ising + depolarising noise                   Thm1 2e-15 | Thm2 1e-15 | mean kernel=1: 4e-15 | ordered spectra, each sign: True | K-1 max 0.20, playback-1 max 0.11, steady purity x D 1.00
+biased U(1) + dephasing noise                Thm1 2e-14 | Thm2 8e-15 | mean kernel=1: 2e-14 | ordered spectra, each sign: True | K-1 max 9.38, playback-1 max 9.26, steady purity x D 2.52
+biased U(1) + matching thermal damping       Thm1 2e-14 | Thm2 2e-14 | mean kernel=1: 1e-14 | ordered spectra, each sign: True | K-1 max 5.12, playback-1 max 4.63, steady purity x D 2.52
+biased U(1) + cold damping (mismatch)        Thm1 8e-15 | Thm2 9e+00 | mean kernel=1: 1e-14 | ordered spectra, each sign: True | K-1 max 11.11, playback-1 max 3.20, steady purity x D 4.38
+charge law n=5: sum g = 1.0000000000, mean exit time = 5.00000000, |sum of all responses - total memory charge| = 2.1e-15, min g 1.2e-15
+charge law n=6: sum g = 1.0000000000, mean exit time = 6.00000000, |sum of all responses - total memory charge| = 3.1e-15, min g 1.1e-15
+charge law n=7: sum g = 1.0000000000, mean exit time = 7.00000000, |sum of all responses - total memory charge| = 1.2e-14, min g 1.3e-16
+charge law n=6: sum g = 0.2093412684, mean exit time = 1.44363544, |sum of all responses - total memory charge| = 1.6e-01, min g 1.8e-16

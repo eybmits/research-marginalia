@@ -1,0 +1,13 @@
+B T=2 m=3: trace distance <= 0.0815 (includes sampling noise); noise-free upper estimate sqrt(dim*Tr D1 D2)/2 = 0.0940;  4T^2/D=2.000
+B T=2 m=4: trace distance <= 0.0425 (includes sampling noise); noise-free upper estimate sqrt(dim*Tr D1 D2)/2 = 0.0491;  4T^2/D=1.000
+B T=2 m=5: trace distance <= 0.0227 (includes sampling noise); noise-free upper estimate sqrt(dim*Tr D1 D2)/2 = 0.0262;  4T^2/D=0.500
+B T=2 m=6: trace distance <= 0.0116 (includes sampling noise); noise-free upper estimate sqrt(dim*Tr D1 D2)/2 = 0.0133;  4T^2/D=0.250
+B T=3 m=3: trace distance <= 0.1556 (includes sampling noise); noise-free upper estimate sqrt(dim*Tr D1 D2)/2 = 0.1776;  4T^2/D=4.500
+B T=3 m=4: trace distance <= 0.0769 (includes sampling noise); noise-free upper estimate sqrt(dim*Tr D1 D2)/2 = 0.0898;  4T^2/D=2.250
+B T=3 m=5: trace distance <= 0.0389 (includes sampling noise); noise-free upper estimate sqrt(dim*Tr D1 D2)/2 = 0.0461;  4T^2/D=1.125
+B T=3 m=6: trace distance <= 0.0197 (includes sampling noise); noise-free upper estimate sqrt(dim*Tr D1 D2)/2 = 0.0231;  4T^2/D=0.562
+C T=2 m=4: trace distance <= 0.0042 (includes sampling noise); noise-free upper estimate sqrt(dim*Tr D1 D2)/2 = 0.0046;  4T^2/D=1.000
+C T=2 m=6: trace distance <= 0.0006 (includes sampling noise); noise-free upper estimate sqrt(dim*Tr D1 D2)/2 = 0.0000;  4T^2/D=0.250
+C T=2 m=8: trace distance <= 0.0009 (includes sampling noise); noise-free upper estimate sqrt(dim*Tr D1 D2)/2 = 0.0000;  4T^2/D=0.062
+C T=3 m=4: trace distance <= 0.0733 (includes sampling noise); noise-free upper estimate sqrt(dim*Tr D1 D2)/2 = 0.0946;  4T^2/D=2.250
+C T=3 m=6: trace distance <= 0.0217 (includes sampling noise); noise-free upper estimate sqrt(dim*Tr D1 D2)/2 = 0.0256;  4T^2/D=0.562

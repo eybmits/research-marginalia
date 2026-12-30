@@ -1,0 +1,154 @@
+\documentclass[aps,prl,reprint,floatfix,superscriptaddress,nofootinbib]{revtex4-2}
+\input{preamble}
+\begin{document}
+\title{Returned spin reveals quantum memory}
+\author{Markus Baumann}
+\affiliation{Ludwig-Maximilians-Universit\"at M\"unchen, Munich, Germany}
+\date{30 December 2026}
+\begin{abstract}
+A spin that meets a hidden environment leaves something behind. We bound what can come back. If the environment keeps only classical records between encounters, later spins recover at most half of the lost polarization, summed over all delays and three axes, unless the outputs carry excess noise. This holds for any coupling and any environment size. A finite, initially random environment that conserves total spin returns all but a finite amount. The gap certifies quantum memory from two-time correlations, including memories that no single delay reveals on its own.
+\end{abstract}
+\maketitle
+
+\head{Introduction}
+An environment that remembers acts back on the systems that touch it~\cite{Breuer2016,Milz2021}. Often its memory can be replaced by a notebook: the environment measures, writes down the result, and conditions its later action on the record. Sometimes it cannot, because the environment stores quantum information~\cite{Giarmatzi2021,Taranto2024,Rosset2018}. The distinction decides whether correlated noise can be undone by feedback, and whether the environment can be simulated by sampling classical trajectories. It must usually be drawn from the outside, since only the systems that pass by are accessible.
+
+A process with classical memory is separable across its time steps, so entanglement across them certifies quantum memory~\cite{Giarmatzi2021}. Existing tests compare the evolution at two times~\cite{Backer2024,Santos2026} or at a fixed number of times~\cite{Beyer2026,Sajnok2026}, or optimize a witness for the process at hand~\cite{Giarmatzi2021,Sander2026}. Tighter limits hold for classical memories of fixed dimension~\cite{Zambon2026}. What has been missing is a simple physical quantity that bounds a classical memory however large it is and however long one waits.
+
+Here we show that the returned spin is such a quantity. Send a stream of fresh, randomly oriented spins past the memory, one after the other [Fig.~\ref{fig:law}(a)]. Each loses some polarization on contact, and part of it reappears in later spins. We prove that
+\begin{equation}
+\text{returned}\;\le\;\tfrac12\,(\text{absorbed}+\text{excess output noise})
+\label{eq:words}
+\end{equation}
+for every classical memory. The noise term is needed, because a classical record can be copied into many outputs, but the copies are then correlated. If the outputs are unpolarized and uncorrelated, at most half returns. A finite, initially random environment that conserves total spin adds no noise and returns everything except a finite amount. Its returned fraction tends to one whenever absorption grows without limit.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig1.pdf}
+\caption{(a) Fresh spins meet a hidden memory one at a time. Inputs are prepared in random directions and outputs are measured. (b) Fraction of the absorbed spin that later outputs return, for one hidden qubit and white outputs. A coherent exchange contact returns all of it. If the hidden qubit is measured along $z$ after every contact, the fraction stays below $1/2$ (dashed), the classical limit for white outputs. An XY contact approaches the limit when it is weak.}
+\label{fig:law}
+\end{figure}
+
+\head{Setting}
+Spins-$\frac12$ labeled $j=1,\dots,L$ arrive in the maximally mixed state, independent of one another and of the memory. Spin $j$ interacts with the memory once, in an arbitrary way that may change with $j$, and leaves. The \emph{echo} of input $i$ in output $j\ge i$ is
+\begin{equation}
+g_{ij}=\sum_{a=x,y,z}\Big[\av{\sigma_a^{(j)}}_{i:\,(\id+\sigma_a)/2}-\av{\sigma_a^{(j)}}\Big],
+\label{eq:echo}
+\end{equation}
+the change of the output polarization along $a$ when input $i$ is polarized along $a$, summed over the three axes. The same-contact term $g_{jj}$ is what spin $j$ keeps, with $g_{jj}=3$ for a spin that passes undisturbed. We therefore define
+\begin{equation}
+\begin{gathered}
+A=\sum_{j}(3-g_{jj}),\qquad R=\sum_{i<j}g_{ij},\\
+X=\sum_a\Var\Big(\sum_j\sigma_a^{(j)}\Big)-3L,
+\end{gathered}
+\label{eq:ARX}
+\end{equation}
+the absorbed spin, the returned spin, and the excess noise of the outputs. ``Absorbed'' means lost from the passing spin, by transfer, rotation, or dephasing. The excess noise vanishes for white outputs, that is, unpolarized and mutually uncorrelated ones.
+
+The memory is \emph{classical} if at some moment between any two successive contacts it is reduced to a classical record~\cite{Giarmatzi2021,Taranto2024}. The record may have any size and may be processed in any way. The contacts themselves may be fully quantum. The size matters: at fixed dimension, such measure-and-prepare memories can outperform classical systems~\cite{Vieira2025}.
+
+\head{Theorem 1}
+Every classical memory obeys
+\begin{equation}
+2R\;\le\;A+X .
+\label{eq:half}
+\end{equation}
+This is Eq.~\eqref{eq:words}, and white outputs give $R/A\le\frac12$. No assumption is made about the coupling, about conservation laws, or about stationarity.
+
+\head{Proof}
+Realize each mixed input as half of a maximally entangled pair whose other half, the reference $j'$, is kept. Correlations with the reference reproduce the echoes, $\av{\sigma_a^{T(i')}\sigma_a^{(j)}}=G_{aa}(i\!\to\! j)$, whose sum over $a$ is $g_{ij}$. Consider
+\begin{equation}
+\bm T=\sum_j\bm T_j,\qquad T_{j,a}=\sigma_a^{(j)}-\sigma_a^{T(j')} .
+\label{eq:T}
+\end{equation}
+The operators $-\sigma_a^{T}/2$ obey the spin algebra, so $\bm S_j=\bm T_j/2$ is the total spin of two spins-$\frac12$. It vanishes on the state left by a spin that passes undisturbed, which acts as the singlet. References are uncorrelated with each other and with earlier outputs. Expanding the square gives
+\begin{equation}
+\av{\bm T_j^2}=2(3-g_{jj}),\qquad \sum_a\Var(T_a)=2A-2R+X .
+\label{eq:total}
+\end{equation}
+
+Now let the memory be classical. Given the full record $r$, the pairs $(j,j')$ are in a product state: whatever connects them has passed through the record. Variances add for product states and can only grow under mixing, so
+\begin{equation}
+\sum_a\Var(T_a)\ge\E_r\sum_j\big[\av{\bm T_j^2}_r-|\av{\bm T_j}_r|^2\big].
+\label{eq:sep}
+\end{equation}
+Let $p$ be the weight of a pair on total spin one. Then $\av{\bm S_j^2}=2p$, while $|\av{\bm S_j}|\le p$ because $\bm S_j$ does not connect the singlet to the triplet. Hence $|\av{\bm T_j}|^2\le 4p^2\le\frac12\av{\bm T_j^2}$. The right side of Eq.~\eqref{eq:sep} is therefore at least $\frac12\sum_j\av{\bm T_j^2}=A$. With Eq.~\eqref{eq:total} this is $2A-2R+X\ge A$. $\square$
+
+The physical content is an uncertainty relation. A memory that returned all three components would bring the total spin of inputs and outputs into a singlet, which is impossible without entanglement between different contacts. Total-spin variances have long been used to detect entanglement in atomic ensembles~\cite{Toth2007,Toth2010,Vitagliano2011,Behbood2014}; here the ensemble is spread over time, and because contacts may be quantum, each party is an input-output pair.
+
+\head{The limit is sharp}
+Couple each spin to one hidden qubit by $e^{-i\theta(\sigma_x\sigma_x+\sigma_y\sigma_y)/2}$ and measure the hidden qubit along $z$ after every contact. Transverse polarization moves into a correlation between the outgoing and the hidden spin, where no later output recovers it, while the $z$ component returns completely. The outputs are white and
+\begin{equation}
+\frac RA=\frac{1+\cos\theta}{3+\cos\theta}\;\longrightarrow\;\frac12\qquad(\theta\to0),
+\label{eq:sharp}
+\end{equation}
+as shown in Fig.~\ref{fig:law}(b). The weak-contact limit is the best a notebook can do without adding noise. The ratio is the same if the hidden qubit is not measured, so this test does not see a coherent XY memory. For a full swap it returns only one third, the familiar measure-and-prepare value~\cite{Massar1995,Ruskai2003}.
+
+\head{Theorem 2}
+Let the environment consist of $m$ spins-$\frac12$, initially maximally mixed, and let every contact be a unitary, or a random mixture of unitaries, that conserves the total spin of environment and passing spin. The couplings may otherwise be arbitrary and time dependent. Then the outputs are white and
+\begin{equation}
+0\le A-R\le 6m
+\label{eq:quantum}
+\end{equation}
+for every $L$. Absorption without limit thus implies $R/A\to1$, and a classical memory is excluded as soon as $A>12m$. The proof is a sum rule. Let $M_a$ be the total $\sigma_a$ of the environment in the Heisenberg picture. Conservation equates $A-R$ to $\sum_a[m-\av{M_a(0)M_a(L)}]$, and each correlator lies between $-m$ and $m$~\cite{SM}.
+
+Conservation laws have been used before to argue that a mediator is nonclassical~\cite{Feng2026}. Here conservation is not needed to exclude the classical memory; it only guarantees that a coherent one will be detected.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig2.pdf}
+\caption{(a),(b) Heisenberg chain of four hidden spins; the passing spin couples to its end for time $\tau=0.8$. (a) Strength of each echo. All lie below one, so for random inputs every single delay is compatible with a measure-and-prepare channel. (b) Returned fraction for streams of length $L$. The coherent chain passes the classical limit at $L=9$ and approaches one. The same chain measured along $z$ after each contact stays below one third. (c) Well-mixed environment of $m$ spins: largest noise $\gamma$ per contact at which quantum memory is certified by the returned spin (upper curve) and by any single delay with any state of the other inputs, if no other output is used (lower curve). Dots: single delay with all other inputs in $|0\rangle$, post-selected on all other outputs being found in $|0\rangle$.}
+\label{fig:chain}
+\end{figure*}
+
+\head{Memory hidden from each single delay}
+The law is most useful when each echo is weak, because the echoes of many delays add up. Figure~\ref{fig:chain} shows a Heisenberg chain with four hidden spins, $H=\sum_i\bm\sigma_i\!\cdot\!\bm\sigma_{i+1}$. The channel from one input to one later output, with the other inputs random, is described by the matrix $G_{ab}$ of polarization responses. It is unital, and it is entanglement breaking exactly when its trace norm is at most one~\cite{Ruskai2003,Horodecki2003}. The largest value here is $0.45$, so each delay on its own could be explained by a measurement and a new preparation. The sum over delays cannot.
+
+If the experimenter can also choose the other inputs, a single delay may suffice. With all other spins in $|0\rangle$, the same chain has a delay whose channel is not entanglement breaking. This route can close when the environment is large and slightly noisy. Consider a well-mixed environment of $m\ge3$ spins: each passing spin is swapped with one of $m$ hidden spins, chosen at random and not recorded, and every hidden spin depolarizes with probability $\gamma$ per contact. With $p=1/m$, the returned fraction is
+\begin{equation}
+\frac RA=\frac{p(1-\gamma)}{1-(1-\gamma)(1-p)},
+\label{eq:fraction}
+\end{equation}
+which also holds for one hidden spin and a partial swap of probability $p$.
+
+\head{Theorem 3}
+In the well-mixed environment, let $\nu=1-R/A$ and $w=(1-\gamma)/m$. If
+\begin{equation}
+\nu\,[\nu+2(1-\nu-w)]\ge4w^2,
+\label{eq:hidden}
+\end{equation}
+the channel from any input to any single later output is entanglement breaking for every state of the other inputs, entangled ones included. The returned spin nevertheless violates Eq.~\eqref{eq:half} whenever $\gamma<1/(m+1)$. For large $m$, Eq.~\eqref{eq:hidden} reads $\gamma\gtrsim2/m^3$.
+
+The proof writes the channel output as a mixture of the input with weight $w$ at most, of the other inputs, and of white noise with weight $\nu$. The noise covers the small coherent part $w$ long before it exhausts the sum over delays~\cite{SM}. The ratio of the two noise limits grows as $m^2/2$ [Fig.~\ref{fig:chain}(c)] and is forty for ten hidden spins. 
+
+The theorem concerns a single delay on its own. Using the other outputs as well makes single-delay tests stronger. We computed exactly the case where all other inputs are $|0\rangle$ and one post-selects on finding all other outputs in $|0\rangle$. This test works up to $\gamma\simeq2/m^2$ [dots in Fig.~\ref{fig:chain}(c)], still below the limit $1/(m+1)$ of the returned spin, by a factor that grows as $m/2$. For ten spins the factor is $4.5$. We have not optimized over all conditioned tests.
+
+That quantum memory can escape all pairwise tests was recently shown with a three-time witness and observed with superconducting qubits~\cite{Beyer2026}. Theorem~1 uses an unlimited number of times in a single linear sum. Theorem~3 shows that, in this model, no choice of the other inputs lets one delay alone replace it.
+
+\head{How long without a classical reduction}
+Violation of Eq.~\eqref{eq:half} shows that the memory was not classical at every step. It does not show that quantum information survived any particular delay. A weaker hypothesis can be tested with the same data. Suppose the memory becomes classical at fixed moments, at least once in every $k$ contacts, and is otherwise fully quantum. Group the contacts between classical moments into runs. A run of $n$ contacts is a system of $2n$ spins-$\frac12$ with total spin at most $n$, and the last step of the proof becomes $|\av{\bm S}|^2\le\frac{n}{n+1}\av{\bm S^2}$. For echoes that depend only on the delay and white outputs, let $\lambda=\lim(A-R)/L$ be the spin lost per contact and $A_n$ the net uptake during the first $n$ contacts of a stream. Such a memory exists only if
+\begin{equation}
+\lambda\ge\min_{1\le n\le k}\frac{A_n}{n(n+1)} .
+\label{eq:k}
+\end{equation}
+For $k=1$ this is the factor one half. In the noisy chain, the environment holds a spin of about $3m$ and loses a fraction $\gamma$ of it per contact, whereas $A_n$ saturates near $3m$. For weak noise the excluded run length therefore grows as $k\simeq\gamma^{-1/2}$, independent of the size of the environment, in agreement with exact numerics~\cite{SM}. At $\gamma=1\%$ and $\tau=0.8$ the test excludes runs of up to nine contacts.
+
+\head{Experiment}
+The test needs product preparations and single-spin readout, and no access to the memory. Choose an axis $a$, prepare each input in an eigenstate of $\sigma_a$ with random sign $\eta_j=\pm1$, and measure every output along $a$ with result $s_j=\pm1$. Averaged over the signs, the inputs are maximally mixed, and Theorem~1 becomes
+\begin{equation}
+W=\frac1L\sum_a\Big\langle 2\sum_{i<j}\eta_is_j+\sum_j\eta_js_j-\Big(\sum_js_j\Big)^{\!2}\,\Big\rangle\le0
+\label{eq:W}
+\end{equation}
+for every classical memory. All terms are sample means, so $W$ has no finite-sample bias. We simulated the smallest version, in which one hidden qubit and one port qubit that is reset between contacts interact by $e^{-i\tau\bm\sigma\cdot\bm\sigma}$ with $\tau=0.45$. With $L=40$ contacts, $1\%$ depolarization of the memory per contact, $1\%$ readout error, and $300$ runs per axis, we find $W=1.51\pm0.05$. If the hidden qubit is measured after every contact, $W=-0.63\pm0.12$. Mid-circuit reset and exchange gates of this kind are available on several platforms.
+
+The preparation and the measured axes must be trusted. The signs must be fresh in every run, the axis must be chosen at random from run to run, and the device must have no access to either. A classical device that knows the axis can return everything along it. A bias or correlation in the preparation, incomplete reset of the port, or the selective loss of runs can mimic a violation. Imperfect readout that acts as one fixed channel for all axes cannot, because it can be absorbed into the contact. It does reduce $W$. At weak contact the test tolerates only readout errors well below $p$ and needs many runs~\cite{SM}.
+
+\head{Relation to earlier work}
+Theorem~1 combines known ideas. A process with classical memory is separable across its time steps~\cite{Giarmatzi2021}, and separable states of many spins obey lower bounds on total-spin variances~\cite{Hofmann2003,Toth2007,Toth2010,Vitagliano2011}. An input-output pair acts as a site that holds spin zero or spin one, so the bound is close to known singlet criteria for spin-one particles whose number fluctuates~\cite{Hyllus2012,Saideh2016}. In the language of covariance-matrix criteria~\cite{Gittsovich2010,Mathe2026}, Eq.~\eqref{eq:half} is one linear witness. New here are, to our knowledge, the choice of input-output pairs as parties, the reading of the bound as a balance of spin for any contact and any size, the memories that no single delay reveals on its own, the run-length version, and the converse for spin-conserving environments. Violation is sufficient for quantum memory and not necessary. Chaotic environments without a conserved spin may keep quantum information that never returns as polarization.
+
+\head{Outlook}
+The law turns a qualitative question, whether an environment is quantum, into a balance of spin. It applies directly to quantum reservoir computers~\cite{Fujii2017,Wang2026}, where the stream is the data and the environment is the processor. There, Eq.~\eqref{eq:half} limits the linear response, summed over delays and three axes, of any classically recorded device with white outputs. The proof rests on an uncertainty relation for the three spin components of each input-output pair. Analogous limits should hold for other noncommuting charges, for larger spins, and for bosonic modes. Whether every spin-conserving bath in a macroscopic sample can be tested this way is a question for experiments with single-spin probes.
+
+\head{Acknowledgments}
+The AI system Claude (Anthropic) was used extensively in this work: to derive and check the proofs, to write the code, to search the literature, and to draft the text. No human expert has verified the proofs. This is the final version of an exploratory study that will not be developed further. The source, the code, and the data are free to reuse at \href{https://github.com/eybmits/research-marginalia/tree/main/papers/quantum-dynamics-and-learning/returned-spin}{github.com/eybmits/research-marginalia}.
+
+\input{refs}
+\end{document}

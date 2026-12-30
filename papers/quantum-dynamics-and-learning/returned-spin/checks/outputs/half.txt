@@ -1,0 +1,18 @@
+random D=2 E=2: 6000 devices, largest 2R-(3-g0)-chi = -0.1348 (must be <=0)
+random D=5 E=1: 6000 devices, largest 2R-(3-g0)-chi = -0.5965 (must be <=0)
+adversary D=2 E=1 freq=0.00: largest excess -0.00000; there g0=3.000 R=0.000 chi=0.000
+adversary D=2 E=1 freq=1.30: largest excess -0.00000; there g0=3.000 R=-0.000 chi=-0.000
+adversary D=2 E=1 freq=3.14: largest excess -0.00000; there g0=3.000 R=0.000 chi=-0.000
+adversary D=3 E=1 freq=0.00: largest excess -0.00000; there g0=3.000 R=0.000 chi=0.000
+adversary D=3 E=1 freq=1.30: largest excess -0.00000; there g0=3.000 R=-0.000 chi=-0.000
+adversary D=3 E=1 freq=3.14: largest excess -0.00000; there g0=3.000 R=-0.000 chi=-0.000
+adversary D=2 E=2 freq=0.00: largest excess -0.00000; there g0=3.000 R=0.000 chi=-0.000
+adversary D=2 E=2 freq=1.30: largest excess -0.00000; there g0=3.000 R=0.000 chi=0.000
+adversary D=2 E=2 freq=3.14: largest excess -0.00000; there g0=3.000 R=-0.000 chi=-0.000
+adversary D=5 E=1 freq=0.00: largest excess -0.00000; there g0=3.000 R=0.000 chi=0.000
+adversary D=5 E=1 freq=1.30: largest excess -0.00000; there g0=3.000 R=-0.000 chi=-0.000
+adversary D=5 E=1 freq=3.14: largest excess -0.00000; there g0=3.000 R=-0.000 chi=-0.000
+ratio D=2 E=1: best (R-chi/2)/(3-g0) = 0.4834 (limit 0.5); g0=2.502 R=0.241 chi=0.000
+ratio D=3 E=1: best (R-chi/2)/(3-g0) = 0.4876 (limit 0.5); g0=2.501 R=0.242 chi=-0.003
+ratio D=2 E=2: best (R-chi/2)/(3-g0) = 0.4834 (limit 0.5); g0=2.502 R=0.241 chi=-0.000
+ratio D=4 E=1: best (R-chi/2)/(3-g0) = 0.4955 (limit 0.5); g0=2.501 R=0.247 chi=0.000

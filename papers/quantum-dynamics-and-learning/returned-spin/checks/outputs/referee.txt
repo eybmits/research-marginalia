@@ -1,0 +1,8 @@
+copied record N=3 M=60: A=43.6 R=27.0 X=373 R/A=0.62; Theorem 1 margin A+X-2R=362.2
+copied record N=5 M=120: A=85.2 R=67.5 X=1420 R/A=0.79; Theorem 1 margin A+X-2R=1370.4
+copied record N=7 M=150: A=108.0 R=98.4 X=2208 R/A=0.91; Theorem 1 margin A+X-2R=2119.5
+chain, measured=0: R/A at L=9 0.511, 20 0.758, 60 0.919, 400 0.988; first L above 1/2: 9
+chain, measured=1: R/A at L=9 0.183, 20 0.254, 60 0.306, 400 0.329; first L above 1/2: None
+XY theta=0.40: R/A coherent 0.4899, measured 0.4899
+XY theta=1.20: R/A coherent 0.4052, measured 0.4052
+XY theta=1.57: R/A coherent 0.3333, measured 0.3333

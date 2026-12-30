@@ -1,0 +1,10 @@
+m=4 beta=0.0 lam=0.05 t=20.0 steps=40000: C_B/C_P=8.4  probe estimate/true=0.840  returned=0.9976  still in bath=0.0000
+m=5 beta=0.0 lam=0.05 t=20.0 steps=20000: C_B/C_P=10.8  probe estimate/true=0.901  returned=0.9976  still in bath=0.0000
+m=6 beta=0.0 lam=0.05 t=20.0 steps=8000: C_B/C_P=13.1  probe estimate/true=0.865  returned=0.9976  still in bath=0.0000
+m=4 beta=0.0 lam=0.2 t=5.0 steps=3000: C_B/C_P=8.4  probe estimate/true=0.754  returned=0.9638  still in bath=0.0000
+m=5 beta=0.0 lam=0.2 t=5.0 steps=3000: C_B/C_P=10.8  probe estimate/true=0.813  returned=0.9625  still in bath=0.0000
+m=6 beta=0.0 lam=0.2 t=5.0 steps=3000: C_B/C_P=13.1  probe estimate/true=0.808  returned=0.9615  still in bath=0.0000
+m=7 beta=0.0 lam=0.2 t=5.0 steps=1500: C_B/C_P=15.5  probe estimate/true=0.822  returned=0.9605  still in bath=0.0000
+m=8 beta=0.0 lam=0.2 t=5.0 steps=500: C_B/C_P=17.8  probe estimate/true=0.790  returned=0.9588  still in bath=0.0015
+m=7 beta=0.0 lam=0.1 t=10.0 steps=1500: C_B/C_P=15.5  probe estimate/true=0.891  returned=0.9908  still in bath=0.0001
+m=7 beta=0.3 lam=0.2 t=5.0 steps=800: C_B/C_P=11.8  probe estimate/true=0.870  returned=0.9578  still in bath=0.0000

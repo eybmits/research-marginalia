@@ -1,0 +1,9 @@
+chain      m=1 t=0.8: absorbed/qubit 2.9974  returned/absorbed 0.997  guaranteed >= 0.995  classical limit 0.5
+chain      m=1 t=0.3: absorbed/qubit 0.9565  returned/absorbed 0.992  guaranteed >= 0.984  classical limit 0.5
+chain      m=1 t=0.1: absorbed/qubit 0.1184  returned/absorbed 0.937  guaranteed >= 0.873  classical limit 0.5
+chain      m=4 t=0.8: absorbed/qubit 2.4628  returned/absorbed 0.988  guaranteed >= 0.976  classical limit 0.5
+chain      m=4 t=0.2: absorbed/qubit 0.4433  returned/absorbed 0.932  guaranteed >= 0.865  classical limit 0.5
+star       m=4 t=0.4: absorbed/qubit 2.3720  returned/absorbed 0.987  guaranteed >= 0.975  classical limit 0.5
+all-to-all m=4 t=0.4: absorbed/qubit 2.3882  returned/absorbed 0.987  guaranteed >= 0.975  classical limit 0.5
+chain      m=5 t=0.5: absorbed/qubit 1.8506  returned/absorbed 0.980  guaranteed >= 0.959  classical limit 0.5
+random in time, m=4: returned/absorbed 0.984 guaranteed 0.968

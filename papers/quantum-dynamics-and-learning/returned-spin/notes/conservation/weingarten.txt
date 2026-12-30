@@ -1,0 +1,7 @@
+q=2 N=17: row sum deviation 0.11842 <= 0.13333
+q=2 N=65: row sum deviation 0.03078 <= 0.03175
+q=3 N=17: row sum deviation 0.41241 <= 0.61453
+q=3 N=65: row sum deviation 0.09615 <= 0.10400
+q=4 N=17: row sum deviation 1.03437 <= 6.57011
+q=4 N=65: row sum deviation 0.20361 <= 0.24255
+COE moments D=5: sampled [ 0.02888 -0.00397] formula [ 0.02917 -0.00417]

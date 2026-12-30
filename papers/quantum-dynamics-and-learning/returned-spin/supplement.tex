@@ -1,0 +1,216 @@
+\documentclass[aps,prl,onecolumn,superscriptaddress,nofootinbib,11pt]{revtex4-2}
+\input{preamble}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thepage}{S\arabic{page}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\title{Supplemental Material for\\ ``Returned spin reveals quantum memory''}
+\author{Markus Baumann}
+\affiliation{Ludwig-Maximilians-Universit\"at M\"unchen, Munich, Germany}
+\date{30 December 2026}
+\maketitle
+\setcounter{secnumdepth}{1}
+\setlength{\tabcolsep}{6pt}
+
+\section{Setting and definitions}
+\textbf{Stream.} Qubits $j=1,\dots,L$ are in the product state $(\id/2)^{\otimes L}$, independent of the memory and of any randomness the device can access. This independence is essential. A device that knows in advance the signs of the random preparations, or the axis used in a run, can mimic a violation with classical means.
+
+\textbf{Contacts.} At step $j$ an arbitrary completely positive trace-preserving map acts jointly on qubit $j$ and the memory. It may depend on $j$. ``Memory'' means everything that carries information from one contact to the next.
+
+\textbf{Classical memory.} Between contacts $j$ and $j+1$ the memory passes through a measure-and-prepare map $\varrho\mapsto\sum_r\Tr(E_r\varrho)\,\omega_r$, for every $j$. The number of outcomes is unrestricted. Quantum dynamics before and after this moment is absorbed into the neighboring contacts. Adaptive use of the entire past record is included, because the record can be part of the memory.
+
+\textbf{Echo matrix.} $G_{ab}(i\!\to\!j)$ is the change of $\av{\sigma_b^{(j)}}$ when input $i$ is $(\id+\sigma_a)/2$ instead of $\id/2$, and $g_{ij}=\Tr G(i\!\to\!j)$. Causality gives $G(i\!\to\!j)=0$ for $j<i$.
+
+\textbf{References.} Let input $j$ be half of $|\Phi\rangle=(|00\rangle+|11\rangle)/\sqrt2$ with reference $j'$. Projecting the reference on an eigenstate of $\sigma_a^T$ with sign $\pm$ prepares the input in the eigenstate of $\sigma_a$ with the same sign. Hence
+\begin{equation}
+\av{\sigma_a^{T(i')}\sigma_b^{(j)}}=G_{ab}(i\!\to\!j).
+\label{s:ref}
+\end{equation}
+
+\section{Proof of Theorem 1}
+Write $u_{j,a}=\sigma_a^{(j)}$, $v_{j,a}=\sigma_a^{T(j')}$, and $T_{j,a}=u_{j,a}-v_{j,a}$.
+
+\textbf{Step 1: the total variance.} We have $\av{v_{i,a}}=0$, $\av{v_{i,a}v_{j,a}}=\delta_{ij}$, and $\av{v_{i,a}u_{j,a}}=G_{aa}(i\!\to\!j)$, which vanishes for $j<i$. With $u_{j,a}^2=v_{j,a}^2=\id$,
+\begin{equation}
+\av{\bm T_j^2}=6-2g_{jj}=2(3-g_{jj}),
+\end{equation}
+\begin{equation}
+\sum_a\Var\Big(\sum_jT_{j,a}\Big)=\sum_a\Var\Big(\sum_ju_{j,a}\Big)+3L-2\sum_{i\le j}g_{ij}=2A-2R+X.
+\label{s:var}
+\end{equation}
+
+\textbf{Step 2: conditioning.} Let $r=(r_1,\dots,r_{L-1})$ be the outcomes of all measure-and-prepare maps. Given $r$, contact $j$ is a completely positive map that depends only on $r_{j-1}$ and $r_j$ and acts on qubit $j$ alone. The joint state of all pairs is therefore $\sum_rp_r\bigotimes_j\varrho^{(j)}_r$, with $\varrho^{(j)}_r$ a state of output $j$ and reference $j'$. The variance is concave, and it is additive on product states, so
+\begin{equation}
+\sum_a\Var\Big(\sum_jT_{j,a}\Big)\ge\sum_rp_r\sum_j\big[\av{\bm T_j^2}_r-|\av{\bm T_j}_r|^2\big].
+\label{s:cond}
+\end{equation}
+
+\textbf{Step 3: one pair.} The matrices $\tau_a=-\sigma_a^T$ satisfy $[\tau_a,\tau_b]=2i\epsilon_{abc}\tau_c$. Thus $\bm S=\bm T_j/2$ is the total spin of two spins-$\frac12$. It commutes with the projector $\Pi_1$ on spin one and vanishes on spin zero. With $p=\av{\Pi_1}$, we have $\av{\bm S^2}=2p$ and, for every unit vector $\bm e$, $|\av{\bm e\cdot\bm S}|\le p$. Therefore
+\begin{equation}
+|\av{\bm T_j}|^2\le4p^2\le4p=\tfrac12\av{\bm T_j^2}.
+\label{s:pair}
+\end{equation}
+
+\textbf{Step 4.} The right side of Eq.~\eqref{s:cond} is at least $\frac12\sum_j\sum_rp_r\av{\bm T_j^2}_r=\frac12\sum_j\av{\bm T_j^2}=A$. With Eq.~\eqref{s:var}, $2A-2R+X\ge A$. \hfill$\square$
+
+\textbf{The noise term is needed.} Let a device measure $N$ spins along $z$ without disturbing $\sigma_z$, and store the majority sign $s$ of the results. It then damps each of $M$ later spins toward $s$ with strength $d$. The record is copied into all $M$ outputs. For $d=0.3$, $N=7$, and $M=150$ one finds $A=108$, $R=98$, and $X=2208$. Thus $R/A=0.91$ with a classical memory, and Eq.~(4) of the Letter holds because of $X$.
+
+\textbf{Rotated frames.} If the memory returns the spin in a rotated frame, one may replace $\sigma_b^{(j)}$ by $\sum_cO_{bc}\sigma_c^{(j)}$ with one proper rotation $O$ in all definitions. This is a unitary on the outputs and changes nothing in the proof.
+
+\section{Memory that is classical once in every $k$ contacts}
+Let measure-and-prepare maps occur only between some contacts, at fixed positions, and let them cut the stream into runs $b$ of length $n_b\le k$. Define $\bm T_b=\sum_{j\in b}\bm T_j$. Steps 1 and 2 hold with runs in place of pairs. $\bm S_b=\bm T_b/2$ is the total spin of $2n_b$ spins-$\frac12$. If $p_s$ is the weight on total spin $s\le n_b$, then $|\av{\bm S_b}|\le\sum_ssp_s$, because $\bm S_b$ preserves $s$. By the Cauchy--Schwarz inequality and $s^2\le\frac{n_b}{n_b+1}s(s+1)$,
+\begin{equation}
+|\av{\bm S_b}|^2\le\sum_ss^2p_s\le\frac{n_b}{n_b+1}\av{\bm S_b^2}.
+\end{equation}
+Hence
+\begin{equation}
+2A-2R+X\ge\sum_b\frac{\av{\bm T_b^2}}{n_b+1}.
+\label{s:runs}
+\end{equation}
+For white outputs, $\frac12\av{\bm T_b^2}$ is the net uptake during run $b$ when only inputs of that run are counted. If the echoes depend only on the delay, it equals
+\begin{equation}
+A_n=\sum_{s=1}^{n}\Big[3-\sum_{t=0}^{s-1}g(t)\Big],\qquad n=n_b,
+\end{equation}
+with $g(t)=g_{j,j+t}$. Dividing Eq.~\eqref{s:runs} by $2L$ and letting $L\to\infty$ gives $\lambda\sum_bn_b\ge\sum_bA_{n_b}/(n_b+1)$, where $\lambda=3-\sum_{t\ge0}g(t)$. At least one run length $n\le k$ must then satisfy $\lambda\ge A_n/[n(n+1)]$, which is the condition in the Letter. The step from Eq.~\eqref{s:runs} to the condition on $A_n$ needs fixed positions. For cuts at random times, the echoes inside a run can differ from the average echoes $g(t)$, and we have not proved the condition for that case. We do not claim that the constant is optimal for $k>1$.
+
+Figure~\ref{fig:k} shows the excluded run length for the chain of four hidden spins of the Letter ($\tau=0.8$) with depolarizing noise $\gamma$ per hidden spin and contact.
+\begin{figure}[h]
+\includegraphics[width=0.5\textwidth]{figures/figS1.pdf}
+\caption{Longest run length $k$ for which a memory that becomes classical at least once every $k$ contacts is excluded. Line: $\gamma^{-1/2}$.}
+\label{fig:k}
+\end{figure}
+
+\section{Sharpness}
+Let one hidden qubit, initially mixed, interact by $U=e^{-i\theta(\sigma_x\sigma_x+\sigma_y\sigma_y)/2}$ and be measured along $z$ after every contact, with the outcome discarded. With $c=\cos\theta$, the passing qubit keeps $G_{xx}=G_{yy}=c$ and $G_{zz}=c^2$ of its polarization, so $A/L=3-2c-c^2=(1-c)(3+c)$. The lost part of the $x$ and $y$ components does not reach the hidden qubit as polarization. It becomes a correlation of the form $\sigma_y\otimes\sigma_z$ or $\sigma_x\otimes\sigma_z$ between the outgoing and the hidden spin, and no later output shows it. The ratio $R/A$ is therefore the same with and without the measurement. The $z$ component $1-c^2$ is stored, is kept with probability $c^2$ per contact, and is otherwise emitted. For long streams it returns completely, $R/L=1-c^2$. All states remain maximally mixed on average and distinct outputs are uncorrelated, so $X=0$ and
+\begin{equation}
+\frac RA=\frac{(1-c)(1+c)}{(1-c)(3+c)}=\frac{1+c}{3+c}.
+\end{equation}
+
+\section{Proof of Theorem 2}
+Let the environment be $m$ spins-$\frac12$ in the state $\id/2^m$. All contacts are unitary and conserve all three components of the total spin of environment and passing spin. Random mixtures of such contacts are covered as well, because every realization has jointly maximally mixed outputs and $A-R$ is linear. The state of environment and stream is maximally mixed at all times, so the outputs are jointly maximally mixed, hence white and $X=0$.
+
+In the Heisenberg picture let $M_a(0)$ and $M_a(L)$ be the environment operator $\sum_{q}\sigma_a^{(q)}$ before and after the stream, $I_a=\sum_i\sigma_a^{(i)}$ the operator of all inputs, and $O_a$ that of all outputs. Conservation is the operator identity
+\begin{equation}
+N_a:=M_a(0)+I_a=M_a(L)+O_a .
+\end{equation}
+In the maximally mixed state, $\av{I_aO_a}=\sum_{i\le j}G_{aa}(i\!\to\!j)$, $\av{I_a^2}=L$, and $\av{M_a(L)O_a}=0$, because environment and outputs commute and are independent in the final state. Then
+\begin{equation}
+\begin{aligned}
+L-\av{I_aO_a}&=\av{I_a(I_a-O_a)}=\av{I_a[M_a(L)-M_a(0)]}=\av{I_aM_a(L)}\\
+&=\av{N_aM_a(L)}-\av{M_a(0)M_a(L)}=m-\av{M_a(0)M_a(L)} .
+\end{aligned}
+\end{equation}
+Here $\av{I_aM_a(0)}=0$ and $\av{N_aM_a(L)}=\av{M_a(L)^2}=m$ were used. Summing over $a$ gives
+\begin{equation}
+A-R=\sum_a\big[m-\av{M_a(0)M_a(L)}\big].
+\end{equation}
+By the Cauchy--Schwarz inequality the correlator lies in $[-m,m]$, so $0\le A-R\le6m$. If the environment forgets its initial state, $A-R\to3m$. For $A>12m$ we get $R\ge A-6m>A/2$. \hfill$\square$
+
+\section{Frequency-resolved version}
+Theorem 1 also holds at every frequency. Replace $T_a$ by $T_a(\omega)=\sum_je^{i\omega j}T_{j,a}$ and the variance by $\av{T_a^\dagger T_a}-|\av{T_a}|^2$. The diagonal terms are unchanged. The conditional means satisfy the same bound, and the cross terms acquire phases. The result is
+\begin{equation}
+2\sum_{i<j}g_{ij}\cos\omega(j-i)\le A+X(\omega),\qquad X(\omega)=\sum_a\Big[\Big\langle\Big|\sum_je^{i\omega j}\sigma_a^{(j)}\Big|^2\Big\rangle-\Big|\sum_je^{i\omega j}\av{\sigma_a^{(j)}}\Big|^2\Big]-3L .
+\end{equation}
+It is useful when the echoes oscillate with the delay.
+
+\section{Proof of Theorem 3}
+\textbf{Model.} The environment has $m$ spins, initially maximally mixed. At each contact one hidden spin is chosen uniformly at random, independently each time and without record, and is swapped with the passing spin. Then every hidden spin depolarizes with probability $\gamma$.
+
+\textbf{Returned fraction.} An input is absorbed completely, $A/L=3$. It is emitted after $t$ contacts with probability $\frac1m(1-\frac1m)^{t-1}$ and has then survived $t$ depolarizations. This gives Eq.~(10) of the Letter with $p=1/m$. The average dynamics is unital, so the outputs are white, and $R/A>\frac12$ is equivalent to $\gamma<1/(m+1)$.
+
+\textbf{Channel at one delay.} Fix an input $i$ and an output $j=i+t$. The other inputs are in any joint state independent of input $i$. Conditioned on which earlier spin output $j$ carries, output $j$ is that spin, depolarized. Its state is therefore
+\begin{equation}
+\varrho_{\rm out}=w_t\,\varrho_i+(1-\nu'-w_t)\,\tau+\nu'\,\id/2,\qquad w_t=\frac{(1-\gamma)^t}{m}\Big(1-\frac1m\Big)^{t-1}\le w=\frac{1-\gamma}m .
+\end{equation}
+Here $\tau$ is a weighted average of reduced states of the other inputs, with Bloch length $b\le1$. The white weight $\nu'$ collects depolarized spins and initial environment spins. For a long history it equals $\nu=1-R/A$, and for a shorter one it is larger.
+
+\textbf{Partial transpose.} The Choi state is $w_t\Phi+(1-\nu'-w_t)\frac{\id}2\otimes\tau+\nu'\frac{\id}4$. The partial transpose of $\Phi$ is half the swap operator, which is invariant under $U\otimes U$, so $\tau$ may be taken along $z$. The only block that can be negative acts on $|01\rangle,|10\rangle$. Its diagonal entries are $\frac14[\nu'+(1-\nu'-w_t)(1\pm b)]$ and its off-diagonal entry is $w_t/2$. The product of the diagonal entries is smallest at $b=1$. The block is positive for all $\tau$ exactly if
+\begin{equation}
+\nu'\,[\nu'+2(1-\nu'-w_t)]\ge4w_t^2 .
+\end{equation}
+The left side equals $\nu'(2-\nu'-2w_t)$. Since $\nu'+w_t\le1$, it increases with $\nu'$ and decreases with $w_t$, and the right side increases with $w_t$. The condition for $w_t=w$ and $\nu'=\nu$ thus implies all others. For two qubits a positive partial transpose means separable, and a channel with separable Choi state is entanglement breaking. \hfill$\square$
+
+For large $m$ one has $\nu\simeq\gamma m$ and $w\simeq1/m$, so the condition becomes $\gamma\gtrsim2/m^3$. The ratio of the two noise limits is $m^2/2$. Exact thresholds:
+\begin{center}
+\begin{tabular}{rccc}
+\hline\hline
+$m$ & single delays blind above & returned spin detects below & ratio\\\hline
+3 & 0.127 & 0.250 & 2.0\\
+5 & 0.0221 & 0.167 & 7.5\\
+10 & 0.00229 & 0.0909 & 40\\
+100 & $2.02\times10^{-6}$ & 0.0099 & 4900\\
+\hline\hline
+\end{tabular}
+\end{center}
+Exact simulation of environments with two to four spins reproduces the returned fraction and the threshold for polarized inputs. For $m=2$ and $3$, just above threshold, $250$ random product states of the other inputs gave no negative partial transpose. The theorem does not cover channels conditioned on the outcomes of other outputs, nor joint tests of several outputs.
+
+\textbf{Conditioning on other outputs.} A classical memory keeps the pairs separable when other outputs are measured and post-selected, so a conditioned single-delay test is legitimate. We set all other inputs to $|0\rangle$ and post-selected other outputs on $|0\rangle$. The state is then fixed by the number of hidden spins in $|1\rangle$ and one coherence, which allows exact computation for large $m$. Largest noise at which the test succeeds, optimized over delays up to $12$:
+\begin{center}
+\begin{tabular}{rccccc}
+\hline\hline
+$m$ & no conditioning & 2 later outputs & 10 later outputs & all other outputs & returned spin\\\hline
+3 & $0.127$ & $0.182$ & $0.214$ & $0.211$ & $0.25$\\
+4 & $0.0478$ & $0.0762$ & $0.124$ & $0.125$ & $0.2$\\
+5 & $0.0221$ & $0.0338$ & $0.0742$ & $0.0807$ & $0.167$\\
+10 & $0.00229$ & $0.00283$ & $0.00639$ & $0.0201$ & $0.0909$\\
+20 & $0.000265$ & $0.000294$ & $0.000443$ & $0.005$ & $0.0476$\\
+40 & $3.21\times10^{-5}$ & $3.38\times10^{-5}$ & $4.14\times10^{-5}$ & $0.00124$ & $0.0244$\\
+\hline\hline
+\end{tabular}
+\end{center}
+The column without conditioning reproduces Theorem 3. With all other outputs the limit is close to $2/m^2$, so the advantage of the returned spin is about $m/2$ instead of $m^2/2$. This is a numerical statement about one family of tests. Other inputs or measurements may do better.
+
+\section{Noise tolerance at weak contact}
+Let one hidden spin couple by $e^{-i\tau\bm\sigma\cdot\bm\sigma}$ and depolarize with probability $\gamma$ after every contact. This contact is a partial swap. In the maximally mixed background it leaves a fraction $1-p$ of each polarization component on its carrier and transfers a fraction $p=\sin^22\tau$, along all three axes. Hence $A/L=3p$. The transferred part survives one depolarization with weight $1-\gamma$ and is then either emitted (weight $p$) or kept (weight $1-p$), so
+\begin{equation}
+\frac RA=\sum_{t\ge1}p(1-\gamma)\big[(1-\gamma)(1-p)\big]^{t-1}=\frac{p(1-\gamma)}{1-(1-\gamma)(1-p)} .
+\end{equation}
+The outputs are white because the dynamics is unital. $R/A>\frac12$ is equivalent to $(1-\gamma)(1+p)>1$, that is, $\gamma<p/(1+p)$.
+
+For comparison we computed the channel from input $j$ to output $j+t$ with every other input in $|0\rangle$ and the environment in its steady state, and we took the most negative eigenvalue of the partially transposed Choi state over $t\le60$. A negative value excludes an entanglement-breaking channel, and for qubits the criterion is exact. The contact is rotationally invariant, so every fixed pure background gives the same result. Critical noise strengths:
+\begin{center}
+\begin{tabular}{ccccc}
+\hline\hline
+hidden spins & $\tau$ & returned spin & one delay, $|0\rangle$ & one delay, random\\\hline
+1 & 0.05 & 0.0099 & 0.00019 & none\\
+1 & 0.1 & 0.038 & 0.0029 & none\\
+1 & 0.2 & 0.13 & 0.037 & none\\
+1 & 0.4 & 0.34 & 0.31 & none\\
+1 & 0.56 & 0.45 & 0.55 & 0.49\\
+4 & 0.05 & 0.0026 & 0.000049 & none\\
+4 & 0.1 & 0.01 & 0.00072 & none\\
+4 & 0.2 & 0.039 & 0.0084 & none\\
+4 & 0.4 & 0.12 & 0.048 & none\\
+4 & 0.8 & 0.16 & 0.061 & none\\
+\hline\hline
+\end{tabular}
+\end{center}
+``None'' means that the test fails even without noise. At strong contact with a single hidden spin the one-delay test is as good or better. For small $p$ the one-delay limit of a single hidden spin is close to $2p^2$. Backgrounds that change from step to step and conditioning on other outputs were not included.
+
+This tolerance refers to noise in the memory. Readout is different. If each result is flipped with probability $f$, then $g_{ij}\to(1-2f)g_{ij}$, and the loss $6f$ adds to the small absorption $3p$. For small $p$ and $f$ a violation requires $f<p(2R/A-1)/2$, with $R/A$ taken without readout error. At $\tau=0.05$ and $\gamma=0.005$ this is $f<0.0016$. In a simulation with $1500$ contacts and perfect readout, one standard error of $W$ over $400$ runs per axis is $0.010$, while the exact value is only $W\simeq0.008$, so five standard errors need roughly $2\times10^4$ runs per axis. Strong contact is the practical regime.
+
+\section{Witness and statistics}
+With $\eta_j$ the sign of input $j$ and $s_j$ the outcome of output $j$ along the same axis, $\E[\eta_is_j]=G_{aa}(i\!\to\!j)$, and the outcomes of the randomized stream have the statistics of the mixed stream. Since $\Var(\sum_js_j)\le\E(\sum_js_j)^2$, Theorem~1 implies $W\le0$ for the quantity defined in the Letter. The three axes are measured in separate runs. The simulation samples measurement outcomes from the exact conditional states. Error bars are one standard error over runs.
+\begin{center}
+\begin{tabular}{ccccrr}
+\hline\hline
+hidden spins & $\tau$ & contacts $L$ & runs per axis & \multicolumn{1}{c}{$W$, coherent} & \multicolumn{1}{c}{$W$, measured memory}\\\hline
+1 & 0.45 & 40 & 300 & $1.51\pm0.05$ & $-0.63\pm0.12$\\
+1 & 0.45 & 40 & 1000 & $1.51\pm0.03$ & $-0.58\pm0.07$\\
+2 & 0.70 & 60 & 1000 & $1.91\pm0.03$ & $-0.91\pm0.08$\\
+3 & 0.80 & 80 & 1000 & $1.95\pm0.04$ & $-1.03\pm0.09$\\
+\hline\hline
+\end{tabular}
+\end{center}
+All rows include $1\%$ depolarization of each hidden spin per contact and $1\%$ readout error.
+
+\section{Numerical checks}
+\textbf{Finite streams, general devices.} We drew $16\,000$ random devices with time-dependent and non-unital contacts, biased outputs, memory dimension up to four, two to eight contacts, and classical cuts after runs of length up to $k=1$ (8000 devices), $2$ (4000), and $3$ (4000). None violated Eq.~\eqref{s:runs}. The smallest ratio of left to right side was $1.66$, so random devices do not probe the limit closely.
+
+\textbf{Stationary classical memories.} Another $12\,000$ random stationary devices with two or five record states gave no violation of Theorem~1 or its frequency-resolved version. Numerical optimization over devices with two to five record states, started from random points, did not exceed the bound, but without constraints it only found the trivial case of undisturbed spins, $A=0$. When very weak contact was excluded, it reached $R/A=0.4955$ (after subtracting $X/2$ from $R$). The explicit example of Sec.~S4 gives $0.4975$ at $\theta=0.2$.
+
+\textbf{Spin-conserving environments.} Chains, stars, and all-to-all networks of up to five hidden spins, with random and time-dependent couplings, returned between $0.93$ and $0.997$ of the absorbed spin after $400$ contacts, always above the guarantee $1-6m/A$.
+
+These checks support the proofs but do not replace them.
+\end{document}

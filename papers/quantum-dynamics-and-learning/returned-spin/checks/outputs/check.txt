@@ -1,0 +1,4 @@
+k<=1: 4000 devices, smallest (left - right) = 6.38e-03, smallest left/right = 1.6616  (theorem: >=0 and >=1)
+k<=2: 4000 devices, smallest (left - right) = 5.80e-03, smallest left/right = 1.6654  (theorem: >=0 and >=1)
+k<=3: 4000 devices, smallest (left - right) = 3.95e-03, smallest left/right = 1.6596  (theorem: >=0 and >=1)
+k<=1: 4000 devices, smallest (left - right) = 7.57e-03, smallest left/right = 1.6619  (theorem: >=0 and >=1)

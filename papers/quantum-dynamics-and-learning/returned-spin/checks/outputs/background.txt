@@ -1,0 +1,4 @@
+noise 0: random background min PT +0.138; |0> background -0.170 at delay 3
+noise 0.01: random background min PT +0.142; |0> background -0.117 at delay 3
+noise 0.02: random background min PT +0.146; |0> background -0.083 at delay 3
+noise 0.05: random background min PT +0.156; |0> background -0.017 at delay 3

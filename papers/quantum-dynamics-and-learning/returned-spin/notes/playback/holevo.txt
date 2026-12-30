@@ -1,0 +1,7 @@
+L=1: Holevo 0.4546 <= log2 playback sum 0.7446 bits
+L=2: Holevo 0.5195 <= log2 playback sum 0.8762 bits
+L=3: Holevo 0.5540 <= log2 playback sum 0.9391 bits
+L=4: Holevo 0.5755 <= log2 playback sum 0.9802 bits
+L=6: Holevo 0.6022 <= log2 playback sum 1.0290 bits
+Haar D=8: simulated [1.0455 1.0602 1.0653], recursion 3/4+Tr(ss')K/2: [1.0425 1.0549 1.0586]
+Haar D=32: simulated [1.042  1.0542 1.0576], recursion 3/4+Tr(ss')K/2: [1.0425 1.0549 1.0586]

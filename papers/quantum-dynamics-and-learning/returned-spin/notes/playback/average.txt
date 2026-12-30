@@ -1,0 +1,24 @@
+all2all   n= 20 f=0.7: c<=C True (max 0.34, C=6.9); Theorem 4 log bound holds at all ages True | qualifying ages 7..551, violations 0; at first: average hidden 0.1533 <= 1.934; at last: 0.0035 <= 0.084
+all2all   n= 20 f=0.95: c<=C True (max 0.34, C=27.6); Theorem 4 log bound holds at all ages True | Theorem 5 does not apply (n too small)
+all2all   n= 60 f=0.7: c<=C True (max 0.51, C=6.9); Theorem 4 log bound holds at all ages True | qualifying ages 18..600, violations 0; at first: average hidden 0.0695 <= 0.690; at last: 0.0031 <= 0.066
+all2all   n= 60 f=0.95: c<=C True (max 0.51, C=27.6); Theorem 4 log bound holds at all ages True | qualifying ages 5..600, violations 0; at first: average hidden 0.4141 <= 8.462; at last: 0.0221 <= 0.392
+all2all   n=200 f=0.7: c<=C True (max 0.59, C=6.9); Theorem 4 log bound holds at all ages True | qualifying ages 56..600, violations 0; at first: average hidden 0.0301 <= 0.245; at last: 0.0032 <= 0.054
+all2all   n=200 f=0.95: c<=C True (max 0.59, C=27.6); Theorem 4 log bound holds at all ages True | qualifying ages 15..600, violations 0; at first: average hidden 0.4729 <= 3.363; at last: 0.0245 <= 0.334
+all2all   n=500 f=0.7: c<=C True (max 0.65, C=6.9); Theorem 4 log bound holds at all ages True | qualifying ages 135..250, violations 0; at first: average hidden 0.0146 <= 0.111; at last: 0.0080 <= 0.079
+all2all   n=500 f=0.95: c<=C True (max 0.65, C=27.6); Theorem 4 log bound holds at all ages True | qualifying ages 69..250, violations 0; at first: average hidden 0.2186 <= 1.159; at last: 0.0610 <= 0.530
+chain     n= 20 f=0.7: c<=C True (max 0.67, C=6.9); Theorem 4 log bound holds at all ages True | qualifying ages 5..600, violations 0; at first: average hidden 0.2711 <= 2.173; at last: 0.0165 <= 0.079
+chain     n= 20 f=0.95: c<=C True (max 0.67, C=27.6); Theorem 4 log bound holds at all ages True | Theorem 5 does not apply (n too small)
+chain     n= 60 f=0.7: c<=C True (max 0.67, C=6.9); Theorem 4 log bound holds at all ages True | qualifying ages 19..600, violations 0; at first: average hidden 0.1122 <= 0.676; at last: 0.0073 <= 0.066
+chain     n= 60 f=0.95: c<=C True (max 0.67, C=27.6); Theorem 4 log bound holds at all ages True | qualifying ages 4..600, violations 0; at first: average hidden 0.4280 <= 7.790; at last: 0.0566 <= 0.392
+chain     n=200 f=0.7: c<=C True (max 0.67, C=6.9); Theorem 4 log bound holds at all ages True | qualifying ages 81..600, violations 0; at first: average hidden 0.0377 <= 0.205; at last: 0.0078 <= 0.054
+chain     n=200 f=0.95: c<=C True (max 0.67, C=27.6); Theorem 4 log bound holds at all ages True | qualifying ages 10..600, violations 0; at first: average hidden 0.4581 <= 3.300; at last: 0.0410 <= 0.334
+chain     n=500 f=0.7: c<=C True (max 0.67, C=6.9); Theorem 4 log bound holds at all ages True | qualifying ages 247..250, violations 0; at first: average hidden 0.0159 <= 0.080; at last: 0.0157 <= 0.079
+chain     n=500 f=0.95: c<=C True (max 0.67, C=27.6); Theorem 4 log bound holds at all ages True | qualifying ages 58..250, violations 0; at first: average hidden 0.2790 <= 1.257; at last: 0.0896 <= 0.530
+localised n= 20 f=0.7: c<=C True (max 0.34, C=6.9); Theorem 4 log bound holds at all ages True | qualifying ages 6..600, violations 0; at first: average hidden 0.0398 <= 2.057; at last: 0.0013 <= 0.079
+localised n= 20 f=0.95: c<=C True (max 0.34, C=27.6); Theorem 4 log bound holds at all ages True | Theorem 5 does not apply (n too small)
+localised n= 60 f=0.7: c<=C True (max 0.34, C=6.9); Theorem 4 log bound holds at all ages True | qualifying ages 48..600, violations 0; at first: average hidden 0.0092 <= 0.416; at last: 0.0015 <= 0.066
+localised n= 60 f=0.95: c<=C True (max 0.34, C=27.6); Theorem 4 log bound holds at all ages True | qualifying ages 12..600, violations 0; at first: average hidden 0.0894 <= 6.596; at last: 0.0034 <= 0.392
+localised n=200 f=0.7: c<=C True (max 0.34, C=6.9); Theorem 4 log bound holds at all ages True | qualifying ages 155..600, violations 0; at first: average hidden 0.0038 <= 0.140; at last: 0.0015 <= 0.054
+localised n=200 f=0.95: c<=C True (max 0.34, C=27.6); Theorem 4 log bound holds at all ages True | qualifying ages 46..600, violations 0; at first: average hidden 0.0249 <= 2.089; at last: 0.0034 <= 0.334
+localised n=500 f=0.7: c<=C True (max 0.34, C=6.9); Theorem 4 log bound holds at all ages True | no qualifying age up to 250
+localised n=500 f=0.95: c<=C True (max 0.34, C=27.6); Theorem 4 log bound holds at all ages True | no qualifying age up to 250

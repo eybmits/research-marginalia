@@ -1,0 +1,29 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\theoremstyle{definition}\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Var}{Var}
+\title{How long a hidden bath keeps energy is its heat capacity}\author{Markus Baumann}\date{Working note, 23 December 2026. Not peer reviewed}
+\begin{document}\maketitle
+\noindent\textbf{In one sentence.} Send one hot qubit into a hidden thermal environment, then keep sending thermal ones: the mean number of steps the extra energy stays inside is the ratio of heat capacities $C_B/C_P$, whatever the coupling, geometry or degree of chaos.
+
+\paragraph{Setting.} Port $P$ and bath $B$ (finite, any interactions) start in thermal states $\tau_P,\tau_B$ at one inverse temperature $\beta$. At each step a fixed unitary $U$ with $[U,H_P+H_B]=0$ acts, the port is taken out, and a fresh thermal port comes in. At step 1 the port state is different, and carries extra energy $\Delta$. Let $g(s)$ be the extra mean energy of the $s$-th outgoing port divided by $\Delta$, and $c_s=1-\sum_{r\le s}g(r)$ the fraction still inside. Both follow from port energies alone. Heat capacities at common $\beta$: $C_B/C_P=\Var(H_B)/\Var(H_P)$.
+
+\begin{theorem} Let the port be a qubit in any input state with $\Delta\neq0$, or any system whose input is a small change of temperature. Let $E(X)=\Tr_P[U(\tau_P\otimes X)U^\dagger]$ and $h_B=H_B-\langle H_B\rangle$. For every $S\ge1$
+\[\sum_{s=1}^{S}c_s=\frac{\Var(H_B)-\Tr\!\big[h_B\,E^S(h_B\tau_B)\big]}{\Var(H_P)}\ \le\ \frac{2C_B}{C_P}.\]
+If the bath forgets its own energy fluctuations ($\Tr[h_BE^S(h_B\tau_B)]\to0$), then $\sum_{s\ge1}c_s=C_B/C_P$. In general the long-run average of the partial sums is at most $C_B/C_P$.\end{theorem}
+\begin{proof} \emph{Input.} For a qubit port, the part of the input deviation that is diagonal in energy is a multiple of $h_P\tau_P$. The rest is a coherence between different energies. As $U$ conserves energy and $\tau_P,\tau_B$ are thermal, this part never contributes to an outgoing energy. So take the deviation to be $h_P\tau_P$, with energy $\Var(H_P)$. For a larger port a small change of $\beta$ has the same form.
+
+\emph{Telescoping.} Let $h=h_P+h_B$, $\tau=\tau_P\otimes\tau_B$. Then $U(h\tau)U^\dagger=h\tau$, and $\Tr_P(h\tau)=h_B\tau_B$. So the bath's deviation after step 1 is $x_1=\Tr_P[U(h_P\tau)U^\dagger]=(1-E)(h_B\tau_B)$ and $x_s=E^{s-1}x_1$. Energy conservation gives $c_s=\Tr(h_Bx_s)/\Var(H_P)$. The sum telescopes.
+
+\emph{Bounds.} $E(\tau_B)=\tau_B$. The dual $E^*$ is unital and completely positive, so by Kadison--Schwarz it is a contraction for $\langle X,Y\rangle=\Tr(\tau_BX^\dagger Y)$. Since $h_B$ commutes with $\tau_B$, $\Tr[h_BE^S(h_B\tau_B)]=\langle E^{*S}h_B,h_B\rangle\ge-\Var(H_B)$. Averages of $E^{*S}$ converge to the orthogonal projection on its fixed points, for which this number is $\ge0$.\end{proof}
+
+\paragraph{What it gives.} (i) A lower bound on the heat capacity of a bath one cannot touch, $C_B\ge\frac12C_P\sum_{s\le S}c_s$ at any $S$, from port energies only. (ii) Equality if energy spreads through the whole bath. (iii) The same proof covers any additive conserved quantity with a generalised Gibbs state, provided the input deviation is proportional to its fluctuation. At infinite temperature, for the charge of identical qubits, $C_B/C_P$ is the number of hidden qubits.
+
+\paragraph{Checks} (\texttt{calorimetry.py}, \texttt{coupling.py}). \emph{Exact conservation}, bath dimension 4--32, three temperatures, strong coherent input: in ten of twelve cases the sum equals $C_B/C_P$ to four decimals; in the other two the bath takes no energy from the port and the sum is 0. No partial sum exceeded $1.001\,C_B/C_P$. \emph{Real coupling}: a chaotic Ising chain of 4--8 qubits, touched through $\lambda XX$ for a time $t$; the coupling is switched on and off, so energy is conserved only roughly. The probe estimate was then too low in every case:
+\begin{center}\begin{tabular}{l|cccc}
+$(\lambda,t)$ & $(0.4,2)$ & $(0.2,5)$ & $(0.1,10)$ & $(0.05,20)$\\\hline
+estimate / true & 0.67--0.78 & 0.75--0.90 & 0.84--0.92 & 0.84--0.91\end{tabular}\end{center}
+These include only runs in which the energy had left the bath by the end. Longer contact helps up to about $t=10$; at $t=20$ and these sizes it no longer does. A bound on the error for approximate conservation is missing.
+
+\paragraph{Known, new, open.} The classical ancestors are Little's law and the mean residence time theorem (capacity over throughput); for waves the mean dwell time is a density of states (arXiv:1409.7229). Mazur--Suzuki bounds use the same overlap. We found no statement for a quantum bath with a refreshed probe, in a limited search. Methods that bound a hidden memory's \emph{dimension} from probe data exist (arXiv:2305.19175, 2609.40281). Open: error bounds for finite coupling; how many runs are needed; a bath not in equilibrium.
+\end{document}

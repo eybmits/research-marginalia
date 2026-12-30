@@ -1,0 +1,30 @@
+A. exact conservation, random blocks, random bath eigenbasis, bath levels = random integers (port gap 1)
+ D=  4 beta=0.0: sum c = -0.0000   C_B/C_P = 3.0000   max partial sum/(C_B/C_P)=0.000
+ D=  4 beta=0.7: sum c = -0.0000   C_B/C_P = 1.2663   max partial sum/(C_B/C_P)=0.000
+ D=  4 beta=2.0: sum c = 1.9889   C_B/C_P = 1.9889   max partial sum/(C_B/C_P)=1.000
+ D=  8 beta=0.0: sum c = 2.4375   C_B/C_P = 2.4375   max partial sum/(C_B/C_P)=1.000
+ D=  8 beta=0.7: sum c = 4.5980   C_B/C_P = 4.5980   max partial sum/(C_B/C_P)=1.000
+ D=  8 beta=2.0: sum c = 1.6006   C_B/C_P = 1.6006   max partial sum/(C_B/C_P)=1.000
+ D= 16 beta=0.0: sum c = 7.8594   C_B/C_P = 7.8594   max partial sum/(C_B/C_P)=1.000
+ D= 16 beta=0.7: sum c = 3.9060   C_B/C_P = 3.9060   max partial sum/(C_B/C_P)=1.000
+ D= 16 beta=2.0: sum c = 1.6863   C_B/C_P = 1.6863   max partial sum/(C_B/C_P)=1.001
+ D= 32 beta=0.0: sum c = 11.4375   C_B/C_P = 11.4375   max partial sum/(C_B/C_P)=1.000
+ D= 32 beta=0.7: sum c = 6.6961   C_B/C_P = 6.6961   max partial sum/(C_B/C_P)=1.000
+ D= 32 beta=2.0: sum c = 1.9540   C_B/C_P = 1.9540   max partial sum/(C_B/C_P)=1.000
+B. real coupling: H = w/2 Z_P + H_B(chaotic Ising chain) + lam X_P X_1, contact time t; conservation only approximate
+ m=4 beta=0.0 lam=0.4 t=2.0: energy returned=0.873  mean residence/(C_B/C_P)=0.672  C_B/C_P=8.4  bath energy 0.00 vs thermal -0.00
+ m=4 beta=0.0 lam=0.2 t=5.0: energy returned=0.964  mean residence/(C_B/C_P)=0.782  C_B/C_P=8.4  bath energy -0.00 vs thermal -0.00
+ m=4 beta=0.0 lam=0.1 t=10.0: energy returned=0.992  mean residence/(C_B/C_P)=0.836  C_B/C_P=8.4  bath energy 0.00 vs thermal -0.00
+ m=4 beta=0.0 lam=0.05 t=20.0: energy returned=0.998  mean residence/(C_B/C_P)=0.831  C_B/C_P=8.4  bath energy 0.00 vs thermal -0.00
+ m=4 beta=0.3 lam=0.4 t=2.0: energy returned=0.863  mean residence/(C_B/C_P)=0.706  C_B/C_P=6.5  bath energy -1.75 vs thermal -2.20
+ m=4 beta=0.3 lam=0.2 t=5.0: energy returned=0.960  mean residence/(C_B/C_P)=0.777  C_B/C_P=6.5  bath energy -1.94 vs thermal -2.20
+ m=4 beta=0.3 lam=0.1 t=10.0: energy returned=0.993  mean residence/(C_B/C_P)=0.884  C_B/C_P=6.5  bath energy -2.03 vs thermal -2.20
+ m=4 beta=0.3 lam=0.05 t=20.0: energy returned=0.997  mean residence/(C_B/C_P)=0.906  C_B/C_P=6.5  bath energy -2.08 vs thermal -2.20
+ m=6 beta=0.0 lam=0.4 t=2.0: energy returned=0.866  mean residence/(C_B/C_P)=0.697  C_B/C_P=13.1  bath energy 0.00 vs thermal -0.00
+ m=6 beta=0.0 lam=0.2 t=5.0: energy returned=0.962  mean residence/(C_B/C_P)=0.841  C_B/C_P=13.1  bath energy -0.00 vs thermal -0.00
+ m=6 beta=0.0 lam=0.1 t=10.0: energy returned=0.991  mean residence/(C_B/C_P)=0.861  C_B/C_P=13.1  bath energy -0.00 vs thermal -0.00
+ m=6 beta=0.0 lam=0.05 t=20.0: energy returned=0.996  mean residence/(C_B/C_P)=0.657  C_B/C_P=13.1  bath energy -0.00 vs thermal -0.00
+ m=6 beta=0.3 lam=0.4 t=2.0: energy returned=0.861  mean residence/(C_B/C_P)=0.777  C_B/C_P=10.0  bath energy -2.78 vs thermal -3.41
+ m=6 beta=0.3 lam=0.2 t=5.0: energy returned=0.958  mean residence/(C_B/C_P)=0.899  C_B/C_P=10.0  bath energy -3.17 vs thermal -3.41
+ m=6 beta=0.3 lam=0.1 t=10.0: energy returned=0.992  mean residence/(C_B/C_P)=0.915  C_B/C_P=10.0  bath energy -3.22 vs thermal -3.41
+ m=6 beta=0.3 lam=0.05 t=20.0: energy returned=0.997  mean residence/(C_B/C_P)=0.752  C_B/C_P=10.0  bath energy -3.30 vs thermal -3.41

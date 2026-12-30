@@ -1,0 +1,6 @@
+SWAP example: K [ 0.913  0.087  0.    -0.   ]  G [-0.282 -0.     0.     0.282]
+two real Hamiltonians in a row               Thm1 2e-15 | Thm2 4e-01 | mean kernel=1: 1e-15 | ordered spectra, each sign: True | K-1 max 1.09, playback-1 max 0.45, steady purity x D 1.00
+palindromic A/2 B A/2                        Thm1 2e-15 | Thm2 9e-16 | mean kernel=1: 9e-16 | ordered spectra, each sign: True | K-1 max 0.78, playback-1 max 0.31, steady purity x D 1.00
+random real U(1) Hamiltonians n=3: share with a negative g(s) 0.10, most negative -0.052
+random real U(1) Hamiltonians n=4: share with a negative g(s) 0.01, most negative -0.007
+random real U(1) Hamiltonians n=5: share with a negative g(s) 0.00, most negative 0.000

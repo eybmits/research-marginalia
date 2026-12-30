@@ -1,0 +1,14 @@
+U(1) chain + fields  memory qubits 2: F=0.0038 hidden 0.00 g(2j)=0.0038 (identity err 9e-19) | 1e6 shots: playback 0.0038+-0.0010, swap 0.004+-0.004 | shots for 10%: playback 6.9e+06, swap 1.0e+08
+U(1) chain + fields  memory qubits 3: F=0.0143 hidden 0.28 g(2j)=0.0064 (identity err 0e+00) | 1e6 shots: playback 0.0064+-0.0010, swap 0.014+-0.008 | shots for 10%: playback 2.4e+06, swap 3.1e+07
+U(1) chain + fields  memory qubits 4: F=0.0282 hidden 0.15 g(2j)=0.0196 (identity err 0e+00) | 1e6 shots: playback 0.0196+-0.0010, swap 0.028+-0.016 | shots for 10%: playback 2.6e+05, swap 3.2e+07
+U(1) chain + fields  memory qubits 5: F=0.0434 hidden 0.19 g(2j)=0.0271 (identity err 3e-18) | 1e6 shots: playback 0.0271+-0.0010, swap 0.044+-0.032 | shots for 10%: playback 1.4e+05, swap 5.4e+07
+U(1) chain + fields  memory qubits 6: F=0.0239 hidden 0.12 g(2j)=0.0183 (identity err 0e+00) | 1e6 shots: playback 0.0183+-0.0010, swap 0.023+-0.063 | shots for 10%: playback 3.0e+05, swap 7.2e+08
+U(1) chain + fields  memory qubits 7: F=0.0406 hidden 0.17 g(2j)=0.0265 (identity err 7e-18) | 1e6 shots: playback 0.0266+-0.0010, swap 0.041+-0.126 | shots for 10%: playback 1.4e+05, swap 9.9e+08
+U(1) chain + fields  memory qubits 8: F=0.0343 hidden 0.26 g(2j)=0.0164 (identity err 2e-17) | 1e6 shots: playback 0.0164+-0.0010, swap 0.029+-0.256 | shots for 10%: playback 3.7e+05, swap 5.6e+09
+Ising chain          memory qubits 2: F=0.0036 hidden 0.13 g(2j)=0.0027 (identity err 1e-18) | 1e6 shots: playback 0.0027+-0.0010, swap 0.004+-0.004 | shots for 10%: playback 1.4e+07, swap 1.1e+08
+Ising chain          memory qubits 3: F=0.0058 hidden 0.21 g(2j)=0.0033 (identity err 3e-18) | 1e6 shots: playback 0.0033+-0.0010, swap 0.006+-0.008 | shots for 10%: playback 8.9e+06, swap 1.8e+08
+Ising chain          memory qubits 4: F=0.0077 hidden 0.23 g(2j)=0.0041 (identity err 0e+00) | 1e6 shots: playback 0.0041+-0.0010, swap 0.009+-0.016 | shots for 10%: playback 5.8e+06, swap 4.3e+08
+Ising chain          memory qubits 5: F=0.0077 hidden 0.23 g(2j)=0.0041 (identity err 2e-18) | 1e6 shots: playback 0.0041+-0.0010, swap 0.007+-0.032 | shots for 10%: playback 5.9e+06, swap 1.7e+09
+Ising chain          memory qubits 6: F=0.0077 hidden 0.26 g(2j)=0.0037 (identity err 5e-18) | 1e6 shots: playback 0.0037+-0.0010, swap 0.007+-0.063 | shots for 10%: playback 7.1e+06, swap 6.9e+09
+Ising chain          memory qubits 7: F=0.0077 hidden 0.31 g(2j)=0.0030 (identity err 6e-18) | 1e6 shots: playback 0.0030+-0.0010, swap 0.008+-0.129 | shots for 10%: playback 1.1e+07, swap 2.8e+10
+Ising chain          memory qubits 8: F=0.0077 hidden 0.34 g(2j)=0.0025 (identity err 3e-17) | 1e6 shots: playback 0.0025+-0.0010, swap 0.011+-0.256 | shots for 10%: playback 1.6e+07, swap 1.1e+11

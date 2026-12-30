@@ -1,0 +1,15 @@
+m=2 g=0.05: R/A simulated 0.904762  formula 0.904762
+m=3 g=0.1: R/A simulated 0.750000  formula 0.750000
+m=4 g=0.03: R/A simulated 0.889908  formula 0.889908
+m=2: threshold g=0.34601; min PT eigenvalue with |0> others at 0.8, 1, 1.2 x threshold: -2.83e-02 +1.21e-17 +2.76e-02
+m=3: threshold g=0.12708; min PT eigenvalue with |0> others at 0.8, 1, 1.2 x threshold: -1.17e-02 +3.72e-17 +1.10e-02
+m=4: threshold g=0.04775; min PT eigenvalue with |0> others at 0.8, 1, 1.2 x threshold: -6.76e-03 -3.68e-17 +6.42e-03
+m=2: 250 random product backgrounds and delays just above threshold: smallest PT eigenvalue +2.79e-03 (claim >=0)
+m=3: 250 random product backgrounds and delays just above threshold: smallest PT eigenvalue +1.13e-03 (claim >=0)
+m=2: hidden from single delays above g=3.46e-01 (2/m^3=2.5e-01); half law detects below 3.33e-01; window factor 1.0
+m=3: hidden from single delays above g=1.27e-01 (2/m^3=7.4e-02); half law detects below 2.50e-01; window factor 2.0
+m=5: hidden from single delays above g=2.21e-02 (2/m^3=1.6e-02); half law detects below 1.67e-01; window factor 7.5
+m=10: hidden from single delays above g=2.29e-03 (2/m^3=2.0e-03); half law detects below 9.09e-02; window factor 39.8
+m=20: hidden from single delays above g=2.65e-04 (2/m^3=2.5e-04); half law detects below 4.76e-02; window factor 179.6
+m=50: hidden from single delays above g=1.63e-05 (2/m^3=1.6e-05); half law detects below 1.96e-02; window factor 1199.6
+m=100: hidden from single delays above g=2.02e-06 (2/m^3=2.0e-06); half law detects below 9.90e-03; window factor 4899.5

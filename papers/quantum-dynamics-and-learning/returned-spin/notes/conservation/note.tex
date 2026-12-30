@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\renewcommand{\thetheorem}{\Alph{theorem}}
+\theoremstyle{definition}\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\sw}{\mathrm{SWAP}}
+\title{Conserved quantities must come back from a hidden environment; other memories need not}\author{Markus Baumann}\date{Working note, 23 December 2026. Not peer reviewed}
+\begin{document}\maketitle
+\noindent\textbf{In one paragraph.} A probe qubit touches an environment of $m$ hidden qubits again and again. What the environment has learned about the probe may or may not come back. We prove: (A) a conserved charge given to \emph{any} fixed charge-conserving environment comes back visibly within $4n$ steps, $n=m+1$; (B) exact time-reversal symmetry gives no such guarantee: there are reversible environments that store the last input perfectly, yet no probe experiment that does not know the environment's dynamics notices in fewer than about $2^{m/2}$ steps; (C) a scrambled charge-conserving environment does both at once: to any probe experiment of moderate length it looks like a classical urn that remembers only the charge, although it also stores the phase of the input perfectly. \textbf{Status:} proofs not independently checked.
+
+\section{Setting}
+Each step: a port qubit is loaded with an input, a fixed unitary $U$ acts on port and memory, the port is read or kept, and a fresh port is loaded. The memory starts in $I/D$, $D=2^m$. For an input $\frac12(I\pm P)$ with $P$ a Pauli matrix and all other inputs averaged to $I/2$, the memory after $j$ steps is $(I\pm x_j)/D$. Its strength is $F_j=\Tr x_j^2/D$, with $0\le F_j\le1$; $F_1=1$ is a perfect record. Write $\ip XY=\Tr(X^\dagger Y)/\dim$. The signal $g(s)$ is the mean of (input sign)$\times Z$ on the $s$-th discarded port, $s=1$ being the input's own step.
+
+A \emph{probe test} may use any inputs, entangled with ancillas, keep all discarded qubits, feed them back, act adaptively, and combine many runs that each start from $I/D$. It uses $q$ steps in total. The device runs forwards only. The test succeeds if it tells two cases apart with probability $\frac23$, averaged over the cases and over the stated random choice of $U$.
+
+\section{What is conserved must show}
+\begin{theorem}\label{A} Let $U$ be any unitary on $n$ qubits (port included) with $[U,\sum_iZ_i]=0$, the same at every step. Give the port an input $\pm Z$. For every $S\ge1$
+\[\sum_{s=1}^{S}\Big(1-\frac{s-1}S\Big)g(s)\ \ge\ 1-\frac{2(n-1)}S .\]
+Hence some $|g(s)|\ge\frac1{4n}$ with $s\le4n$, and $96n$ runs of $4n$ steps tell this device from one that discards its input and emits $I/2$. The charge still inside, $c_s=1-\sum_{r\le s}g(r)$, is read from the probe alone, and $F_s\ge c_s^2/(n-1)$.\end{theorem}
+\begin{proof} Let $A=U\cdot U^\dagger$, let $R$ replace the port by $I/2$, $Q=Z_{\rm port}+Q_B$ and $E=RA$ on operators $I\otimes X$. Since $AQ=Q$, $x_1=RAZ_{\rm port}=RQ-RAQ_B=(1-E)Q_B$, so $\sum_{j=1}^Sx_j=(1-E^S)Q_B$. The charge inside after step $s$ is $c_s=\ip{Q_B}{x_s}$ for $s\ge1$, $c_0=1$, and conservation gives $g(s)=c_{s-1}-c_s$. As $E$ is a contraction and $\ip{Q_B}{Q_B}=n-1$,
+\[\sum_{s=1}^Sc_s=\ip{Q_B}{(1-E^S)Q_B}\le2(n-1).\]
+The left side of the claim is $\frac1S\sum_{r=1}^S\sum_{s\le r}g(s)=\frac1S\sum_{r=1}^S(1-c_r)$, which proves it. For $S=4n$ it is at least $\frac12$; the weights sum to $(4n+1)/2$, so some $|g(s)|\ge1/(4n+1)$, and the sharper constant follows from $2(n-1)$ in place of $2n$. Cauchy--Schwarz gives the bound on $F_s$.
+
+\emph{Cost.} Measure $T=\pm\sum_s(1-\frac{s-1}S)Z_s$. Averaged over the input sign, all systems enter in $I/2$, so all outputs are independent fair bits and $\mathbb E\,T^2=\sum_s(1-\frac{s-1}S)^2\le2n$ at $S=4n$, $n\ge2$. The same holds for the discarding box, where $\mathbb ET=0$. Chebyshev with threshold $\frac14$ gives error at most $32n/N\le\frac13$ for $N=96n$ runs.\end{proof}
+No randomness, locality, chaos or weak coupling is assumed. The proof uses only $AQ=A^\dagger Q=Q$, so noise that conserves the charge is allowed. A drive that changes in time can keep the charge for ever, so ``the same at every step'' is needed.
+
+\section{Time reversal does not help}
+\begin{theorem}\label{B} Let $U=(I\otimes V)\,\sw\,(I\otimes V^T)$, with $V$ Haar-random on the memory and $\sw$ exchanging the port with one memory qubit. Then $U=U^T$ exactly, and $F_1=1$ for every Pauli input. For $D\ge16$, telling $U$ from a box that discards its input and emits $I/2$ takes
+\[q\ \ge\ \sqrt{D/20}\quad\text{steps in any probe test.}\]\end{theorem}
+\begin{proof} The initial state is invariant, so the ports see $W\,\sw\,W\,\sw\cdots$ with $W=V^TV$, a random symmetric unitary (circular orthogonal ensemble).
+
+\emph{Trajectories.} In the computational basis run $r$ starts in $(e_r,w_r)$, uniform and equal in ket and bra. Before a use of $W$ the memory is $x=(z,w)$, $z$ the loaded qubit and $w$ a word of $m-1$ bits; after it, $y=(e,w')$, where $e$ is emitted next and $w'$ stays. The last $y$ of each run is discarded, so it too is equal in ket and bra. A ket trajectory $k$ has amplitude $\prod_{i=1}^qW_{y_ix_i}$ times an operator $A_k$ on the test's systems. For the discarding box each $y$ is uniform and independent, so its state is $\sum_kD^{-q}A_k\psi A_k^\dagger$ (including the average over initial data).
+
+\emph{Good words.} $W\mapsto\Phi W\Phi$ with diagonal phases $\Phi$ leaves the ensemble invariant. Hence only ket--bra pairs with the same multiset of vertices $\{x_i,y_i\}$ survive, and the state is a sum of positive parts, one for each multiset (at fixed initial and final data). Call a multiset good if the words $w_r$ and those of all $y_i$ are pairwise different. In the box, words are uniform, at most $2q$ in number, so bad ones have probability $p\le\binom{2q}2\frac2D\le4q^2/D$.
+
+\emph{Moments.} For the circular orthogonal ensemble, $\mathbb E\prod_iW_{y_ix_i}\overline{W_{y'_ix'_i}}$ is a sum over the ways to match the $2q$ ket indices with the $2q$ bra indices, each with weight $\mathrm{Wg}(M_0,M')$. Here $M_0$ and $M'$ are the pairings of the ket positions induced by the ket and bra factors, and $\mathrm{Wg}$ is the inverse of $G_{MM'}=N^{\,\mathrm{loops}(M,M')}$, $N=D+1$ (Matsumoto). For good words a pairing $M'$ fixes the bra trajectory: from the start word there is one vertex carrying it, its partner is the next $y$, whose word is carried by one further vertex, and so on. The matching is then also unique, since the two ends of a pair have different words. $M'=M_0$ gives bra $=$ ket. So for each ket
+\[\sum_{\rm bra}\big|\mathrm{coefficient}-D^{-q}\delta_{\rm bra,ket}\big|\le\sum_{M'}\big|\mathrm{Wg}(M_0,M')-N^{-q}\delta_{M_0M'}\big|+(D^{-q}-N^{-q}).\]
+\begin{lemma} With $\eta=\prod_{j<q}(1+\frac{2j}N)-1<1$, $\ \sum_{M'}|\mathrm{Wg}(M,M')-N^{-q}\delta_{MM'}|\le N^{-q}\frac\eta{1-\eta}$.\end{lemma}
+\noindent\emph{Proof of the lemma.} $\sum_{M'}N^{\mathrm{loops}(M,M')}=N(N+2)\cdots(N+2q-2)$. So $G=N^q(1+K)$, where $K\ge0$ entrywise has row sums $\eta$. Expand $(1+K)^{-1}$ in the row-sum norm. $\square$
+
+\emph{Conclusion.} The coefficient deviations form a Hermitian matrix with row sums at most $D^{-q}\varepsilon$, $\varepsilon=\frac\eta{1-\eta}+\frac qD$. By $\|A_k\psi A_b^\dagger\|_1\le\frac12(\Tr A_k\psi A_k^\dagger+\Tr A_b\psi A_b^\dagger)$, the good parts of the two states differ by at most $\varepsilon$ in trace norm. The bad parts have traces at most $p+\varepsilon$ and $p$. So the trace distance is at most $p+\varepsilon$. For $q\le\sqrt{D/20}$: $p\le0.2$, $\eta\le e^{1/20}-1$, $\varepsilon\le0.055+0.224/\sqrt D$, and for $D\ge16$ the sum is below $\frac13$.\end{proof}
+So if the dynamics is unknown, a silent probe says nothing about how much the environment holds, even when microscopic reversibility is exact and known. The bound is an average over $V$. It does not cover an experimenter who knows $V$, or who can run the device backwards.
+
+\section{Both at once: the probe sees an urn}
+\begin{theorem}\label{C} Let $U=(I\otimes V)\,\sw$, where $V|x\rangle=e^{i\phi_x}|\sigma(x)\rangle$ has random phases and a random permutation $\sigma$ inside each charge sector of the $m$ memory qubits. Then $[U,\sum_iZ_i]=0$ and $F_1=1$ for every Pauli input. Compare it with a \emph{classical urn} of $m$ balls, each $0$ or $1$ with equal probability at the start: at every step a random ball is drawn and emitted as $|e\rangle$, the input is measured in the $Z$ basis, and the result is put in as a new ball. For any probe test whose runs have at most $m/20$ steps, the trace distance is at most
+\[2q\,2^{-0.41m}+4(m+1)\,q^2\,2^{-0.43m}.\]\end{theorem}
+\begin{proof} Notation as before, with $V$ in place of $W$. Averaging over the phases keeps only pairs with the same multiset of $x$'s. If all words are different, ket and bra agree step by step: the word $w_r$ occurs in one $x$ only, so $z$ agrees, hence $y=\sigma(x)$, hence the next word, and so on. So each surviving trajectory measures $z$ and emits a definite $e$. Given different $x$'s, $\sigma$ gives the $y$'s with probability at least $\prod_i\binom m{|x_i|}^{-1}$, which is their probability if each $y$ is drawn independently and uniformly in its sector, that is, in the urn (the position of the balls is irrelevant). So the true state is at least the urn's state restricted to different words, and the trace distance is at most the urn's probability of two equal words.
+
+A start with $|x|<0.14m$ or $>0.86m$ has probability at most $2\cdot2^{-(1-h(0.14))m}\le2\cdot2^{-0.41m}$, $h$ being the binary entropy. Otherwise the charge stays within $[0.09m,0.91m]$ for $m/20$ steps, every sector met has at least $2^{h(0.09)m}/(m+1)\ge2^{0.43m}/(m+1)$ states, and a new word equals a given one with probability at most $2(m+1)2^{-0.43m}$. There are at most $2q^2$ pairs.\end{proof}
+In the urn an input $\pm Z$ returns as $g(s)=\frac1m(1-\frac1m)^{s-2}$ for $s\ge2$, visible at once. An input $\pm X$ is erased. In the true device both records are perfect. So in one and the same environment the conserved part of the input is seen with about $m^2$ runs, and the other part is out of reach of any such test, without knowledge of $V$, with fewer than about $2^{0.2m}$ steps.
+
+\section{Checks}
+\begin{itemize}\itemsep1pt
+\item Theorem A (\texttt{conserved.py}): random, shift-register, clean and disordered chains and a decoupled memory, $n=3,5,7$: no violation; $\sum_{s\ge0}c_s$ was at most about $n$, against the bound $2n-1$.
+\item Theorem B: lemma verified exactly for $q=2,3,4$, moment formula by sampling (\texttt{weingarten.py}). The averaged process on arbitrary (Choi) inputs approaches the discarding box as $1/D$: distance at most $0.082,0.043,0.023,0.012$ for 2 steps and $0.156,0.077,0.039,0.020$ for 3 steps at $m=3,4,5,6$ (\texttt{hidden.py}).
+\item Theorem C: distance to the urn at most $0.0042,0.0006,0.0009$ (2 steps, $m=4,6,8$, the last two limited by sampling) and $0.073,0.022$ (3 steps, $m=4,6$). These sizes are below the range where the stated bound is useful. Signals at $m=10$: $Z$ input $0.082$--$0.091$ in the first steps against $0.1$--$0.08$ for the urn; $X$ input $0.0014$ and falling (\texttt{urnsignal.py}).
+\end{itemize}
+
+\section{Known, new, open}
+\begin{itemize}\itemsep1pt
+\item Known: random system--environment dynamics is almost memoryless with high probability for a fixed small number of steps (Figueroa-Romero, Modi and Pollock; arXiv:2004.07620). Slow charge modes give long memory. Kac-type return laws exist for quantum channels (arXiv:1510.09031). Random permutations with phases, and moment bounds of the kind used here, are standard in work on pseudorandom unitaries.
+\item Also close: Mazur--Suzuki bounds (arXiv:2007.04562, 2610.16351), and Little's law for A; tests of circular-orthogonal against depolarising dynamics (arXiv:2610.01555, the closest to B; it has no persistent hidden memory); exactly Markovian processes from a fixed Hamiltonian (arXiv:2108.05750); one repeated random unitary (arXiv:1802.10344); inverse access (arXiv:2609.40001); charge against coherence in scrambling (arXiv:2007.00895), the closest to C.
+\item Not found in a limited search: the universal bound of Theorem A; hardness under exact time-reversal symmetry against adaptive tests that reuse one fixed $U$; the urn as the complete probe description of a scrambled conserving environment.
+\item Limits: the memory starts at infinite temperature; the charge is a sum of single-site terms, so energy is not covered; Theorems B and C concern random environments, not a given Hamiltonian; C needs short runs.
+\item Not claimed: that everything not conserved is hidden. Free-particle chains reveal more. No converse is proved: conservation may not be the only guarantee.
+\item Energy, at any temperature: see the note on heat capacity (\texttt{../heat-capacity/note.pdf}).
+\item Open: non-commuting charges; a fixed chaotic Hamiltonian; finite temperature.
+\end{itemize}
+\end{document}

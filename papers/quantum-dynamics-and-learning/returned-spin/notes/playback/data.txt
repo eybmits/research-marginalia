@@ -1,0 +1,10 @@
+lean_chaos_16_60.npz           fitted power ages 15-60: -1.41 (diffusion -1.50) | misfit of A(j+k)^-1.5 on that block 0.05 | count ages>=15: true 6.38, predicted 3.28
+lean_chaos_14_60.npz           fitted power ages 15-60: -1.32 (diffusion -1.50) | misfit of A(j+k)^-1.5 on that block 0.07 | count ages>=15: true 6.14, predicted 3.30
+lean_chaos_s1w1.5_14_60.npz    fitted power ages 15-60: -1.26 (diffusion -1.50) | misfit of A(j+k)^-1.5 on that block 0.08 | count ages>=15: true 5.06, predicted 3.31
+lean_chaos_s2w1.5_14_60.npz    fitted power ages 15-60: -1.29 (diffusion -1.50) | misfit of A(j+k)^-1.5 on that block 0.07 | count ages>=15: true 4.12, predicted 3.29
+lean_chaos_s3w1.5_14_60.npz    fitted power ages 15-60: -1.31 (diffusion -1.50) | misfit of A(j+k)^-1.5 on that block 0.08 | count ages>=15: true 6.22, predicted 3.36
+lean_chaos_s1w0.75_16_60.npz   fitted power ages 15-60: -1.48 (diffusion -1.50) | misfit of A(j+k)^-1.5 on that block 0.07 | count ages>=15: true 9.93, predicted 3.37
+exact_chain_12_0.npy           fitted power ages 15-60: -1.51 (diffusion -1.50) | misfit of A(j+k)^-1.5 on that block 0.05 | count ages>=15: true 3.21, predicted 3.30
+lean_u1chain_16_60.npz         fitted power ages 15-60: -3.64 (diffusion -1.50) | misfit of A(j+k)^-1.5 on that block 0.43 | count ages>=15: true 2.45, predicted 3.38
+lean_xxz_16_60.npz             fitted power ages 15-60: -1.90 (diffusion -1.50) | misfit of A(j+k)^-1.5 on that block 0.18 | count ages>=15: true 12.17, predicted 3.47
+mpo_free_16_z_main.npz         fitted power ages 15-60: -3.33 (diffusion -1.50) | misfit of A(j+k)^-1.5 on that block 2.04 | count ages>=15: true 46.00, predicted 4.34

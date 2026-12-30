@@ -1,0 +1,8 @@
+random real H n=5: hidden fraction at ages 2,5,10,20: [0.467 0.467 0.433 0.253]
+COE unitary n=5: hidden fraction at ages 2,5,10,20: [0.539 0.484 0.442 0.347]
+random real H n=6: hidden fraction at ages 2,5,10,20: [0.477 0.487 0.436 0.383]
+COE unitary n=6: hidden fraction at ages 2,5,10,20: [0.478 0.487 0.484 0.48 ]
+random real H n=7: hidden fraction at ages 2,5,10,20: [0.48  0.483 0.472 0.439]
+COE unitary n=7: hidden fraction at ages 2,5,10,20: [0.5   0.49  0.503 0.482]
+random real H n=8: hidden fraction at ages 2,5,10,20: [0.492 0.491 0.482 0.475]
+COE unitary n=8: hidden fraction at ages 2,5,10,20: [0.495 0.5   0.5   0.497]

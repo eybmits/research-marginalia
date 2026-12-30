@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}{Corollary}\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}\newtheorem{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\Th}{\Theta}\newcommand{\dg}{\ddagger}\newcommand{\cE}{\mathcal E}\newcommand{\cR}{\mathcal R}\newcommand{\cM}{\mathcal M}
+\title{A reservoir's kernel measures how likely it is to play its past back in reverse}\author{Markus Baumann}\date{Working note, 23 December 2026. Not peer reviewed}
+\begin{document}\maketitle
+\noindent\textbf{Status.} Theorems 1--8 are proved here and checked numerically (Sec.~8). Section 7 is a semiclassical derivation plus one physical assumption, not a theorem. Independent line-by-line checks by other AI agents confirmed Theorems 1--4, 6 and 8, confirmed Theorem 7 and suggested the simpler bound now given, which was rederived here, and corrected several other statements; Proposition 1 was added after the last check; the stronger form of Theorem 5 was suggested by such a check and rederived here with its own constant; no human has refereed this.
+
+\section{Setting}
+A memory $B$ of dimension $D$ receives inputs $u$, drawn independently with probabilities $p(u)$. One step is a completely positive trace-preserving map $\cE_u$ on $B$. The average map $\cE=\sum_u p(u)\cE_u$ has a full-rank steady state $\pi$. A past $u=(u_1,\dots,u_L)$, newest first, leaves the state
+\[\rho_u=\cE_{u_1}\cdots\cE_{u_L}(\pi).\]
+We compare pasts in the metric of the steady state,
+\[\ip XY=\Tr\!\big[X^\dagger\pi^{-1/2}Y\pi^{-1/2}\big],\qquad K(u,u')=\ip{\rho_u}{\rho_{u'}} .\]
+If $\pi=I/D$, then $K=D\Tr\rho_u\rho_{u'}$ is the usual quantum kernel. In general $\ip\pi Y=\Tr Y$, so $K$ has mean $1$ over either argument.
+
+\section{Any reservoir: the kernel is a playback likelihood ratio}
+Let $\dg$ be the adjoint for $\ip\cdot\cdot$, that is $\cE_u^\dg(Y)=\pi^{1/2}\cE_u^\dagger(\pi^{-1/2}Y\pi^{-1/2})\pi^{1/2}$. The maps $\{p(u)\cE_u^\dg\}_u$ are completely positive, and their sum is the Petz map of $\cE$. It preserves the trace, since $\Tr\cE^\dg(Y)=\ip{\pi}{\cE^\dg Y}=\ip{\cE\pi}{Y}=\Tr Y$. They therefore form a quantum instrument with outcomes $u$: the \emph{Bayes-reversed reservoir}.
+
+\begin{theorem}[Playback]\label{t1} For independent inputs, every input strength, every noise and every full-rank steady state,
+\[K(u,u')=\frac{P_{\rm rev}(u_1,u_2,\dots,u_L\,|\,\rho_{u'})}{p(u_1)\cdots p(u_L)},\]
+where $P_{\rm rev}$ is the probability that the reversed reservoir, started from the memory of $u'$, emits $u_1$ first, then $u_2$, and so on back to the oldest input. $K>1$ means that playback of $u$ is more likely than its prior.\end{theorem}
+\begin{proof} $\ip{\cE_{u_1}\cdots\cE_{u_L}\pi}{\rho_{u'}}=\ip{\pi}{\cE_{u_L}^\dg\cdots\cE_{u_1}^\dg\rho_{u'}}=\Tr[\cE_{u_L}^\dg\cdots\cE_{u_1}^\dg\rho_{u'}]$.\end{proof}
+
+\begin{corollary}[Bits of memory] The Holevo information $\chi$ between the last $L$ inputs and the memory obeys $\chi\le\log_2\sum_uP_{\rm rev}(u|\rho_u)$.\end{corollary}
+\begin{proof} The average state is $\pi$, and $\sum_uP_{\rm rev}(u|\rho_u)=\sum_u p(u)K(u,u)$. Its logarithm is the sandwiched R\'enyi-2 divergence between the joint state and the product of its marginals. This is at least the relative entropy, which equals $\chi$.\end{proof}
+
+\section{Reversible reservoirs: the discarded qubit plays the past back}
+Now the input enters a port $A$ in state $\sigma(u)$, a joint step $\cM$ acts, and the port is discarded: $\cE_u(X)=\Tr_A\cM(\sigma(u)\otimes X)$. Assume
+\begin{enumerate}\itemsep0pt
+\item[(a)] $\sum_up(u)\sigma(u)=\gamma_A$ and $\cM(\Gamma)=\Gamma$ with $\Gamma=\gamma_A\otimes\gamma_B$ real and strictly positive;
+\item[(b)] microscopic reversibility: $\cM^\dg=\Th\cM\Th$, where $\Th X=X^*$ (time reversal) and $\dg$ is taken in the metric of $\Gamma$.
+\end{enumerate}
+Then $\pi=\gamma_B$. Examples: (i) $\cM=U\cdot U^\dagger$ with $U=U^T$ and $\Gamma=I/2D$, e.g.\ one constant real Hamiltonian or a palindromic sequence of them (two different ones in a row fail); (ii) the same with $[U,Q]=0$, $\Gamma\propto e^{\mu Q}$, $Q$ a real sum of single-site charges; (iii) $\cM=e^{t\mathcal L}$, $\mathcal L=-i[H,\cdot]+\mathcal D$, with $H$ real, $[H,\Gamma]=0$, $\mathcal D^\dg=\mathcal D$ and $\Th\mathcal D\Th=\mathcal D$, e.g.\ depolarising noise at $\Gamma=I/2D$, or $Z$-dephasing at diagonal $\Gamma$. The noise must act during the evolution; the same noise added afterwards breaks (b). Assumption (a) is restrictive: the encoding must average to $\gamma_A$, which the common encoding $\sqrt{1-u}|0\rangle+\sqrt u|1\rangle$ generally does not satisfy.
+
+Let the reservoir simply keep running, with fresh port states $\gamma_A$. On each discarded port measure the effects $E_v=p(v)\,\gamma_A^{-1/2}\sigma(v)^*\gamma_A^{-1/2}$. They sum to $I$; for real encodings this is the ``pretty good'' measurement of the encoding. Let $P_{\rm out}(u|u')$ be the probability that, after the past $u'$, the next $L$ discarded ports give $u_1,\dots,u_L$.
+
+\begin{theorem}[Self-playback]\label{t2} Under (a) and (b), for every size, input strength and history length,
+\[K(u,u')=\frac{P_{\rm out}(u|u')}{p(u)}+2\,\ip{J_u}{J_{u'}},\qquad J_u=\operatorname{Im}\rho_u .\]
+$J_u$ is the part of the memory that is odd under time reversal, which includes its currents.\end{theorem}
+\begin{proof} Let $\cR_v=\Th\cE_v^\dg\Th$. For all $X,Y$ on $B$,
+\begin{align*}\ip{\cE_v(X)}{Y}&=\ip{\cM(\sigma(v)\otimes X)}{\gamma_A\otimes Y}_\Gamma=\ip{\sigma(v)\otimes X}{\cM^\dg(\gamma_A\otimes Y)}_\Gamma\\&=\ip{X}{\Tr_A[(\gamma_A^{-1/2}\sigma(v)\gamma_A^{-1/2}\otimes I)\,\cM^\dg(\gamma_A\otimes Y)]}.\end{align*}
+The first step uses $\gamma_A^{-1/2}\gamma_A\gamma_A^{-1/2}=I$. With (b), $p(v)\cR_v(Y)=\Tr_A[(E_v\otimes I)\cM(\gamma_A\otimes Y)]$: run one step with a fresh port and find $v$ on the discarded one. Hence, as in Theorem~\ref{t1}, $\ip{\Th\rho_u}{\rho_{u'}}=\Tr[\cR_{u_L}\cdots\cR_{u_1}\rho_{u'}]=P_{\rm out}(u|u')/p(u)$. Write $\rho=R+iJ$ with $R,J$ real. Because $\gamma_B$ is real, $\ip{R}{iJ}$ terms cancel for Hermitian states, so $K=\ip R{R'}+\ip J{J'}$ and $\ip{\Th\rho_u}{\rho_{u'}}=\ip R{R'}-\ip J{J'}$. Subtract.\end{proof}
+
+\begin{corollary}[The output stream bounds the memory] Let $\tilde K=K-1$ and $\tilde G=P_{\rm out}/p-1$. Then $-\tilde K\le\tilde G\le\tilde K$ as quadratic forms, and, with inputs weighted by $p$, the $k$-th largest eigenvalue of $+\tilde G$, and likewise of $-\tilde G$, is at most the $k$-th eigenvalue of $\tilde K$.\end{corollary}
+\begin{proof} $\Th$ is an isometric involution, so $|\ip{\Th X}{X}|\le\ip XX$ for $X=\sum_uc_u(\rho_u-\pi)$. The second claim is the min--max principle for each sign.\end{proof}
+So the number of positive eigenvalues of $\tilde G$ above a threshold never exceeds the number of memories, linear and nonlinear, above it; the same holds for the negative ones. Adding both signs can overcount, by at most a factor 2.
+
+\begin{corollary}[One input: only the sum of ages matters] Let $x_j$ be the response to the input $j$ steps ago, averaged over all other inputs, for a real input operator. Then
+\[\ip{x_j}{x_k}=g(j+k)+2\ip{x_j^-}{x_k^-},\]
+where $x^-$ is the time-reversal-odd part and $g(s)$ is the response of the $s$-th discarded port, $s=1$ being the one discarded in the input's own step. In particular $\ip{x_j}{x_j}\ge|g(2j)|$.\end{corollary}
+This corollary (not the theorem) also holds in every other symmetric monotone metric, with $g$ redefined accordingly, including that of the quantum Fisher information, for unitary $\cM$ that leaves $\Gamma$ invariant.
+
+\begin{remark}[Without reversibility] If (b) fails but (a) holds, Theorem~\ref{t2} holds with the output stream of the reversed partner, $\Th\cM^\dg\Th$ ($U^T$ in place of $U$). The past $u'$ is still the original reservoir's. If $\cM$ does not leave $\gamma_A\otimes\pi$ invariant, only Theorem~\ref{t1} survives.\end{remark}
+\begin{remark}[Wang's limit] For a one-qubit port, $D\to\infty$ and an independent Haar-random $U$ at each step, the average gives $K_t=\tfrac34+\tfrac12\Tr[\sigma(u_t)\sigma(u'_t)]\,K_{t-1}$, a recursion of the form found in arXiv:2610.34430. Reusing one $U$ gives the same numbers in a simulation at $D=32$ (error below $10^{-3}$). Theorem~\ref{t1} holds before this limit and for any dynamics.\end{remark}
+
+\section{Conserved charge: the mean memory time is fixed}
+Let $\cM=U\cdot U^\dagger$ commute with $Q=\sum_iq_i$, let $\Gamma\propto e^{\mu Q}$, and let the input shift the port's charge, $s_0\propto\gamma_A^{1/2}(q_A-\langle q_A\rangle)\gamma_A^{1/2}$. Time reversal is not needed. Let $\bar g(s)=g(s)/g_0$, with $g_0$ the squared size of the input itself.
+\begin{theorem}[Exit law]\label{t3} If the average map forgets every traceless perturbation, then for any size and any such dynamics
+\[\sum_{s\ge1}\bar g(s)=1,\qquad\sum_{s\ge1}s\,\bar g(s)=1+\frac{\operatorname{Var}Q_B}{\operatorname{Var}q_A},\qquad\sum_{j\ge1}x_j=\Gamma\text{-weighted, centred total charge of }B .\]
+For identical sites the mean is exactly the number of qubits $n$, port included.\end{theorem}
+\begin{proof} Only $\cM\hat Q=\cM^\dg\hat Q=\hat Q$ is used, so noise that preserves the charge is allowed. Let $A=\cM$, let $P$ reset the port, $s_0$ be the input operator, and $\hat Q=s_0+\hat Q_B$ the weighted centred charge. Then $A\hat Q=\hat Q$ and $P\hat Q=\hat Q_B$, so $PA\hat Q_B=\hat Q_B-PAs_0$. Thus $x_1=PAs_0=(1-PA)\hat Q_B$ and $\sum_jx_j=\sum_j(PA)^{j-1}x_1=\hat Q_B$. The charge still inside after $s$ steps is $c_s=\ip{\hat Q}{x_s}/g_0$, with $c_0=1$, and each step loses $\bar g(s)=c_{s-1}-c_s$. Summing gives $1$, and $\sum_ss\bar g(s)=\sum_{s\ge0}c_s=1+\ip{\hat Q_B}{\hat Q_B}/g_0$.\end{proof}
+This is the quantum-channel form of Kac's recurrence lemma. Dynamics cannot change this mean; it only decides how the signal is spread over ages. $\bar g(s)$ can be negative for some dynamics, so it is a signed exit law and not always a probability. The summed signal is fixed, not the summed memory size $\sum_j\ip{x_j}{x_j}$.
+
+\section{When does the hidden part vanish?}
+Let $E$ be the averaged step on $B$, so $x_{j+1}=Ex_j$; it is a contraction for $\ip\cdot\cdot$. Write $F_{jk}=\ip{x_j}{x_k}$, let $x_j^\pm$ be the even and odd parts of $x_j$ under $\Th$, and call
+\[h_j=\frac{\ip{x_j^-}{x_j^-}}{F_{jj}}\]
+the hidden fraction of a memory of age $j$ (as long as $F_{jj}>0$). For real inputs $g(2j)=F_{jj}(1-2h_j)$: at $h_j=0$ the discarded port shows the memory completely.
+
+\textbf{Dephasing model.} $\cM=\mathcal N\circ(U\cdot U^\dagger)\circ\mathcal N$ with $U=U^T$, $\Gamma$ diagonal and invariant under $U$, and $\mathcal N$ a dephasing in the $Z$ basis that leaves diagonal elements alone and multiplies every off-diagonal element by a real factor of size at most $f<1$. Put $\kappa=1-f^2$.
+
+\begin{theorem}[What is forgotten slowly cannot hide]\label{t4} In the dephasing model, for every size, every $U$ and every age with $F_{J+1,J+1}>0$,
+\[h_j\le\frac1\kappa\Big(1-\frac{F_{j+1,j+1}}{F_{jj}}\Big),\qquad \sum_{j\ge1}\ip{x_j^-}{x_j^-}\le\frac{F_{11}}\kappa,\qquad \frac1J\sum_{j=1}^{J}h_j\le\frac1{\kappa J}\ln\frac{F_{11}}{F_{J+1,J+1}} .\]\end{theorem}
+\begin{proof} $x_j$ is Hermitian, so $x_j^-$ is $i$ times a real antisymmetric matrix. It has no diagonal elements, and $\|x_j^-\|\le\|x_j^{\rm off}\|$, the off-diagonal part. In one step the first $\mathcal N$ reduces the squared norm by at least $\kappa\|x_j^{\rm off}\|^2$ (attaching $\gamma_A$ and the diagonal weights do not mix matrix elements); $U$, the second $\mathcal N$ and the port reset cannot increase it. So $F_{j+1,j+1}\le F_{jj}-\kappa\|x_j^-\|^2$. Sum over $j$ for the second claim; use $1-y\le\ln(1/y)$ for the third.\end{proof}
+The bound is about the \emph{rate} of forgetting compared with $\kappa$, not about age itself. In a finite reservoir the decay is finally exponential and $h_j$ settles at a small constant. For a smooth power law, $F_{j+1,j+1}/F_{jj}=1-q/j+o(1/j)$, it gives $h_j\lesssim q/(\kappa j)$. The proof bounds all off-diagonal elements, so the plain reading is: with dephasing, slowly forgotten memory is essentially classical.
+
+\begin{theorem}[Conserved charge]\label{t5} In the dephasing model let $U$ also conserve $Q=\sum_iq_i$ (diagonal, identical sites, $n$ in total, $\operatorname{Var}q_A>0$), let $\Gamma\propto e^{\mu Q}$, let the input shift the port's charge, and let $E^j\hat Q_B\to0$. Put $C=2+\frac5{2\kappa}$, $\nu=\sqrt{n-1}$, $m=1+\lfloor\frac{n-1}{2C}\rfloor$ and assume $m\ge2$. For any such $U$, local or not, the charge left inside obeys $c_s\le C$ at all ages, and there is an age $s\ge m$ with
+\[\frac1{s-1}\sum_{j=1}^{s-1}h_j\le\frac{2}{\kappa(s-1)}\ln\frac{2s(s-1)}{\nu(m-1)}=O\!\Big(\frac{\ln n}{\kappa^2n}\Big).\]\end{theorem}
+\begin{proof} Normalise $\|s_0\|=1$; then $f_s=\|x_s\|^2\le1$ does not increase with $s$. Theorem~\ref{t3} holds here, since $\cM$ and $\cM^\dg$ preserve the diagonal $\hat Q$. So $c_s=1-\sum_{r\le s}g(r)$ and $\sum_{s\ge1}c_s=n-1$.
+
+\emph{Bound on $c_s$.} By reversibility $g(j+k)=\ip{x_j^+}{x_k^+}-\ip{x_j^-}{x_k^-}$. Let $o_j=\|x_j^-\|$. Since $\|x_{j+1}^+\|^2\le\|x_j^+\|^2+o_j^2$, we have $\|x_j^+\|\|x_{j+1}^+\|\le\|x_j^+\|^2+\frac12o_j^2$, hence $g(2j)+g(2j+1)\ge-2o_j^2-\frac12o_{j+1}^2$. Also $g(1)\ge-1$, and an unpaired last term is at least $-o_j^2$. With $\sum_jo_j^2\le1/\kappa$ from Theorem~\ref{t4}, $c_s\le2+\frac5{2\kappa}$.
+
+\emph{Existence of $s$.} Now $\sum_{s<m}c_s\le C(m-1)\le\frac{n-1}2$, so $\sum_{s\ge m}c_s\ge\nu^2/2$. By Cauchy--Schwarz $c_s\le\nu\sqrt{f_s}$, so $\sum_{s\ge m}\sqrt{f_s}\ge\nu/2$. If $\sqrt{f_s}<\nu(m-1)/[2s(s-1)]$ for all $s\ge m$, the sum would be below $\frac{\nu(m-1)}2\sum_{s\ge m}\frac1{s(s-1)}=\nu/2$, a contradiction. Insert the $s$ found in Theorem~\ref{t4} with $J=s-1$.\end{proof}
+In words: a conserved charge stays for $n$ steps on average, so it cannot be forgotten fast; and with dephasing, what is forgotten slowly cannot hide. The theorem controls an average over ages up to some $s\ge m$, not each single age. Spins that never exchange charge with the port violate $E^j\hat Q_B\to0$ and do not count towards $n$.
+
+\begin{theorem}[No noise: visible, or a persistent hidden pattern]\label{t6} Under (a) and (b), without any noise assumption, let $D_j=1-F_{j,j+1}/F_{jj}$ and, for $x_j^-\ne0$, let $c_j=\ip{x_j^-}{Ex_j^-}/\ip{x_j^-}{x_j^-}$ be the one-step autocorrelation of the hidden part. If $c_j<1$,
+\[h_j\le\frac{D_j}{1-c_j}.\]\end{theorem}
+\begin{proof} By reversibility $E^\dg=\Th E\Th$, so $\ip{x^-}{Ex^+}=\ip{\Th E\Th x^-}{x^+}=-\ip{Ex^-}{x^+}$. The cross terms cancel and
+$\ip x{(1-E)x}=\ip{x^+}{(1-E)x^+}+\ip{x^-}{(1-E)x^-}\ge(1-c_j)\ip{x^-}{x^-}$, since $E$ is a contraction.\end{proof}
+Longer times do not help: a unitary dilation of $E$ gives $1-c_j(t)\le t^2(1-c_j)$. So if the profile changes slowly ($D_j\sim1/j$) and the hidden part relaxes at a finite rate, then $h_j\lesssim1/j$. Proving both for a given noiseless Hamiltonian is an open transport problem.
+
+\begin{remark}[Chaos alone is not enough] The tempting claim ``chaotic dynamics makes the hidden part vanish'' is false. For noiseless random real Hamiltonians, and for random symmetric unitaries, the hidden fraction tends to $\frac12$ with growing size: $0.44$ and $0.48$ at age 20 for $n=7$, $0.48$ and $0.50$ for $n=8$ (four samples each, numerical). Without a slow conserved quantity $D_j$ is of order one, and a scrambled memory has no definite time-reversal parity. What matters is slow, conserved transport, not chaos as such.\end{remark}
+
+\section{What does it cost to see a hidden memory?}
+Here $\pi=I/D$ and $\cM=U\cdot U^\dagger$. One input bit $\pm$ given $j$ steps ago, all others averaged, leaves $\rho_\pm=(I\pm X)/D$ with $X$ traceless; $\rho_\pm\ge0$ forces $\|X\|_{\rm op}\le1$. The strength of the memory is $F=\Tr X^2/D=D\Tr\rho_\pm^2-1$. ``Memoryless'' means $X=0$. A test \emph{succeeds} if it answers correctly with probability $\frac23$, averaged over the two cases and over the random choice named in the theorem.
+
+\textbf{What the probe always gives.} Send $\pm$, measure a $\pm1$-valued observable on a port discarded after age $j$, and let $g$ be the mean of input times outcome. Then for \emph{any} reservoir
+\begin{equation}F\ \ge\ g^2,\label{free}\end{equation}
+because $g=\ip{y}{x}$ with $\|y\|\le1$ for the observable evolved backwards. With reversibility, $g(2j)=F(1-2h_j)$ improves this to $F\ge|g(2j)|$, with equality when nothing is hidden. Telling $g$ from $0$ takes at most $8\ln3/g^2$ runs if its sign is known, $8\ln4.5/g^2$ if not (Hoeffding), whatever $D$ is.
+
+\begin{theorem}[Snapshots of the memory are exponentially expensive]\label{t7} Let $U$ be any reservoir with invariant $I/D$, $D\ge4$, and $U_O=(I\otimes O)U(I\otimes O^T)$ with $O$ a Haar-random rotation in $SO(D)$ of the hidden basis. All $U_O$ give the same probe statistics and the same $F$, and $U_O=U_O^T$ if $U=U^T$. A test that receives $N$ copies of the memory states $\rho^O_\pm$, chooses each sign adaptively, may measure all copies jointly, and must tell $U_O$ from a memoryless reservoir, needs
+\[N\ \ge\ 0.02\,\frac DF .\]\end{theorem}
+\begin{proof} $U_O$ rotates the memory and acts trivially on the port; $\rho^O_\pm=O\rho_\pm O^T$. Give the test $N$ copies of each sign in advance; this can only help. So it holds $M=2N$ states. Write $\tau_O$ for their product. By Cauchy--Schwarz
+\[\big\|\mathbb E_O\tau_O-(I/D)^{\otimes M}\big\|_1^2\le D^M\Tr\big(\mathbb E_O\tau_O\big)^2-1=\mathbb E_O(1+f)^M-1\le\mathbb E_Oe^{Mf}-1,\quad f(O)=\tfrac1D\Tr(XOXO^T),\]
+where $(-X)$ paired with itself gives the same $f$, and $1+f=D\Tr\rho_\pm O\rho_\pm O^T\ge0$. Success needs a left side of at least $(2/3)^2$, so $\ln\mathbb E_Oe^{Mf}\ge\ln\frac{13}9>0.367$.
+
+$\mathbb E_Of=0$ since $X$ is traceless and $D\ge3$. $SO(D)$ obeys a logarithmic Sobolev inequality with constant $c=4/(D-2)$ in the Hilbert--Schmidt metric, $\mathrm{Ent}(e^f)\le\frac c2\mathbb E|\nabla f|^2e^f$, and $|\nabla f|^2\le\frac4{D^2}h$ with $h(O)=\Tr(X^2OX^2O^T)$.
+
+The Sobolev inequality implies $\mathbb Ee^{Mf}\le\mathbb Ee^{cM^2|\nabla f|^2}$ (Bobkov--G\"otze: bound $\mathbb E[|\nabla f|^2e^f]$ by the entropy duality formula and integrate in $M$). So $\ln\mathbb Ee^{Mf}\le\psi(s):=\ln\mathbb Ee^{sh}$ with $s=\frac{16M^2}{D^2(D-2)}\le\frac{32M^2}{D^3}$. Here $\mathbb Eh=(\Tr X^2)^2/D=DF^2$, and $|\nabla h|^2\le4\|X^2OX^2\|_2^2\le4\|X\|_{\rm op}^4h$. The same inequality for $sh$ gives $(\psi/s)'\le2c\|X\|_{\rm op}^4\psi'$, hence
+\[\psi(s)\le\frac{sDF^2}{1-2cs\|X\|_{\rm op}^4}.\]
+Use $c\le8/D$ and $\|X\|_{\rm op}^2\le\Tr X^2=DF$. For $M=aD/F$ this is at most $32a^2/(1-512a^2)$, which is $0.284<0.367$ at $a=0.04$. So $M>0.04D/F$.\end{proof}
+This is the known hardness of mixedness testing, carried over to reservoir memories. The scaling is optimal: averaging swap tests over all pairs of $n$ copies has standard deviation about $\sqrt2/n$ on an empty memory against a signal $F/D$, so $O(D/F)$ copies suffice. Two limits: the test sees snapshots only (whoever holds the device can run the probe test instead), and the hidden basis is unknown (if the dynamics is known, one suitable observable on the memory is cheap).
+
+\begin{theorem}[Without further knowledge the probe can be blind for about $\sqrt D$ steps]\label{t8} For $D=2^m$ let $U_V=(I\otimes V)\,\mathrm{SWAP}$, where SWAP exchanges the port with one memory qubit and $V|x\rangle=e^{i\phi_x}|\sigma(x)\rangle$ with a uniformly random permutation $\sigma$ and random phases. Every $U_V$ stores its last input perfectly, $F=1$. Consider any test that touches only the ports: arbitrary inputs entangled with ancillas, all discarded qubits kept and fed back at will, any adaptive processing across runs that each start from $I/D$, and $q$ steps in total. The device runs forwards only; its inverse and controlled uses are not available. To tell $U_V$ from a box that discards its input and emits $I/2$ it needs
+\[q\ \ge\ \sqrt{D/12}.\]\end{theorem}
+\begin{proof} Expand every state in the computational basis. Run $r$ starts in $w_r$ (uniform, the same in ket and bra). Before a use of $V$ the memory is $x=(z,w)$: $z$ is the qubit just loaded and $w$ the remaining $m-1$ bits. Then $y=\sigma(x)=(e,w')$; $e$ is the next qubit emitted, and $w'$ stays for the next step. (The qubit emitted in the first step of a run is a uniform bit $e_r$ of the initial state. The $y$ after the last step of a run is discarded.) A trajectory lists all these values.
+
+\emph{Phases.} Averaging over $\phi$ kills every ket--bra pair unless both use the same multiset of $x$'s. So, at fixed $\sigma$, initial words and discarded final $y$, the final state is a sum of positive parts, one for each multiset. Keep only multisets in which all $q$ words $w$ are different. There the ket and bra trajectories agree: at the first step of run $r$ both have the word $w_r$, the common multiset contains only one $x$ with that word, so $z$ agrees too, then $y=\sigma(x)$ agrees, so the next word agrees, and so on. Hence each kept trajectory contributes a positive term: its probability times a map on the test's own systems that measures the loaded qubit as $z$ and emits $|e\rangle\langle e|$.
+
+\emph{Comparison.} The memoryless box gives the same sum, with the same maps, if each $y$ is drawn independently and uniformly from $D$ values. Take the event $\mathcal G$ that all words are different: the initial ones and those of all $q$ values of $y$, at most $2q$ words out of $D/2$. On $\mathcal G$ all $x$ and all $y$ are different, so the random permutation gives each trajectory probability $1/[D(D-1)\cdots(D-q+1)]$ for its $y$'s, at least the box's $D^{-q}$. So the true state is at least the $\mathcal G$-part of the box's state as an operator, and the trace distance is at most
+\[\Pr_{\rm box}[\text{not }\mathcal G]\le\binom{2q}2\frac2D\le\frac{4q^2}D .\]
+Success needs trace distance at least $\frac13$.\end{proof}
+
+The $\sqrt D$ is optimal for this family up to constants: loading $|0\rangle$ in one long run and looking for a repeating output succeeds with probability above $0.8$ after about $1.5\sqrt D+2m$ steps (numerical, $D=2^8$ to $2^{16}$).
+
+\begin{corollary}[What symmetry plus a bound on the hidden part buys]\label{c4} Suppose it is known that $U=U^T$ and $h_j\le h<\frac12$. Then $g(2j)$ determines $F$ up to the factor $1-2h$, and $8\ln3/[(1-2h)F]^2$ runs of $2j$ steps tell a memory of strength $F$ from none, for every size.\end{corollary}
+\textbf{The cleanest separation.} For $U=(I\otimes O)\,\mathrm{SWAP}\,(I\otimes O^T)$ with an unknown rotation $O$, $F=g(2)=1$. Nine probe runs of two steps suffice at every size, while snapshots of the memory need at least $0.02\,D$ copies.
+
+\begin{remark}[Two warnings] (i) A \emph{positive} finding never needs symmetry, by \eqref{free}. (ii) A \emph{silent} probe means an empty memory only if the hidden part is also bounded; reversibility alone is not enough. For $U=(I\otimes V)\,\mathrm{SWAP}\,(I\otimes V^T)$ with Haar-random complex $V$, $U=U^T$ and $F=1$, but the hidden fraction tends to $\frac12$ and $g(2)\to0$ (rms $0.18,\ 0.055,\ 0.015$ at $D=8,32,128$). Whether every other probe measurement also fails there is open.\end{remark}
+
+Assuming a bound on $h_j$ is a strong assumption. With reversible dynamics and dephasing it is not needed:
+\begin{proposition}[When silence means empty]\label{p0} In the dephasing model of Theorem~\ref{t4}, with a real input operator of norm at most $1$, for every size and every $J$,
+\[F_{JJ}\ \le\ \frac1J\Big[\sum_{j=1}^Jg(2j)+\frac2\kappa\Big].\]\end{proposition}
+\begin{proof} $\sum_{j\le J}g(2j)=\sum_{j\le J}F_{jj}-2\sum_{j\le J}\|x_j^-\|^2$. The first sum is at least $JF_{JJ}$, since $F_{jj}$ does not increase; the second is at most $F_{11}/\kappa\le1/\kappa$ by Theorem~\ref{t4}.\end{proof}
+The right side uses only probe data and a lower bound on the dephasing strength. It is loose: for a 6-qubit U(1) chain with fields at $f=0.7$ it certifies $F\le0.22$ at age 20 and $0.054$ at age 80, where the true values are $0.0015$ and below $10^{-4}$. It says nothing for $J<2/\kappa$.
+
+\begin{proposition}[Slightly broken symmetry]\label{p1} Let $\pi=I/D$, a real input operator with $\ip\cdot\cdot$-norm at most 1, and $\delta=\|U-U^T\|_{\rm op}$. Then $|g(2j)-F_{jj}(1-2h_j)|\le2j\delta\sqrt{F_{jj}}$.\end{proposition}
+\begin{proof} $g(2j)=\ip{\Th x_j'}{x_j}$, where $x_j'$ is the response of the partner with $U^T$. One step changes by at most $2\delta$ times the norm when $U$ is replaced by $U^T$; attaching the port and discarding it are contractions. So $\|x_j'-x_j\|\le2j\delta$, and $\ip{\Th x_j}{x_j}=F_{jj}(1-2h_j)$.\end{proof}
+
+\section{How many slow memories? (derivation, not a theorem)}
+\textbf{Assumption.} In a long chain the charge returns to the port with the first-passage law $g(s)\simeq A\,s^{-(1+\theta)}$ and currents are negligible at old ages. Diffusion on a half-line with an absorbing end has $\theta=\tfrac12$.
+
+Then $F_{jk}=A(j+k)^{-(1+\theta)}$. Put $j=e^a$. With the measure factor the operator becomes
+\[A\,e^{-\theta(a+a')/2}\,\big[2\cosh\tfrac{a-a'}2\big]^{-(1+\theta)},\]
+a slowly varying weight times a convolution with symbol $\Phi(\omega)=|\Gamma(\tfrac{1+\theta}2+i\omega)|^2/\Gamma(1+\theta)\sim e^{-\pi|\omega|}$. Counting phase-space cells with $SA\,e^{-\theta a}\Phi(\omega)>1$ gives, for signal-to-noise $S$,
+\[\boxed{\,N(S)\;\sim\;\frac{\ln^2(AS)}{2\pi^2\theta}\,}\qquad\text{(diffusion: }\ln^2(AS)/\pi^2\text{)},\]
+for an \emph{infinite} reservoir that has run \emph{forever}. For a finite cutoff $\tau$ (elapsed time, or $n^2/D_{\rm diff}$) and $\theta\ln\tau<\ln AS$, $N=[\ln(AS)\ln\tau-\tfrac\theta2\ln^2\tau]/\pi^2$. The growth with size is therefore logarithmic and then stops. This counts one-input (linear) slow memories only. It limits them only as far as currents are negligible; otherwise the output stream gives a lower bound, not a limit. Keeping the full symbol and starting ages at $j=\tfrac12$,
+\[N(S,\tau)=\frac1{2\pi}\int d\omega\,\min\!\Big(\ln2\tau,\ \tfrac1\theta\big[\ln(2^\theta SA\,\Phi(\omega))\big]_+\Big).\]
+The leading term is equivalent to $\lambda_N\sim e^{-\pi\sqrt{2\theta N}}$, a known asymptotic law for such Hankel matrices, credited to Widom in arXiv:1412.2633 (I have not checked Widom's original paper).
+
+\section{Checks}
+\begin{center}\begin{tabular}{@{}lll@{}}\toprule Reservoir (dense, 4--5 qubits, all pasts of length 3)&Thm 1 error&Thm 2 error\\\midrule
+U(1) chain; Ising chain; strong inputs&$10^{-15}$&$2\times10^{-15}$\\
+U(1) chain, biased background, diagonal and coherent inputs&$7\times10^{-14}$&$9\times10^{-15}$\\
+Ising chain with depolarising noise&$2\times10^{-15}$&$10^{-15}$\\
+Biased U(1) chain with dephasing or matching thermal damping&$2\times10^{-14}$&$2\times10^{-14}$\\
+Haar unitary, played back by $U^T$&$4\times10^{-16}$&$10^{-15}$\\\midrule
+Haar unitary, own playback (violates b)&$4\times10^{-16}$&fails (0.2)\\
+Biased Ising chain; cold damping (violate a)&$8\times10^{-15}$&fails (10; 9)\\\bottomrule\end{tabular}\end{center}
+\noindent Theorem 3: sum $1$ and mean $n$ to 8 digits for $n=5,6,7$; it fails without the charge (sum 0.21), as it must.
+
+\noindent Count for $\theta=\tfrac12$, $A=1$, exact $|$ full symbol $|$ leading term: $S=10^4$: 14.2 $|$ 13.8 $|$ 8.6; $S=10^8$: 45.0 $|$ 45.5 $|$ 34.4.
+
+\noindent Real reservoirs, ages 15--60: the chaotic circuits (14--16 qubits) decay with powers $-1.26$ to $-1.48$, and the energy chain (12 qubits) with $-1.51$. With one constant read off at age 25, $A(j+k)^{-3/2}$ matches these blocks to 5--8\%. The \emph{count} is predicted well for the energy chain (3.30 against 3.21) but is too low for the chaotic circuits (3.3 against 4.1--6.4, and 9.9 at weak disorder). The U(1) chain is too small to show the power law ($-3.6$). The assumption fails where transport is not diffusive: integrable circuit 12.2 against 3.5, free chain 46 against 4.3.
+
+\noindent Theorems 4--6. Dense chains and random real Hamiltonians (6 qubits): Theorem 4 at two noise strengths, Theorem 6 also without noise, no violation at ages up to 40 (fewer where the memory had vanished numerically). Solvable model (free hopping with dephasing, one input followed exactly), $n=300$, $f=0.7$: hidden fraction $0.057,\ 0.0077,\ 0.0009$ at ages $10,\ 100,\ 1000$ against bounds $0.27,\ 0.029,\ 0.003$, so $jh_j$ stays between $0.57$ and $0.90$; $g(2j)=F_{jj}(1-2h_j)$ holds to $10^{-16}$. The fitted memory power at ages 100--1000 is $-1.50$ there, but $-1.14$ at $n=100$ and $-1.24$ at weaker noise ($f=0.95$), where size or crossover effects still matter. Theorem 5, for local, localised and all-to-all random hopping, $n=20$--$500$: $c_s\le0.67$ against $C=6.9$ or more, and no violation at any qualifying age. The bound is loose: for the chain at $n=500$, $f=0.7$ it gives $0.08$ against a true average of $0.016$. For small $n$ or weak noise it does not apply or exceeds 1 at the first qualifying age, and two localised runs were too short to reach one.
+
+\noindent Cost theorems (\texttt{cost.py}). Theorem 7: the left side computed by sampling $O$ at $D=16,64,256$ stays far below the bound, and becomes of order one at $M\approx D/F$. Theorem 8: averaged over 3000 $V$, two runs of two steps with one fixed product input are within $0.041$ to $0.0002$ of the memoryless box at $D=4$ to $64$ (sampling noise dominates from $D=16$). A stronger check by the referee agent averages the phases exactly and samples $\sigma$: the operator inequality in the proof holds for the whole multi-step process at $D=4$ to $64$ and up to 3 steps, which covers adaptive and entangled tests. Proposition 1 holds for two 6-qubit chains at two dephasing strengths, and Proposition 2 at four values of $\delta$; both are loose.
+
+\section{What is new, what is not, what is missing}
+\begin{itemize}\itemsep1pt
+\item Known tools: the Petz map as Bayesian reversal (e.g.\ arXiv:2009.02849), detailed balance, reciprocal linear systems (arXiv:2504.02062), Hankel spectra. Theorem 1 is a short consequence of Petz duality, Theorem 2 is an Onsager-type reciprocity, and Theorem 3 is Kac's lemma for this setting. A referee may call each of them known in substance.
+\item Not found in a limited search: the kernel of a reservoir as a playback likelihood ratio; the self-playback identity with currents as the exact remainder; the exit law for reservoir memory; the $\ln^2S/(2\pi^2\theta)$ count applied to slow memories.
+\item Theorem 4 is close to ``dephasing kills coherences'', Theorem 6 is a one-line variational identity; Theorem 5 combines Kac's lemma, reversibility and Theorem 4.
+\item Theorem 7 is mixedness testing with a rotated spectrum, and Theorem 8 a standard random permutation-and-phase argument; the application to hidden memories is what may be new. Prior work on quantum algorithmic measurement and on the hardness of out-of-time-order correlators must be compared before claiming more.
+\item Missing: a proof of the first-passage law, and of the relaxation of hidden patterns, for a given noiseless chaotic Hamiltonian; a formula for the young, hidden memories, which are most of the count at the sizes simulated; steady states that are not of product form.
+\item Cost: estimating $P_{\rm out}(u|u')/p(u)$ for long pasts needs exponentially many shots. The one-input signal $g(s)$ and low-order correlations do not.
+\end{itemize}
+\end{document}

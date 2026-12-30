@@ -1,0 +1,7 @@
+sharpness, k=1, XX+YY contact with one hidden qubit measured along z: th=1.5: 0.3487 th=0.8: 0.4590 th=0.4: 0.4899 th=0.2: 0.4975
+k=1: largest returned/absorbed 0.4975 (XY 0.2)  limit 0.5000
+k=2: largest returned/absorbed 0.4925 (XY 0.2)  limit 0.6667
+k=3: largest returned/absorbed 0.4876 (XY 0.2)  limit 0.7500
+k=4: largest returned/absorbed 0.4827 (XY 0.2)  limit 0.8000
+k=6: largest returned/absorbed 0.4729 (XY 0.2)  limit 0.8571
+k=8: largest returned/absorbed 0.4634 (XY 0.2)  limit 0.8889

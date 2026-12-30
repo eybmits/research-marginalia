@@ -1,0 +1,25 @@
+A. Memory-only test: chi^2 = E_O(1+f)^M-1, f=Tr(X O X O^T)/D, against the proven bound with |X|=1 (M copies, theta=M F/D)
+ D=16 F=1.0: D*std(f)/F=1.39 | theta=0.06: 0.0001 <= 0.0682 | theta=0.3: 0.0706 <= 4.75 | theta=1.0: 1.3218 <= 7.76e+22
+ D=16 F=0.25: D*std(f)/F=1.34 | theta=0.06: 0.0027 <= 0.0708 | theta=0.3: 0.0802 <= 9.86e+11 | theta=1.0: 1.3569 <= inf
+ D=64 F=1.0: D*std(f)/F=1.41 | theta=0.06: 0.0043 <= 0.0613 | theta=0.3: 0.0967 <= 3.44 | theta=1.0: 1.6185 <= 2.63e+07
+ D=64 F=0.25: D*std(f)/F=1.41 | theta=0.06: 0.0020 <= 0.0614 | theta=0.3: 0.0848 <= 3.77 | theta=1.0: 1.6326 <= 2.25e+15
+ D=256 F=1.0: D*std(f)/F=1.44 | theta=0.06: 0.0063 <= 0.0598 | theta=0.3: 0.1094 <= 3.27 | theta=1.0: 1.7016 <= 1.04e+07
+ D=256 F=0.25: D*std(f)/F=1.49 | theta=0.06: 0.0024 <= 0.0598 | theta=0.3: 0.0914 <= 3.29 | theta=1.0: 1.4626 <= 1.71e+07
+B. Probe without reversibility: U=V SWAP, V=random permutation x random phases. F=1 for the last input, for every V.
+ D=4: 2 runs x 2 steps (q=4): distance from a memoryless box 0.0414, x D = 0.17  (bound n(n-1)/D=7.50, sampling noise ~0.0075)
+ D=8: 2 runs x 2 steps (q=4): distance from a memoryless box 0.0094, x D = 0.08  (bound n(n-1)/D=3.75, sampling noise ~0.0043)
+ D=16: 2 runs x 2 steps (q=4): distance from a memoryless box 0.0026, x D = 0.04  (bound n(n-1)/D=1.88, sampling noise ~0.0020)
+ D=32: 2 runs x 2 steps (q=4): distance from a memoryless box 0.0008, x D = 0.02  (bound n(n-1)/D=0.94, sampling noise ~0.0010)
+ D=64: 2 runs x 2 steps (q=4): distance from a memoryless box 0.0002, x D = 0.01  (bound n(n-1)/D=0.47, sampling noise ~0.0005)
+C. The same amount of memory, F=1, with reversible and even dynamics U=O SWAP O^T: g(2)=
+  D 8 F 1.0 g(2) 1.0
+  D 64 F 1.0 g(2) 1.0
+   reversible but complex, U=V SWAP V^T, V Haar unitary:
+  D 8 F 1  rms g(2) 0.1797  hidden fraction 0.443
+  D 32 F 1  rms g(2) 0.0546  hidden fraction 0.478
+  D 128 F 1  rms g(2) 0.0152  hidden fraction 0.495
+D. Broken symmetry: |g(2j)-(F-2|x-|^2)| against 2 j delta sqrt(F), delta=||U-U^T||
+ delta=2.1e-16 j=1: 1.7e-18 <= 7.0e-17, F-g^2=2.8e-02 | j=2: 0.0e+00 <= 1.0e-16, F-g^2=1.6e-02 | j=3: 0.0e+00 <= 1.2e-16, F-g^2=1.0e-02
+ delta=5.3e-03 j=1: 6.5e-07 <= 1.8e-03, F-g^2=2.8e-02 | j=2: 4.1e-07 <= 2.7e-03, F-g^2=1.6e-02 | j=3: 2.2e-06 <= 3.2e-03, F-g^2=1.0e-02
+ delta=5.3e-02 j=1: 6.1e-05 <= 1.8e-02, F-g^2=2.8e-02 | j=2: 2.2e-05 <= 2.7e-02, F-g^2=1.6e-02 | j=3: 1.9e-05 <= 3.2e-02, F-g^2=1.0e-02
+ delta=5.2e-01 j=1: 7.2e-03 <= 1.9e-01, F-g^2=3.2e-02 | j=2: 1.7e-03 <= 2.7e-01, F-g^2=1.7e-02 | j=3: 1.6e-04 <= 3.2e-01, F-g^2=1.1e-02
