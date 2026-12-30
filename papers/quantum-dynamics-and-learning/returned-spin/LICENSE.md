@@ -1,6 +1,6 @@
 # License
 
-This license covers the folder `papers/quantum-dynamics-and-learning/returned-spin` and the PDF attached to its release. It does not cover other papers in this repository.
+This license covers the folder `papers/quantum-dynamics-and-learning/returned-spin` and the PDF attached to its release. The [license of the collection](../../../LICENSE.md) uses the same terms.
 
 ## Text, figures and data
 

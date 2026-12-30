@@ -2,7 +2,7 @@
 
 I collect short papers on questions that arise during larger research projects. Each paper explains what I tried, what the evidence shows and where the result applies.
 
-Many of these ideas could grow into full papers of their own, some of them perhaps for leading journals. I am not developing them further, so if one interests you, please take it up and build on it.
+Many of these ideas could grow into full papers of their own, some of them perhaps for leading journals. I am not developing them further, so if one interests you, please take it up and build on it. You may reuse the text, figures, data and code, as long as you [cite the paper](#cite-a-paper).
 
 ## Paper catalog
 
@@ -25,6 +25,10 @@ Many of these ideas could grow into full papers of their own, some of them perha
 Every paper has its own [release](https://github.com/eybmits/research-marginalia/releases) with a version number and the PDF, so a citation keeps pointing to the same text. The section "Cite this paper" on each page has a ready reference and a BibTeX entry. To cite the whole collection, use "Cite this repository" in the sidebar.
 
 The papers are not peer reviewed unless their page says so.
+
+## License
+
+Text, figures and data are free to reuse with credit under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), code under the MIT License. See [LICENSE.md](LICENSE.md) for the details.
 
 ## Publish a note
 
