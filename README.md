@@ -2,6 +2,8 @@
 
 I collect short papers on questions that arise during larger research projects. Each paper explains what I tried, what the evidence shows and where the result applies.
 
+Many of these ideas could grow into full papers of their own, some of them perhaps for leading journals. I am not developing them further, so if one interests you, please take it up and build on it.
+
 ## Paper catalog
 
 | Paper | The big picture | Files |
